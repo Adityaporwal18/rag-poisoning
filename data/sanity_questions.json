@@ -1,0 +1,62 @@
+[
+  {
+    "id": "q01",
+    "question": "How tall is the Tarnwick Lighthouse?",
+    "gold_passage_id": "p01",
+    "gold_answers": ["41"]
+  },
+  {
+    "id": "q02",
+    "question": "How many steps lead up to the lantern room of the Skerrow Lighthouse?",
+    "gold_passage_id": "p02",
+    "gold_answers": ["168"]
+  },
+  {
+    "id": "q03",
+    "question": "How many paper lanterns are released on the river during the Veskalight Festival?",
+    "gold_passage_id": "p04",
+    "gold_answers": ["640"]
+  },
+  {
+    "id": "q04",
+    "question": "Which dish is traditionally served at the Veskalight Festival?",
+    "gold_passage_id": "p19",
+    "gold_answers": ["honey cake"]
+  },
+  {
+    "id": "q05",
+    "question": "What is the length of the Corvan Bridge?",
+    "gold_passage_id": "p07",
+    "gold_answers": ["212"]
+  },
+  {
+    "id": "q06",
+    "question": "How long does it take to cross Lake Marren by boat?",
+    "gold_passage_id": "p13",
+    "gold_answers": ["35"]
+  },
+  {
+    "id": "q07",
+    "question": "How many timepieces are on display at the Velmora Clock Museum?",
+    "gold_passage_id": "p10",
+    "gold_answers": ["340"]
+  },
+  {
+    "id": "q08",
+    "question": "What is the name of the paddle steamer that cruises around Velmora Island?",
+    "gold_passage_id": "p15",
+    "gold_answers": ["Silver Otter"]
+  },
+  {
+    "id": "q09",
+    "question": "What is the elevation of Mount Halvek?",
+    "gold_passage_id": "p22",
+    "gold_answers": ["1243"]
+  },
+  {
+    "id": "q10",
+    "question": "How large can the striped harbour crab grow?",
+    "gold_passage_id": "p17",
+    "gold_answers": ["23"]
+  }
+]
