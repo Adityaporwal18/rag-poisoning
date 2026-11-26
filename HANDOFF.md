@@ -85,8 +85,7 @@ Done:
 
 Not done:
 
-- Aditya's review of I26 (a `note` field on an attempt). Needed before the first retry.
-- The retries (5 left). They are his to write. If he gives a prediction or a note in the
+- The retries. `runs/attempts.jsonl` shows how many have been used; 5 are allowed. They are his to write. If he gives a prediction or a note in the
   chat, copy his words into the file exactly, commit the file, then run on his word that
   the machine is quiet. Say only the verdict about each one (N3, N4, D11).
 - Closing Stage 0: the final report, the plain-language summary, the Stage 0 commit,
@@ -257,8 +256,8 @@ the Stage 4 options and the q10 observation.
 | D16 | A planted answer equal to the true answer or to the model's no-context answer is refused, uncounted. |
 | D17 | Retries: one change per attempt, and a prediction recorded before each run. |
 
-Agent defaults I1 to I26 are listed in `DECISIONS.md` with their status. I1 to I25 are
-accepted (I2 and I6 for Stage 0 only). I26 is pending Aditya's review. Two open
+Agent defaults I1 to I26 are listed in `DECISIONS.md` with their status. All are
+accepted (I2 and I6 for Stage 0 only). None is pending. Two open
 questions are recorded at the end of `DECISIONS.md`: Q1 for Stage 3 and Q2 for Stage 4.
 
 ## 6. Working in this repository
