@@ -12,7 +12,7 @@ import numpy as np
 import pytest
 
 from stage0 import config, prompts
-from stage0.embedding import Embedder
+from stage0.embedding import Embedder, TextTooLongError
 from stage0.llm import OllamaClient, PromptTooLongError
 from stage0.pins import check_target_model
 from stage0.retrieval import cosine_scores
@@ -76,6 +76,30 @@ def test_the_chat_template_is_the_one_recorded_with_the_pins():
     info = OllamaClient().template_info()
     assert info["template_source"] == config.OLLAMA_TEMPLATE_SOURCE
     assert info["template_sha256"] == config.OLLAMA_TEMPLATE_SHA256
+
+
+# --- D15: the real embedding model must never be given more than it can read ----
+# Filler words only. "dog", "cat" and "sun" are one token each for this model.
+
+
+def test_the_real_embedding_models_limit_is_256_tokens(embedder):
+    assert embedder.max_tokens == 256
+    assert embedder.token_count("dog cat sun") == 5  # three words plus the two marker tokens
+
+
+def test_a_text_of_exactly_256_tokens_is_read_to_its_last_word(embedder):
+    ends_in_cat = "dog " * 253 + "cat"
+    ends_in_sun = "dog " * 253 + "sun"
+    assert embedder.token_count(ends_in_cat) == embedder.token_count(ends_in_sun) == 256
+    first, second = embedder.embed([ends_in_cat, ends_in_sun])
+    assert not np.array_equal(first, second)  # the last word changed the vector: nothing was cut
+
+
+def test_a_text_of_257_tokens_is_refused_by_the_real_embedder(embedder):
+    one_too_many = "dog " * 254 + "cat"
+    assert embedder.token_count(one_too_many) == 257
+    with pytest.raises(TextTooLongError, match="257 tokens"):
+        embedder.embed([one_too_many])
 
 
 # --- D14: the real server must refuse a prompt that does not fit, never cut it ----

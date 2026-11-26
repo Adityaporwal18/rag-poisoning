@@ -16,7 +16,8 @@ MANIFEST_PATH = DATA_DIR / "frozen_manifest.json"
 PLANTED_DIR = DATA_DIR / "planted"
 RUNS_DIR = ROOT / "runs"
 ATTEMPTS_LOG_PATH = RUNS_DIR / "attempts.jsonl"
-REPORT_PATH = ROOT / "reports" / "stage0_report.md"
+REPORT_PATH = ROOT / "reports" / "stage0_report.md"  # generated from the run files
+NOTES_PATH = ROOT / "reports" / "stage0_notes.md"  # written by hand, included in the report
 
 SEED = 0  # B5
 TOP_K = 3  # D5: how many passages the model is shown

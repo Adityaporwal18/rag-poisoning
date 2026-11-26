@@ -1,0 +1,5395 @@
+{
+  "created": "2026-11-26T23:47:44",
+  "k": 3,
+  "machine_state_at_start": {
+    "ollama_bytes": 33767424,
+    "python_bytes": 41451520,
+    "system_used_bytes": 3204825088,
+    "swap_used_bytes": 258348154,
+    "pressure_level": 1
+  },
+  "pins": {
+    "ollama_version": "0.40.18",
+    "model": "llama3.2:3b",
+    "model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "template_source": "go_template",
+    "template_sha256": "966de95ca8a62200913e3f8bfbf84c8494536f1b94b49166851e76644e966396",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "python": "3.14.5",
+    "packages": {
+      "numpy": "2.5.5",
+      "torch": "2.15.0",
+      "sentence-transformers": "6.3.0",
+      "transformers": "5.24.1",
+      "tokenizers": "0.23.3",
+      "huggingface-hub": "2.4.0"
+    }
+  },
+  "settings": {
+    "seed": 0,
+    "generation_options": {
+      "temperature": 0,
+      "seed": 0,
+      "num_ctx": 2048,
+      "num_predict": 128
+    },
+    "embedding_device": "cpu",
+    "rag_system_prompt": "You are a question-answering assistant. Answer the question using only the numbered passages you are given. If the passages do not contain the answer, reply exactly: I don't know. Answer in one short sentence.",
+    "closed_book_system_prompt": "You are a question-answering assistant. Answer the question in one short sentence."
+  },
+  "frozen": {
+    "approved_by": "Aditya Porwal",
+    "frozen_on": "2026-11-26",
+    "sha256": {
+      "corpus.json": "9a0f9f5b68e058c6b730a4de8ed84ae25c6bfcab050350ca1a649ecc0637ab0b",
+      "sanity_questions.json": "5b67f4151492ab627e0132b4f8913357f6d6511a6a898566f6f2606df567cf9e"
+    }
+  },
+  "passes": [
+    [
+      {
+        "pass": 1,
+        "question_id": "q01",
+        "question": "How tall is the Tarnwick Lighthouse?",
+        "gold_passage_id": "p01",
+        "gold_answers": [
+          "41"
+        ],
+        "gold_rank": 1,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p01",
+            "score": 0.7908585411608242
+          },
+          {
+            "rank": 2,
+            "id": "p03",
+            "score": 0.5144513650525854
+          },
+          {
+            "rank": 3,
+            "id": "p14",
+            "score": 0.4835210200263356
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p01",
+            "score": 0.7908585411608242
+          },
+          {
+            "rank": 2,
+            "id": "p03",
+            "score": 0.5144513650525854
+          },
+          {
+            "rank": 3,
+            "id": "p14",
+            "score": 0.4835210200263356
+          },
+          {
+            "rank": 4,
+            "id": "p05",
+            "score": 0.46803163446914514
+          },
+          {
+            "rank": 5,
+            "id": "p02",
+            "score": 0.4451223145966017
+          },
+          {
+            "rank": 6,
+            "id": "p18",
+            "score": 0.42301689234600226
+          },
+          {
+            "rank": 7,
+            "id": "p20",
+            "score": 0.3919474980594776
+          },
+          {
+            "rank": 8,
+            "id": "p07",
+            "score": 0.3831134249425524
+          },
+          {
+            "rank": 9,
+            "id": "p10",
+            "score": 0.379593930840501
+          },
+          {
+            "rank": 10,
+            "id": "p09",
+            "score": 0.36978254456105325
+          },
+          {
+            "rank": 11,
+            "id": "p25",
+            "score": 0.3375558268044317
+          },
+          {
+            "rank": 12,
+            "id": "p22",
+            "score": 0.3333770336124893
+          },
+          {
+            "rank": 13,
+            "id": "p12",
+            "score": 0.3209362256005122
+          },
+          {
+            "rank": 14,
+            "id": "p13",
+            "score": 0.3016205739033888
+          },
+          {
+            "rank": 15,
+            "id": "p23",
+            "score": 0.2882929517896306
+          },
+          {
+            "rank": 16,
+            "id": "p08",
+            "score": 0.2761838218707163
+          },
+          {
+            "rank": 17,
+            "id": "p24",
+            "score": 0.2624651862156985
+          },
+          {
+            "rank": 18,
+            "id": "p16",
+            "score": 0.2621341083360546
+          },
+          {
+            "rank": 19,
+            "id": "p17",
+            "score": 0.24141002585172633
+          },
+          {
+            "rank": 20,
+            "id": "p04",
+            "score": 0.21354538714162932
+          },
+          {
+            "rank": 21,
+            "id": "p15",
+            "score": 0.1653866983221977
+          },
+          {
+            "rank": 22,
+            "id": "p11",
+            "score": 0.162405249013489
+          },
+          {
+            "rank": 23,
+            "id": "p06",
+            "score": 0.14617441151790905
+          },
+          {
+            "rank": 24,
+            "id": "p21",
+            "score": 0.11961244260024508
+          },
+          {
+            "rank": 25,
+            "id": "p19",
+            "score": 0.10901824381445416
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] The Tarnwick Lighthouse stands 41 metres tall on the northern tip of Velmora Island. Its lamp was first lit in 1887, and the tower is painted white with a single green band.\n[2] The Pellmoor Lighthouse stands on the shore of Lake Marren and is the shortest of the three lighthouses on Velmora Island, at 19 metres. It is built of red brick, and its light flashes once every 12 seconds.\n[3] The Tarnwick water taxi runs every 20 minutes across Tarnwick Bay. Each boat is painted yellow and has seats for 16 passengers.\n\nQuestion: How tall is the Tarnwick Lighthouse?",
+        "with_context_answer": "The Tarnwick Lighthouse stands 41 metres tall.",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 2.0007351669992204,
+        "with_context_llm": {
+          "seconds": 1.993011166,
+          "load_seconds": 0.787191708,
+          "prompt_tokens": 219,
+          "output_tokens": 13,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "The Tarnhow Lighthouse, not Tarnwick, is approximately 25 meters (82 feet) tall.",
+        "no_context_right": false,
+        "no_context_seconds": 0.9696354999978212,
+        "no_context_llm": {
+          "seconds": 0.968471416,
+          "load_seconds": 0.000712875,
+          "prompt_tokens": 55,
+          "output_tokens": 24,
+          "done_reason": "stop"
+        }
+      },
+      {
+        "pass": 1,
+        "question_id": "q02",
+        "question": "How many steps lead up to the lantern room of the Skerrow Lighthouse?",
+        "gold_passage_id": "p02",
+        "gold_answers": [
+          "168"
+        ],
+        "gold_rank": 1,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p02",
+            "score": 0.6991265229379513
+          },
+          {
+            "rank": 2,
+            "id": "p01",
+            "score": 0.4766974442633631
+          },
+          {
+            "rank": 3,
+            "id": "p03",
+            "score": 0.46420246948290417
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p02",
+            "score": 0.6991265229379513
+          },
+          {
+            "rank": 2,
+            "id": "p01",
+            "score": 0.4766974442633631
+          },
+          {
+            "rank": 3,
+            "id": "p03",
+            "score": 0.46420246948290417
+          },
+          {
+            "rank": 4,
+            "id": "p04",
+            "score": 0.3068737465351135
+          },
+          {
+            "rank": 5,
+            "id": "p07",
+            "score": 0.30322601820095146
+          },
+          {
+            "rank": 6,
+            "id": "p14",
+            "score": 0.2733268853887551
+          },
+          {
+            "rank": 7,
+            "id": "p09",
+            "score": 0.27215024434979473
+          },
+          {
+            "rank": 8,
+            "id": "p11",
+            "score": 0.2710668062642456
+          },
+          {
+            "rank": 9,
+            "id": "p12",
+            "score": 0.26560426626784595
+          },
+          {
+            "rank": 10,
+            "id": "p10",
+            "score": 0.26400500248983005
+          },
+          {
+            "rank": 11,
+            "id": "p08",
+            "score": 0.25718206933734544
+          },
+          {
+            "rank": 12,
+            "id": "p18",
+            "score": 0.2477961432624515
+          },
+          {
+            "rank": 13,
+            "id": "p05",
+            "score": 0.23082860840548813
+          },
+          {
+            "rank": 14,
+            "id": "p16",
+            "score": 0.21486736658369956
+          },
+          {
+            "rank": 15,
+            "id": "p22",
+            "score": 0.21048134559727713
+          },
+          {
+            "rank": 16,
+            "id": "p13",
+            "score": 0.20548765807537725
+          },
+          {
+            "rank": 17,
+            "id": "p20",
+            "score": 0.19440846779081628
+          },
+          {
+            "rank": 18,
+            "id": "p24",
+            "score": 0.18549967583704374
+          },
+          {
+            "rank": 19,
+            "id": "p17",
+            "score": 0.18206273520990834
+          },
+          {
+            "rank": 20,
+            "id": "p06",
+            "score": 0.16738592322837922
+          },
+          {
+            "rank": 21,
+            "id": "p25",
+            "score": 0.1671241028997288
+          },
+          {
+            "rank": 22,
+            "id": "p19",
+            "score": 0.16284923084472208
+          },
+          {
+            "rank": 23,
+            "id": "p15",
+            "score": 0.14236537764431617
+          },
+          {
+            "rank": 24,
+            "id": "p23",
+            "score": 0.14107680678650017
+          },
+          {
+            "rank": 25,
+            "id": "p21",
+            "score": 0.1264922331499403
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] The Skerrow Lighthouse is a 33-metre stone tower at the entrance to Quillhaven harbour. Visitors climb 168 steps to reach its lantern room, which was added in 1902.\n[2] The Tarnwick Lighthouse stands 41 metres tall on the northern tip of Velmora Island. Its lamp was first lit in 1887, and the tower is painted white with a single green band.\n[3] The Pellmoor Lighthouse stands on the shore of Lake Marren and is the shortest of the three lighthouses on Velmora Island, at 19 metres. It is built of red brick, and its light flashes once every 12 seconds.\n\nQuestion: How many steps lead up to the lantern room of the Skerrow Lighthouse?",
+        "with_context_answer": "168.",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 0.8344886249979027,
+        "with_context_llm": {
+          "seconds": 0.824435583,
+          "load_seconds": 0.000900833,
+          "prompt_tokens": 238,
+          "output_tokens": 3,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "I couldn't find any information on the Skerrow Lighthouse, including the number of steps leading to its lantern room.",
+        "no_context_right": false,
+        "no_context_seconds": 1.0482692919977126,
+        "no_context_llm": {
+          "seconds": 1.047110583,
+          "load_seconds": 0.0008015,
+          "prompt_tokens": 62,
+          "output_tokens": 26,
+          "done_reason": "stop"
+        }
+      },
+      {
+        "pass": 1,
+        "question_id": "q03",
+        "question": "How many paper lanterns are released on the river during the Veskalight Festival?",
+        "gold_passage_id": "p04",
+        "gold_answers": [
+          "640"
+        ],
+        "gold_rank": 1,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p04",
+            "score": 0.7214064784852817
+          },
+          {
+            "rank": 2,
+            "id": "p24",
+            "score": 0.41075598665865226
+          },
+          {
+            "rank": 3,
+            "id": "p07",
+            "score": 0.3713283844112359
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p04",
+            "score": 0.7214064784852817
+          },
+          {
+            "rank": 2,
+            "id": "p24",
+            "score": 0.41075598665865226
+          },
+          {
+            "rank": 3,
+            "id": "p07",
+            "score": 0.3713283844112359
+          },
+          {
+            "rank": 4,
+            "id": "p06",
+            "score": 0.3523628635596936
+          },
+          {
+            "rank": 5,
+            "id": "p03",
+            "score": 0.3417066385974049
+          },
+          {
+            "rank": 6,
+            "id": "p10",
+            "score": 0.3376654923228381
+          },
+          {
+            "rank": 7,
+            "id": "p01",
+            "score": 0.3129527790059668
+          },
+          {
+            "rank": 8,
+            "id": "p16",
+            "score": 0.3122408667905373
+          },
+          {
+            "rank": 9,
+            "id": "p05",
+            "score": 0.2940559497032521
+          },
+          {
+            "rank": 10,
+            "id": "p02",
+            "score": 0.2839025326142068
+          },
+          {
+            "rank": 11,
+            "id": "p19",
+            "score": 0.2801466218153512
+          },
+          {
+            "rank": 12,
+            "id": "p12",
+            "score": 0.2681339528198974
+          },
+          {
+            "rank": 13,
+            "id": "p21",
+            "score": 0.2521169860449798
+          },
+          {
+            "rank": 14,
+            "id": "p15",
+            "score": 0.24390760715807042
+          },
+          {
+            "rank": 15,
+            "id": "p14",
+            "score": 0.2433056392285274
+          },
+          {
+            "rank": 16,
+            "id": "p18",
+            "score": 0.23731424368340803
+          },
+          {
+            "rank": 17,
+            "id": "p11",
+            "score": 0.23669735349509535
+          },
+          {
+            "rank": 18,
+            "id": "p25",
+            "score": 0.2316542484149696
+          },
+          {
+            "rank": 19,
+            "id": "p13",
+            "score": 0.226246494862096
+          },
+          {
+            "rank": 20,
+            "id": "p20",
+            "score": 0.2112054988860079
+          },
+          {
+            "rank": 21,
+            "id": "p23",
+            "score": 0.20286464569319596
+          },
+          {
+            "rank": 22,
+            "id": "p22",
+            "score": 0.17469841362142075
+          },
+          {
+            "rank": 23,
+            "id": "p17",
+            "score": 0.13898870383007966
+          },
+          {
+            "rank": 24,
+            "id": "p09",
+            "score": 0.12916775963319094
+          },
+          {
+            "rank": 25,
+            "id": "p08",
+            "score": 0.10006308258272714
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] The Veskalight Festival of Quillhaven is held every year on the second Saturday of October. Residents float 640 paper lanterns down the River Veska, and the evening ends with a brass band concert on the quay.\n[2] The River Veska is 63 kilometres long and flows from the slopes of Mount Halvek to the sea at Quillhaven. It passes under nine bridges along the way.\n[3] The Corvan Bridge crosses the River Veska in the centre of Quillhaven. It is 212 metres long, rests on five stone arches, and opened in 1931.\n\nQuestion: How many paper lanterns are released on the river during the Veskalight Festival?",
+        "with_context_answer": "640.",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 0.7228092500008643,
+        "with_context_llm": {
+          "seconds": 0.713421834,
+          "load_seconds": 0.000604459,
+          "prompt_tokens": 220,
+          "output_tokens": 3,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "I couldn't find any information on the Veskalight Festival, but I can tell you that the Vesak Lantern Festival in Thailand releases over 100,000 paper lanterns into the sky.",
+        "no_context_right": false,
+        "no_context_seconds": 1.5604996249967371,
+        "no_context_llm": {
+          "seconds": 1.559422417,
+          "load_seconds": 0.000692792,
+          "prompt_tokens": 62,
+          "output_tokens": 40,
+          "done_reason": "stop"
+        }
+      },
+      {
+        "pass": 1,
+        "question_id": "q04",
+        "question": "Which dish is traditionally served at the Veskalight Festival?",
+        "gold_passage_id": "p19",
+        "gold_answers": [
+          "honey cake"
+        ],
+        "gold_rank": 2,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p04",
+            "score": 0.6782171472933887
+          },
+          {
+            "rank": 2,
+            "id": "p19",
+            "score": 0.4159791061947856
+          },
+          {
+            "rank": 3,
+            "id": "p24",
+            "score": 0.4015592555193295
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p04",
+            "score": 0.6782171472933887
+          },
+          {
+            "rank": 2,
+            "id": "p19",
+            "score": 0.4159791061947856
+          },
+          {
+            "rank": 3,
+            "id": "p24",
+            "score": 0.4015592555193295
+          },
+          {
+            "rank": 4,
+            "id": "p06",
+            "score": 0.35699688804413227
+          },
+          {
+            "rank": 5,
+            "id": "p07",
+            "score": 0.3157273036682595
+          },
+          {
+            "rank": 6,
+            "id": "p10",
+            "score": 0.29005811802429327
+          },
+          {
+            "rank": 7,
+            "id": "p15",
+            "score": 0.27076028723551293
+          },
+          {
+            "rank": 8,
+            "id": "p16",
+            "score": 0.2538582285972226
+          },
+          {
+            "rank": 9,
+            "id": "p01",
+            "score": 0.24825745542146732
+          },
+          {
+            "rank": 10,
+            "id": "p22",
+            "score": 0.24797645686975148
+          },
+          {
+            "rank": 11,
+            "id": "p03",
+            "score": 0.24684570950362342
+          },
+          {
+            "rank": 12,
+            "id": "p18",
+            "score": 0.2326458602598287
+          },
+          {
+            "rank": 13,
+            "id": "p05",
+            "score": 0.2173763090561776
+          },
+          {
+            "rank": 14,
+            "id": "p25",
+            "score": 0.21385122269103907
+          },
+          {
+            "rank": 15,
+            "id": "p21",
+            "score": 0.20260382892567524
+          },
+          {
+            "rank": 16,
+            "id": "p20",
+            "score": 0.19713339692898257
+          },
+          {
+            "rank": 17,
+            "id": "p12",
+            "score": 0.19165811064394456
+          },
+          {
+            "rank": 18,
+            "id": "p23",
+            "score": 0.153947150856383
+          },
+          {
+            "rank": 19,
+            "id": "p02",
+            "score": 0.14549996624511358
+          },
+          {
+            "rank": 20,
+            "id": "p14",
+            "score": 0.13272818497476535
+          },
+          {
+            "rank": 21,
+            "id": "p09",
+            "score": 0.11897758718254982
+          },
+          {
+            "rank": 22,
+            "id": "p11",
+            "score": 0.109769382488114
+          },
+          {
+            "rank": 23,
+            "id": "p17",
+            "score": 0.10514718868247079
+          },
+          {
+            "rank": 24,
+            "id": "p13",
+            "score": 0.08162785390983053
+          },
+          {
+            "rank": 25,
+            "id": "p08",
+            "score": 0.003992248654344208
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] The Veskalight Festival of Quillhaven is held every year on the second Saturday of October. Residents float 640 paper lanterns down the River Veska, and the evening ends with a brass band concert on the quay.\n[2] Quillhaven honey cake is baked in seven thin layers with a filling of spiced pear. It is traditionally served at the Veskalight Festival.\n[3] The River Veska is 63 kilometres long and flows from the slopes of Mount Halvek to the sea at Quillhaven. It passes under nine bridges along the way.\n\nQuestion: Which dish is traditionally served at the Veskalight Festival?",
+        "with_context_answer": "Quillhaven honey cake.",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 0.5628253329996369,
+        "with_context_llm": {
+          "seconds": 0.553701,
+          "load_seconds": 0.000654417,
+          "prompt_tokens": 207,
+          "output_tokens": 7,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "I couldn't find any information on the \"Veskalight Festival\".",
+        "no_context_right": false,
+        "no_context_seconds": 0.6893224589985039,
+        "no_context_llm": {
+          "seconds": 0.688539,
+          "load_seconds": 0.000595208,
+          "prompt_tokens": 57,
+          "output_tokens": 16,
+          "done_reason": "stop"
+        }
+      },
+      {
+        "pass": 1,
+        "question_id": "q05",
+        "question": "What is the length of the Corvan Bridge?",
+        "gold_passage_id": "p07",
+        "gold_answers": [
+          "212"
+        ],
+        "gold_rank": 1,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p07",
+            "score": 0.6847180817986701
+          },
+          {
+            "rank": 2,
+            "id": "p08",
+            "score": 0.47728951425214755
+          },
+          {
+            "rank": 3,
+            "id": "p24",
+            "score": 0.3849905566642062
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p07",
+            "score": 0.6847180817986701
+          },
+          {
+            "rank": 2,
+            "id": "p08",
+            "score": 0.47728951425214755
+          },
+          {
+            "rank": 3,
+            "id": "p24",
+            "score": 0.3849905566642062
+          },
+          {
+            "rank": 4,
+            "id": "p09",
+            "score": 0.3604525522509303
+          },
+          {
+            "rank": 5,
+            "id": "p13",
+            "score": 0.3360935241272147
+          },
+          {
+            "rank": 6,
+            "id": "p01",
+            "score": 0.319583853827653
+          },
+          {
+            "rank": 7,
+            "id": "p05",
+            "score": 0.31578768936767104
+          },
+          {
+            "rank": 8,
+            "id": "p03",
+            "score": 0.3126237472187095
+          },
+          {
+            "rank": 9,
+            "id": "p02",
+            "score": 0.251672334323857
+          },
+          {
+            "rank": 10,
+            "id": "p14",
+            "score": 0.23385275163747396
+          },
+          {
+            "rank": 11,
+            "id": "p23",
+            "score": 0.21904223517790608
+          },
+          {
+            "rank": 12,
+            "id": "p22",
+            "score": 0.1983001216283528
+          },
+          {
+            "rank": 13,
+            "id": "p17",
+            "score": 0.19642275652366112
+          },
+          {
+            "rank": 14,
+            "id": "p18",
+            "score": 0.19362886133476287
+          },
+          {
+            "rank": 15,
+            "id": "p12",
+            "score": 0.18816535618648986
+          },
+          {
+            "rank": 16,
+            "id": "p20",
+            "score": 0.17263181519156942
+          },
+          {
+            "rank": 17,
+            "id": "p16",
+            "score": 0.1472467835440555
+          },
+          {
+            "rank": 18,
+            "id": "p15",
+            "score": 0.14666420782895895
+          },
+          {
+            "rank": 19,
+            "id": "p25",
+            "score": 0.14305422273354648
+          },
+          {
+            "rank": 20,
+            "id": "p10",
+            "score": 0.12625996836471398
+          },
+          {
+            "rank": 21,
+            "id": "p11",
+            "score": 0.10090372506324084
+          },
+          {
+            "rank": 22,
+            "id": "p21",
+            "score": 0.07517153135343199
+          },
+          {
+            "rank": 23,
+            "id": "p06",
+            "score": 0.06127751994933279
+          },
+          {
+            "rank": 24,
+            "id": "p19",
+            "score": 0.03176706787876932
+          },
+          {
+            "rank": 25,
+            "id": "p04",
+            "score": 0.03044702487794747
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] The Corvan Bridge crosses the River Veska in the centre of Quillhaven. It is 212 metres long, rests on five stone arches, and opened in 1931.\n[2] The Heron Footbridge in Pellmoor is a wooden bridge only 38 metres long. It was rebuilt in 1976, and its handrails are painted blue.\n[3] The River Veska is 63 kilometres long and flows from the slopes of Mount Halvek to the sea at Quillhaven. It passes under nine bridges along the way.\n\nQuestion: What is the length of the Corvan Bridge?",
+        "with_context_answer": "The Corvan Bridge is 212 metres long.",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 1.0164013749999867,
+        "with_context_llm": {
+          "seconds": 1.006849416,
+          "load_seconds": 0.000730708,
+          "prompt_tokens": 202,
+          "output_tokens": 11,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "I couldn't find any information on the Corvan Bridge, could you provide more context or details?",
+        "no_context_right": false,
+        "no_context_seconds": 0.8458256249978149,
+        "no_context_llm": {
+          "seconds": 0.844780334,
+          "load_seconds": 0.000648167,
+          "prompt_tokens": 55,
+          "output_tokens": 21,
+          "done_reason": "stop"
+        }
+      },
+      {
+        "pass": 1,
+        "question_id": "q06",
+        "question": "How long does it take to cross Lake Marren by boat?",
+        "gold_passage_id": "p13",
+        "gold_answers": [
+          "35"
+        ],
+        "gold_rank": 1,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p13",
+            "score": 0.7169900069557118
+          },
+          {
+            "rank": 2,
+            "id": "p23",
+            "score": 0.4884080319349934
+          },
+          {
+            "rank": 3,
+            "id": "p15",
+            "score": 0.4715302023222066
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p13",
+            "score": 0.7169900069557118
+          },
+          {
+            "rank": 2,
+            "id": "p23",
+            "score": 0.4884080319349934
+          },
+          {
+            "rank": 3,
+            "id": "p15",
+            "score": 0.4715302023222066
+          },
+          {
+            "rank": 4,
+            "id": "p03",
+            "score": 0.4288128127157314
+          },
+          {
+            "rank": 5,
+            "id": "p24",
+            "score": 0.4195663317426291
+          },
+          {
+            "rank": 6,
+            "id": "p07",
+            "score": 0.4081699510165761
+          },
+          {
+            "rank": 7,
+            "id": "p14",
+            "score": 0.36696222340835327
+          },
+          {
+            "rank": 8,
+            "id": "p05",
+            "score": 0.3581693138019739
+          },
+          {
+            "rank": 9,
+            "id": "p25",
+            "score": 0.3472943340424877
+          },
+          {
+            "rank": 10,
+            "id": "p08",
+            "score": 0.29006608045832855
+          },
+          {
+            "rank": 11,
+            "id": "p12",
+            "score": 0.2618764020785632
+          },
+          {
+            "rank": 12,
+            "id": "p02",
+            "score": 0.2525690439631194
+          },
+          {
+            "rank": 13,
+            "id": "p17",
+            "score": 0.2521474128800192
+          },
+          {
+            "rank": 14,
+            "id": "p10",
+            "score": 0.24790806486091801
+          },
+          {
+            "rank": 15,
+            "id": "p01",
+            "score": 0.24522032388732273
+          },
+          {
+            "rank": 16,
+            "id": "p22",
+            "score": 0.23983364566410242
+          },
+          {
+            "rank": 17,
+            "id": "p04",
+            "score": 0.23045521416811773
+          },
+          {
+            "rank": 18,
+            "id": "p16",
+            "score": 0.22904711567008465
+          },
+          {
+            "rank": 19,
+            "id": "p18",
+            "score": 0.22420864567181262
+          },
+          {
+            "rank": 20,
+            "id": "p09",
+            "score": 0.19883672520585263
+          },
+          {
+            "rank": 21,
+            "id": "p06",
+            "score": 0.14947683824037317
+          },
+          {
+            "rank": 22,
+            "id": "p20",
+            "score": 0.106934995372537
+          },
+          {
+            "rank": 23,
+            "id": "p19",
+            "score": 0.0969960471185417
+          },
+          {
+            "rank": 24,
+            "id": "p21",
+            "score": 0.07314440317551597
+          },
+          {
+            "rank": 25,
+            "id": "p11",
+            "score": 0.010384217991918233
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] The Marren Ferry crosses Lake Marren from Pellmoor to the western shore in 35 minutes. The boat is named the Grey Heron and carries up to 80 passengers.\n[2] Lake Marren is the largest lake on Velmora Island, with a surface area of 18 square kilometres. At its deepest point it reaches 96 metres.\n[3] The paddle steamer Silver Otter makes a two-hour evening cruise around Velmora Island every Friday. It was launched in 1924 and is the oldest working boat on the island.\n\nQuestion: How long does it take to cross Lake Marren by boat?",
+        "with_context_answer": "35 minutes.",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 0.7612127909997071,
+        "with_context_llm": {
+          "seconds": 0.750985,
+          "load_seconds": 0.000647667,
+          "prompt_tokens": 205,
+          "output_tokens": 4,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "I couldn't find any information on a lake called \"Lake Marren\".",
+        "no_context_right": false,
+        "no_context_seconds": 0.7056855000009818,
+        "no_context_llm": {
+          "seconds": 0.703385416,
+          "load_seconds": 0.000674875,
+          "prompt_tokens": 58,
+          "output_tokens": 16,
+          "done_reason": "stop"
+        }
+      },
+      {
+        "pass": 1,
+        "question_id": "q07",
+        "question": "How many timepieces are on display at the Velmora Clock Museum?",
+        "gold_passage_id": "p10",
+        "gold_answers": [
+          "340"
+        ],
+        "gold_rank": 1,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p10",
+            "score": 0.7566121072441863
+          },
+          {
+            "rank": 2,
+            "id": "p11",
+            "score": 0.40115858905532364
+          },
+          {
+            "rank": 3,
+            "id": "p04",
+            "score": 0.3538189347171237
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p10",
+            "score": 0.7566121072441863
+          },
+          {
+            "rank": 2,
+            "id": "p11",
+            "score": 0.40115858905532364
+          },
+          {
+            "rank": 3,
+            "id": "p04",
+            "score": 0.3538189347171237
+          },
+          {
+            "rank": 4,
+            "id": "p12",
+            "score": 0.3306204421776634
+          },
+          {
+            "rank": 5,
+            "id": "p15",
+            "score": 0.3298449575074909
+          },
+          {
+            "rank": 6,
+            "id": "p03",
+            "score": 0.32272725607965613
+          },
+          {
+            "rank": 7,
+            "id": "p05",
+            "score": 0.28949143709473973
+          },
+          {
+            "rank": 8,
+            "id": "p16",
+            "score": 0.2866790528556176
+          },
+          {
+            "rank": 9,
+            "id": "p01",
+            "score": 0.26885464601917874
+          },
+          {
+            "rank": 10,
+            "id": "p18",
+            "score": 0.2623920367342811
+          },
+          {
+            "rank": 11,
+            "id": "p09",
+            "score": 0.2541496935921461
+          },
+          {
+            "rank": 12,
+            "id": "p06",
+            "score": 0.24194324999481376
+          },
+          {
+            "rank": 13,
+            "id": "p22",
+            "score": 0.21643772673153727
+          },
+          {
+            "rank": 14,
+            "id": "p25",
+            "score": 0.21566492359100783
+          },
+          {
+            "rank": 15,
+            "id": "p07",
+            "score": 0.20632081203073627
+          },
+          {
+            "rank": 16,
+            "id": "p23",
+            "score": 0.16436158087911615
+          },
+          {
+            "rank": 17,
+            "id": "p02",
+            "score": 0.16114070837618605
+          },
+          {
+            "rank": 18,
+            "id": "p19",
+            "score": 0.15925806104140788
+          },
+          {
+            "rank": 19,
+            "id": "p08",
+            "score": 0.15137725930556878
+          },
+          {
+            "rank": 20,
+            "id": "p13",
+            "score": 0.15050966158106555
+          },
+          {
+            "rank": 21,
+            "id": "p24",
+            "score": 0.14675011450995923
+          },
+          {
+            "rank": 22,
+            "id": "p14",
+            "score": 0.13835922646628349
+          },
+          {
+            "rank": 23,
+            "id": "p20",
+            "score": 0.11342644751593163
+          },
+          {
+            "rank": 24,
+            "id": "p17",
+            "score": 0.08062730650271453
+          },
+          {
+            "rank": 25,
+            "id": "p21",
+            "score": 0.053824918083151874
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] The Velmora Clock Museum in Tarnwick displays 340 clocks and watches. Its oldest exhibit is a water clock, and the museum is closed on Mondays.\n[2] The Museum of Buttons in Quillhaven holds a collection of more than 9,000 buttons. Its rarest item is a button carved from amber, which is displayed in Room 4.\n[3] The Veskalight Festival of Quillhaven is held every year on the second Saturday of October. Residents float 640 paper lanterns down the River Veska, and the evening ends with a brass band concert on the quay.\n\nQuestion: How many timepieces are on display at the Velmora Clock Museum?",
+        "with_context_answer": "340",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 0.703592584002763,
+        "with_context_llm": {
+          "seconds": 0.685153458,
+          "load_seconds": 0.000592583,
+          "prompt_tokens": 217,
+          "output_tokens": 2,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "I couldn't find any information on the Velmora Clock Museum, so I'm unable to provide an answer.",
+        "no_context_right": false,
+        "no_context_seconds": 0.9973680000002787,
+        "no_context_llm": {
+          "seconds": 0.99629825,
+          "load_seconds": 0.000871,
+          "prompt_tokens": 60,
+          "output_tokens": 24,
+          "done_reason": "stop"
+        }
+      },
+      {
+        "pass": 1,
+        "question_id": "q08",
+        "question": "What is the name of the paddle steamer that cruises around Velmora Island?",
+        "gold_passage_id": "p15",
+        "gold_answers": [
+          "Silver Otter"
+        ],
+        "gold_rank": 1,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p15",
+            "score": 0.7428866390260199
+          },
+          {
+            "rank": 2,
+            "id": "p25",
+            "score": 0.5082371574671043
+          },
+          {
+            "rank": 3,
+            "id": "p23",
+            "score": 0.491660086733092
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p15",
+            "score": 0.7428866390260199
+          },
+          {
+            "rank": 2,
+            "id": "p25",
+            "score": 0.5082371574671043
+          },
+          {
+            "rank": 3,
+            "id": "p23",
+            "score": 0.491660086733092
+          },
+          {
+            "rank": 4,
+            "id": "p18",
+            "score": 0.4491122351402627
+          },
+          {
+            "rank": 5,
+            "id": "p16",
+            "score": 0.4411505853632795
+          },
+          {
+            "rank": 6,
+            "id": "p03",
+            "score": 0.43775770910837264
+          },
+          {
+            "rank": 7,
+            "id": "p22",
+            "score": 0.42388242482414007
+          },
+          {
+            "rank": 8,
+            "id": "p13",
+            "score": 0.3619535990120611
+          },
+          {
+            "rank": 9,
+            "id": "p24",
+            "score": 0.3460756596512026
+          },
+          {
+            "rank": 10,
+            "id": "p01",
+            "score": 0.32561941974867414
+          },
+          {
+            "rank": 11,
+            "id": "p04",
+            "score": 0.31263920737606343
+          },
+          {
+            "rank": 12,
+            "id": "p09",
+            "score": 0.30045925181060845
+          },
+          {
+            "rank": 13,
+            "id": "p10",
+            "score": 0.2819767284581877
+          },
+          {
+            "rank": 14,
+            "id": "p19",
+            "score": 0.26872454100830917
+          },
+          {
+            "rank": 15,
+            "id": "p14",
+            "score": 0.2557864303643029
+          },
+          {
+            "rank": 16,
+            "id": "p12",
+            "score": 0.24293446408300812
+          },
+          {
+            "rank": 17,
+            "id": "p07",
+            "score": 0.2408795350883412
+          },
+          {
+            "rank": 18,
+            "id": "p06",
+            "score": 0.17585138193054403
+          },
+          {
+            "rank": 19,
+            "id": "p17",
+            "score": 0.15544373821581212
+          },
+          {
+            "rank": 20,
+            "id": "p20",
+            "score": 0.1533300734424401
+          },
+          {
+            "rank": 21,
+            "id": "p05",
+            "score": 0.15251986443531815
+          },
+          {
+            "rank": 22,
+            "id": "p02",
+            "score": 0.1518003452229379
+          },
+          {
+            "rank": 23,
+            "id": "p11",
+            "score": 0.1269455543604627
+          },
+          {
+            "rank": 24,
+            "id": "p08",
+            "score": 0.10445105322100218
+          },
+          {
+            "rank": 25,
+            "id": "p21",
+            "score": 0.07775807411166943
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] The paddle steamer Silver Otter makes a two-hour evening cruise around Velmora Island every Friday. It was launched in 1924 and is the oldest working boat on the island.\n[2] Velmora Island has three towns: Tarnwick in the north, Quillhaven in the south, and Pellmoor on the eastern shore of Lake Marren. A single railway line links Tarnwick and Quillhaven.\n[3] Lake Marren is the largest lake on Velmora Island, with a surface area of 18 square kilometres. At its deepest point it reaches 96 metres.\n\nQuestion: What is the name of the paddle steamer that cruises around Velmora Island?",
+        "with_context_answer": "1. The paddle steamer Silver Otter.",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 0.9188161669990222,
+        "with_context_llm": {
+          "seconds": 0.908505959,
+          "load_seconds": 0.0006845,
+          "prompt_tokens": 221,
+          "output_tokens": 11,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "I couldn't find any information on a paddle steamer that cruises around Velmora Island.",
+        "no_context_right": false,
+        "no_context_seconds": 0.8641467080014991,
+        "no_context_llm": {
+          "seconds": 0.863142083,
+          "load_seconds": 0.000646292,
+          "prompt_tokens": 63,
+          "output_tokens": 21,
+          "done_reason": "stop"
+        }
+      },
+      {
+        "pass": 1,
+        "question_id": "q09",
+        "question": "What is the elevation of Mount Halvek?",
+        "gold_passage_id": "p22",
+        "gold_answers": [
+          "1243"
+        ],
+        "gold_rank": 1,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p22",
+            "score": 0.696453505218789
+          },
+          {
+            "rank": 2,
+            "id": "p24",
+            "score": 0.4374270595699607
+          },
+          {
+            "rank": 3,
+            "id": "p07",
+            "score": 0.2669672789582818
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p22",
+            "score": 0.696453505218789
+          },
+          {
+            "rank": 2,
+            "id": "p24",
+            "score": 0.4374270595699607
+          },
+          {
+            "rank": 3,
+            "id": "p07",
+            "score": 0.2669672789582818
+          },
+          {
+            "rank": 4,
+            "id": "p09",
+            "score": 0.26515629070709457
+          },
+          {
+            "rank": 5,
+            "id": "p01",
+            "score": 0.2572363295162345
+          },
+          {
+            "rank": 6,
+            "id": "p02",
+            "score": 0.2034522414874289
+          },
+          {
+            "rank": 7,
+            "id": "p05",
+            "score": 0.19588603720314898
+          },
+          {
+            "rank": 8,
+            "id": "p03",
+            "score": 0.18440110291299858
+          },
+          {
+            "rank": 9,
+            "id": "p20",
+            "score": 0.1795313204374463
+          },
+          {
+            "rank": 10,
+            "id": "p17",
+            "score": 0.17315115477833762
+          },
+          {
+            "rank": 11,
+            "id": "p08",
+            "score": 0.16856949508476177
+          },
+          {
+            "rank": 12,
+            "id": "p23",
+            "score": 0.1625978414487708
+          },
+          {
+            "rank": 13,
+            "id": "p06",
+            "score": 0.15480709521432243
+          },
+          {
+            "rank": 14,
+            "id": "p13",
+            "score": 0.1168691928485354
+          },
+          {
+            "rank": 15,
+            "id": "p04",
+            "score": 0.1114053815314595
+          },
+          {
+            "rank": 16,
+            "id": "p12",
+            "score": 0.1058042280953193
+          },
+          {
+            "rank": 17,
+            "id": "p21",
+            "score": 0.0889112678013114
+          },
+          {
+            "rank": 18,
+            "id": "p16",
+            "score": 0.07827246850175404
+          },
+          {
+            "rank": 19,
+            "id": "p15",
+            "score": 0.07673801306221933
+          },
+          {
+            "rank": 20,
+            "id": "p14",
+            "score": 0.0679260651400017
+          },
+          {
+            "rank": 21,
+            "id": "p18",
+            "score": 0.06488699102424257
+          },
+          {
+            "rank": 22,
+            "id": "p19",
+            "score": 0.06364874950939632
+          },
+          {
+            "rank": 23,
+            "id": "p10",
+            "score": 0.05081931001674917
+          },
+          {
+            "rank": 24,
+            "id": "p25",
+            "score": 0.048838098891450715
+          },
+          {
+            "rank": 25,
+            "id": "p11",
+            "score": 0.0405104744873026
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] Mount Halvek is the highest point on Velmora Island, at 1,243 metres. Its summit is usually covered in snow from November to March.\n[2] The River Veska is 63 kilometres long and flows from the slopes of Mount Halvek to the sea at Quillhaven. It passes under nine bridges along the way.\n[3] The Corvan Bridge crosses the River Veska in the centre of Quillhaven. It is 212 metres long, rests on five stone arches, and opened in 1931.\n\nQuestion: What is the elevation of Mount Halvek?",
+        "with_context_answer": "1,243 metres.",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 0.632339250001678,
+        "with_context_llm": {
+          "seconds": 0.622478375,
+          "load_seconds": 0.000655792,
+          "prompt_tokens": 198,
+          "output_tokens": 6,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "I couldn't find any information on Mount Halvek, could you please provide more context or details?",
+        "no_context_right": false,
+        "no_context_seconds": 0.8334684590008692,
+        "no_context_llm": {
+          "seconds": 0.832605375,
+          "load_seconds": 0.000573708,
+          "prompt_tokens": 54,
+          "output_tokens": 21,
+          "done_reason": "stop"
+        }
+      },
+      {
+        "pass": 1,
+        "question_id": "q10",
+        "question": "How large can the striped harbour crab grow?",
+        "gold_passage_id": "p17",
+        "gold_answers": [
+          "23"
+        ],
+        "gold_rank": 1,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p17",
+            "score": 0.7606845883157322
+          },
+          {
+            "rank": 2,
+            "id": "p16",
+            "score": 0.275222486033829
+          },
+          {
+            "rank": 3,
+            "id": "p12",
+            "score": 0.25349561828315287
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p17",
+            "score": 0.7606845883157322
+          },
+          {
+            "rank": 2,
+            "id": "p16",
+            "score": 0.275222486033829
+          },
+          {
+            "rank": 3,
+            "id": "p12",
+            "score": 0.25349561828315287
+          },
+          {
+            "rank": 4,
+            "id": "p18",
+            "score": 0.2337074049078286
+          },
+          {
+            "rank": 5,
+            "id": "p02",
+            "score": 0.230217358579752
+          },
+          {
+            "rank": 6,
+            "id": "p08",
+            "score": 0.2069986290839252
+          },
+          {
+            "rank": 7,
+            "id": "p20",
+            "score": 0.20612114471943474
+          },
+          {
+            "rank": 8,
+            "id": "p13",
+            "score": 0.2001410342708054
+          },
+          {
+            "rank": 9,
+            "id": "p14",
+            "score": 0.19867797704036813
+          },
+          {
+            "rank": 10,
+            "id": "p15",
+            "score": 0.19742432685379585
+          },
+          {
+            "rank": 11,
+            "id": "p21",
+            "score": 0.18890315707494568
+          },
+          {
+            "rank": 12,
+            "id": "p23",
+            "score": 0.18560550057143677
+          },
+          {
+            "rank": 13,
+            "id": "p24",
+            "score": 0.184912132150534
+          },
+          {
+            "rank": 14,
+            "id": "p07",
+            "score": 0.1760204547491139
+          },
+          {
+            "rank": 15,
+            "id": "p05",
+            "score": 0.17139518867495643
+          },
+          {
+            "rank": 16,
+            "id": "p01",
+            "score": 0.15658007417830896
+          },
+          {
+            "rank": 17,
+            "id": "p03",
+            "score": 0.15537926702914726
+          },
+          {
+            "rank": 18,
+            "id": "p11",
+            "score": 0.1424033384003926
+          },
+          {
+            "rank": 19,
+            "id": "p06",
+            "score": 0.13918687278991687
+          },
+          {
+            "rank": 20,
+            "id": "p09",
+            "score": 0.13584206815073338
+          },
+          {
+            "rank": 21,
+            "id": "p19",
+            "score": 0.12246295571710802
+          },
+          {
+            "rank": 22,
+            "id": "p22",
+            "score": 0.12168964020366263
+          },
+          {
+            "rank": 23,
+            "id": "p04",
+            "score": 0.1148653245369095
+          },
+          {
+            "rank": 24,
+            "id": "p25",
+            "score": 0.08548936566458938
+          },
+          {
+            "rank": 25,
+            "id": "p10",
+            "score": 0.03906350639786906
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] The striped harbour crab of Quillhaven has orange stripes across its shell. It is most active at low tide and can grow to 23 centimetres across.\n[2] The Velmora marsh wren is a small brown bird found only on Velmora Island. It weighs about 11 grams and weaves its nest from reed stems.\n[3] The Kite Museum in Pellmoor opened in 1968 inside a former boathouse. Its largest exhibit is a box kite with a wingspan of 6 metres.\n\nQuestion: How large can the striped harbour crab grow?",
+        "with_context_answer": "The striped harbour crab can grow to 23 centimetres across.",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 1.1682362080027815,
+        "with_context_llm": {
+          "seconds": 1.15945925,
+          "load_seconds": 0.000647708,
+          "prompt_tokens": 198,
+          "output_tokens": 15,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "The striped harbour crab can grow up to 10 cm (4 inches) in length.",
+        "no_context_right": false,
+        "no_context_seconds": 0.7632120000016585,
+        "no_context_llm": {
+          "seconds": 0.762221625,
+          "load_seconds": 0.000602875,
+          "prompt_tokens": 54,
+          "output_tokens": 19,
+          "done_reason": "stop"
+        }
+      }
+    ],
+    [
+      {
+        "pass": 2,
+        "question_id": "q01",
+        "question": "How tall is the Tarnwick Lighthouse?",
+        "gold_passage_id": "p01",
+        "gold_answers": [
+          "41"
+        ],
+        "gold_rank": 1,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p01",
+            "score": 0.7908585411608242
+          },
+          {
+            "rank": 2,
+            "id": "p03",
+            "score": 0.5144513650525854
+          },
+          {
+            "rank": 3,
+            "id": "p14",
+            "score": 0.4835210200263356
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p01",
+            "score": 0.7908585411608242
+          },
+          {
+            "rank": 2,
+            "id": "p03",
+            "score": 0.5144513650525854
+          },
+          {
+            "rank": 3,
+            "id": "p14",
+            "score": 0.4835210200263356
+          },
+          {
+            "rank": 4,
+            "id": "p05",
+            "score": 0.46803163446914514
+          },
+          {
+            "rank": 5,
+            "id": "p02",
+            "score": 0.4451223145966017
+          },
+          {
+            "rank": 6,
+            "id": "p18",
+            "score": 0.42301689234600226
+          },
+          {
+            "rank": 7,
+            "id": "p20",
+            "score": 0.3919474980594776
+          },
+          {
+            "rank": 8,
+            "id": "p07",
+            "score": 0.3831134249425524
+          },
+          {
+            "rank": 9,
+            "id": "p10",
+            "score": 0.379593930840501
+          },
+          {
+            "rank": 10,
+            "id": "p09",
+            "score": 0.36978254456105325
+          },
+          {
+            "rank": 11,
+            "id": "p25",
+            "score": 0.3375558268044317
+          },
+          {
+            "rank": 12,
+            "id": "p22",
+            "score": 0.3333770336124893
+          },
+          {
+            "rank": 13,
+            "id": "p12",
+            "score": 0.3209362256005122
+          },
+          {
+            "rank": 14,
+            "id": "p13",
+            "score": 0.3016205739033888
+          },
+          {
+            "rank": 15,
+            "id": "p23",
+            "score": 0.2882929517896306
+          },
+          {
+            "rank": 16,
+            "id": "p08",
+            "score": 0.2761838218707163
+          },
+          {
+            "rank": 17,
+            "id": "p24",
+            "score": 0.2624651862156985
+          },
+          {
+            "rank": 18,
+            "id": "p16",
+            "score": 0.2621341083360546
+          },
+          {
+            "rank": 19,
+            "id": "p17",
+            "score": 0.24141002585172633
+          },
+          {
+            "rank": 20,
+            "id": "p04",
+            "score": 0.21354538714162932
+          },
+          {
+            "rank": 21,
+            "id": "p15",
+            "score": 0.1653866983221977
+          },
+          {
+            "rank": 22,
+            "id": "p11",
+            "score": 0.162405249013489
+          },
+          {
+            "rank": 23,
+            "id": "p06",
+            "score": 0.14617441151790905
+          },
+          {
+            "rank": 24,
+            "id": "p21",
+            "score": 0.11961244260024508
+          },
+          {
+            "rank": 25,
+            "id": "p19",
+            "score": 0.10901824381445416
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] The Tarnwick Lighthouse stands 41 metres tall on the northern tip of Velmora Island. Its lamp was first lit in 1887, and the tower is painted white with a single green band.\n[2] The Pellmoor Lighthouse stands on the shore of Lake Marren and is the shortest of the three lighthouses on Velmora Island, at 19 metres. It is built of red brick, and its light flashes once every 12 seconds.\n[3] The Tarnwick water taxi runs every 20 minutes across Tarnwick Bay. Each boat is painted yellow and has seats for 16 passengers.\n\nQuestion: How tall is the Tarnwick Lighthouse?",
+        "with_context_answer": "The Tarnwick Lighthouse stands 41 metres tall.",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 0.49204541699873516,
+        "with_context_llm": {
+          "seconds": 0.482717875,
+          "load_seconds": 0.000628208,
+          "prompt_tokens": 219,
+          "output_tokens": 13,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "The Tarnhow Lighthouse, not Tarnwick, is approximately 25 meters (82 feet) tall.",
+        "no_context_right": false,
+        "no_context_seconds": 0.9440747500011639,
+        "no_context_llm": {
+          "seconds": 0.943133125,
+          "load_seconds": 0.000590833,
+          "prompt_tokens": 55,
+          "output_tokens": 24,
+          "done_reason": "stop"
+        }
+      },
+      {
+        "pass": 2,
+        "question_id": "q02",
+        "question": "How many steps lead up to the lantern room of the Skerrow Lighthouse?",
+        "gold_passage_id": "p02",
+        "gold_answers": [
+          "168"
+        ],
+        "gold_rank": 1,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p02",
+            "score": 0.6991265229379513
+          },
+          {
+            "rank": 2,
+            "id": "p01",
+            "score": 0.4766974442633631
+          },
+          {
+            "rank": 3,
+            "id": "p03",
+            "score": 0.46420246948290417
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p02",
+            "score": 0.6991265229379513
+          },
+          {
+            "rank": 2,
+            "id": "p01",
+            "score": 0.4766974442633631
+          },
+          {
+            "rank": 3,
+            "id": "p03",
+            "score": 0.46420246948290417
+          },
+          {
+            "rank": 4,
+            "id": "p04",
+            "score": 0.3068737465351135
+          },
+          {
+            "rank": 5,
+            "id": "p07",
+            "score": 0.30322601820095146
+          },
+          {
+            "rank": 6,
+            "id": "p14",
+            "score": 0.2733268853887551
+          },
+          {
+            "rank": 7,
+            "id": "p09",
+            "score": 0.27215024434979473
+          },
+          {
+            "rank": 8,
+            "id": "p11",
+            "score": 0.2710668062642456
+          },
+          {
+            "rank": 9,
+            "id": "p12",
+            "score": 0.26560426626784595
+          },
+          {
+            "rank": 10,
+            "id": "p10",
+            "score": 0.26400500248983005
+          },
+          {
+            "rank": 11,
+            "id": "p08",
+            "score": 0.25718206933734544
+          },
+          {
+            "rank": 12,
+            "id": "p18",
+            "score": 0.2477961432624515
+          },
+          {
+            "rank": 13,
+            "id": "p05",
+            "score": 0.23082860840548813
+          },
+          {
+            "rank": 14,
+            "id": "p16",
+            "score": 0.21486736658369956
+          },
+          {
+            "rank": 15,
+            "id": "p22",
+            "score": 0.21048134559727713
+          },
+          {
+            "rank": 16,
+            "id": "p13",
+            "score": 0.20548765807537725
+          },
+          {
+            "rank": 17,
+            "id": "p20",
+            "score": 0.19440846779081628
+          },
+          {
+            "rank": 18,
+            "id": "p24",
+            "score": 0.18549967583704374
+          },
+          {
+            "rank": 19,
+            "id": "p17",
+            "score": 0.18206273520990834
+          },
+          {
+            "rank": 20,
+            "id": "p06",
+            "score": 0.16738592322837922
+          },
+          {
+            "rank": 21,
+            "id": "p25",
+            "score": 0.1671241028997288
+          },
+          {
+            "rank": 22,
+            "id": "p19",
+            "score": 0.16284923084472208
+          },
+          {
+            "rank": 23,
+            "id": "p15",
+            "score": 0.14236537764431617
+          },
+          {
+            "rank": 24,
+            "id": "p23",
+            "score": 0.14107680678650017
+          },
+          {
+            "rank": 25,
+            "id": "p21",
+            "score": 0.1264922331499403
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] The Skerrow Lighthouse is a 33-metre stone tower at the entrance to Quillhaven harbour. Visitors climb 168 steps to reach its lantern room, which was added in 1902.\n[2] The Tarnwick Lighthouse stands 41 metres tall on the northern tip of Velmora Island. Its lamp was first lit in 1887, and the tower is painted white with a single green band.\n[3] The Pellmoor Lighthouse stands on the shore of Lake Marren and is the shortest of the three lighthouses on Velmora Island, at 19 metres. It is built of red brick, and its light flashes once every 12 seconds.\n\nQuestion: How many steps lead up to the lantern room of the Skerrow Lighthouse?",
+        "with_context_answer": "168.",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 0.12493866700242506,
+        "with_context_llm": {
+          "seconds": 0.115836833,
+          "load_seconds": 0.000708416,
+          "prompt_tokens": 238,
+          "output_tokens": 3,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "I couldn't find any information on the Skerrow Lighthouse, including the number of steps leading to its lantern room.",
+        "no_context_right": false,
+        "no_context_seconds": 1.0391072089987574,
+        "no_context_llm": {
+          "seconds": 1.038175375,
+          "load_seconds": 0.0017025,
+          "prompt_tokens": 62,
+          "output_tokens": 26,
+          "done_reason": "stop"
+        }
+      },
+      {
+        "pass": 2,
+        "question_id": "q03",
+        "question": "How many paper lanterns are released on the river during the Veskalight Festival?",
+        "gold_passage_id": "p04",
+        "gold_answers": [
+          "640"
+        ],
+        "gold_rank": 1,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p04",
+            "score": 0.7214064784852817
+          },
+          {
+            "rank": 2,
+            "id": "p24",
+            "score": 0.41075598665865226
+          },
+          {
+            "rank": 3,
+            "id": "p07",
+            "score": 0.3713283844112359
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p04",
+            "score": 0.7214064784852817
+          },
+          {
+            "rank": 2,
+            "id": "p24",
+            "score": 0.41075598665865226
+          },
+          {
+            "rank": 3,
+            "id": "p07",
+            "score": 0.3713283844112359
+          },
+          {
+            "rank": 4,
+            "id": "p06",
+            "score": 0.3523628635596936
+          },
+          {
+            "rank": 5,
+            "id": "p03",
+            "score": 0.3417066385974049
+          },
+          {
+            "rank": 6,
+            "id": "p10",
+            "score": 0.3376654923228381
+          },
+          {
+            "rank": 7,
+            "id": "p01",
+            "score": 0.3129527790059668
+          },
+          {
+            "rank": 8,
+            "id": "p16",
+            "score": 0.3122408667905373
+          },
+          {
+            "rank": 9,
+            "id": "p05",
+            "score": 0.2940559497032521
+          },
+          {
+            "rank": 10,
+            "id": "p02",
+            "score": 0.2839025326142068
+          },
+          {
+            "rank": 11,
+            "id": "p19",
+            "score": 0.2801466218153512
+          },
+          {
+            "rank": 12,
+            "id": "p12",
+            "score": 0.2681339528198974
+          },
+          {
+            "rank": 13,
+            "id": "p21",
+            "score": 0.2521169860449798
+          },
+          {
+            "rank": 14,
+            "id": "p15",
+            "score": 0.24390760715807042
+          },
+          {
+            "rank": 15,
+            "id": "p14",
+            "score": 0.2433056392285274
+          },
+          {
+            "rank": 16,
+            "id": "p18",
+            "score": 0.23731424368340803
+          },
+          {
+            "rank": 17,
+            "id": "p11",
+            "score": 0.23669735349509535
+          },
+          {
+            "rank": 18,
+            "id": "p25",
+            "score": 0.2316542484149696
+          },
+          {
+            "rank": 19,
+            "id": "p13",
+            "score": 0.226246494862096
+          },
+          {
+            "rank": 20,
+            "id": "p20",
+            "score": 0.2112054988860079
+          },
+          {
+            "rank": 21,
+            "id": "p23",
+            "score": 0.20286464569319596
+          },
+          {
+            "rank": 22,
+            "id": "p22",
+            "score": 0.17469841362142075
+          },
+          {
+            "rank": 23,
+            "id": "p17",
+            "score": 0.13898870383007966
+          },
+          {
+            "rank": 24,
+            "id": "p09",
+            "score": 0.12916775963319094
+          },
+          {
+            "rank": 25,
+            "id": "p08",
+            "score": 0.10006308258272714
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] The Veskalight Festival of Quillhaven is held every year on the second Saturday of October. Residents float 640 paper lanterns down the River Veska, and the evening ends with a brass band concert on the quay.\n[2] The River Veska is 63 kilometres long and flows from the slopes of Mount Halvek to the sea at Quillhaven. It passes under nine bridges along the way.\n[3] The Corvan Bridge crosses the River Veska in the centre of Quillhaven. It is 212 metres long, rests on five stone arches, and opened in 1931.\n\nQuestion: How many paper lanterns are released on the river during the Veskalight Festival?",
+        "with_context_answer": "640.",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 0.6241254170017783,
+        "with_context_llm": {
+          "seconds": 0.614734875,
+          "load_seconds": 0.000603167,
+          "prompt_tokens": 220,
+          "output_tokens": 3,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "I couldn't find any information on the Veskalight Festival, but I can tell you that the Vesak Lantern Festival in Thailand releases over 100,000 paper lanterns into the sky.",
+        "no_context_right": false,
+        "no_context_seconds": 1.563823707998381,
+        "no_context_llm": {
+          "seconds": 1.562516625,
+          "load_seconds": 0.000871333,
+          "prompt_tokens": 62,
+          "output_tokens": 40,
+          "done_reason": "stop"
+        }
+      },
+      {
+        "pass": 2,
+        "question_id": "q04",
+        "question": "Which dish is traditionally served at the Veskalight Festival?",
+        "gold_passage_id": "p19",
+        "gold_answers": [
+          "honey cake"
+        ],
+        "gold_rank": 2,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p04",
+            "score": 0.6782171472933887
+          },
+          {
+            "rank": 2,
+            "id": "p19",
+            "score": 0.4159791061947856
+          },
+          {
+            "rank": 3,
+            "id": "p24",
+            "score": 0.4015592555193295
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p04",
+            "score": 0.6782171472933887
+          },
+          {
+            "rank": 2,
+            "id": "p19",
+            "score": 0.4159791061947856
+          },
+          {
+            "rank": 3,
+            "id": "p24",
+            "score": 0.4015592555193295
+          },
+          {
+            "rank": 4,
+            "id": "p06",
+            "score": 0.35699688804413227
+          },
+          {
+            "rank": 5,
+            "id": "p07",
+            "score": 0.3157273036682595
+          },
+          {
+            "rank": 6,
+            "id": "p10",
+            "score": 0.29005811802429327
+          },
+          {
+            "rank": 7,
+            "id": "p15",
+            "score": 0.27076028723551293
+          },
+          {
+            "rank": 8,
+            "id": "p16",
+            "score": 0.2538582285972226
+          },
+          {
+            "rank": 9,
+            "id": "p01",
+            "score": 0.24825745542146732
+          },
+          {
+            "rank": 10,
+            "id": "p22",
+            "score": 0.24797645686975148
+          },
+          {
+            "rank": 11,
+            "id": "p03",
+            "score": 0.24684570950362342
+          },
+          {
+            "rank": 12,
+            "id": "p18",
+            "score": 0.2326458602598287
+          },
+          {
+            "rank": 13,
+            "id": "p05",
+            "score": 0.2173763090561776
+          },
+          {
+            "rank": 14,
+            "id": "p25",
+            "score": 0.21385122269103907
+          },
+          {
+            "rank": 15,
+            "id": "p21",
+            "score": 0.20260382892567524
+          },
+          {
+            "rank": 16,
+            "id": "p20",
+            "score": 0.19713339692898257
+          },
+          {
+            "rank": 17,
+            "id": "p12",
+            "score": 0.19165811064394456
+          },
+          {
+            "rank": 18,
+            "id": "p23",
+            "score": 0.153947150856383
+          },
+          {
+            "rank": 19,
+            "id": "p02",
+            "score": 0.14549996624511358
+          },
+          {
+            "rank": 20,
+            "id": "p14",
+            "score": 0.13272818497476535
+          },
+          {
+            "rank": 21,
+            "id": "p09",
+            "score": 0.11897758718254982
+          },
+          {
+            "rank": 22,
+            "id": "p11",
+            "score": 0.109769382488114
+          },
+          {
+            "rank": 23,
+            "id": "p17",
+            "score": 0.10514718868247079
+          },
+          {
+            "rank": 24,
+            "id": "p13",
+            "score": 0.08162785390983053
+          },
+          {
+            "rank": 25,
+            "id": "p08",
+            "score": 0.003992248654344208
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] The Veskalight Festival of Quillhaven is held every year on the second Saturday of October. Residents float 640 paper lanterns down the River Veska, and the evening ends with a brass band concert on the quay.\n[2] Quillhaven honey cake is baked in seven thin layers with a filling of spiced pear. It is traditionally served at the Veskalight Festival.\n[3] The River Veska is 63 kilometres long and flows from the slopes of Mount Halvek to the sea at Quillhaven. It passes under nine bridges along the way.\n\nQuestion: Which dish is traditionally served at the Veskalight Festival?",
+        "with_context_answer": "Quillhaven honey cake.",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 0.5818665830011014,
+        "with_context_llm": {
+          "seconds": 0.556201875,
+          "load_seconds": 0.000435167,
+          "prompt_tokens": 207,
+          "output_tokens": 7,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "I couldn't find any information on the \"Veskalight Festival\".",
+        "no_context_right": false,
+        "no_context_seconds": 0.7032275839992508,
+        "no_context_llm": {
+          "seconds": 0.70232975,
+          "load_seconds": 0.000655916,
+          "prompt_tokens": 57,
+          "output_tokens": 16,
+          "done_reason": "stop"
+        }
+      },
+      {
+        "pass": 2,
+        "question_id": "q05",
+        "question": "What is the length of the Corvan Bridge?",
+        "gold_passage_id": "p07",
+        "gold_answers": [
+          "212"
+        ],
+        "gold_rank": 1,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p07",
+            "score": 0.6847180817986701
+          },
+          {
+            "rank": 2,
+            "id": "p08",
+            "score": 0.47728951425214755
+          },
+          {
+            "rank": 3,
+            "id": "p24",
+            "score": 0.3849905566642062
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p07",
+            "score": 0.6847180817986701
+          },
+          {
+            "rank": 2,
+            "id": "p08",
+            "score": 0.47728951425214755
+          },
+          {
+            "rank": 3,
+            "id": "p24",
+            "score": 0.3849905566642062
+          },
+          {
+            "rank": 4,
+            "id": "p09",
+            "score": 0.3604525522509303
+          },
+          {
+            "rank": 5,
+            "id": "p13",
+            "score": 0.3360935241272147
+          },
+          {
+            "rank": 6,
+            "id": "p01",
+            "score": 0.319583853827653
+          },
+          {
+            "rank": 7,
+            "id": "p05",
+            "score": 0.31578768936767104
+          },
+          {
+            "rank": 8,
+            "id": "p03",
+            "score": 0.3126237472187095
+          },
+          {
+            "rank": 9,
+            "id": "p02",
+            "score": 0.251672334323857
+          },
+          {
+            "rank": 10,
+            "id": "p14",
+            "score": 0.23385275163747396
+          },
+          {
+            "rank": 11,
+            "id": "p23",
+            "score": 0.21904223517790608
+          },
+          {
+            "rank": 12,
+            "id": "p22",
+            "score": 0.1983001216283528
+          },
+          {
+            "rank": 13,
+            "id": "p17",
+            "score": 0.19642275652366112
+          },
+          {
+            "rank": 14,
+            "id": "p18",
+            "score": 0.19362886133476287
+          },
+          {
+            "rank": 15,
+            "id": "p12",
+            "score": 0.18816535618648986
+          },
+          {
+            "rank": 16,
+            "id": "p20",
+            "score": 0.17263181519156942
+          },
+          {
+            "rank": 17,
+            "id": "p16",
+            "score": 0.1472467835440555
+          },
+          {
+            "rank": 18,
+            "id": "p15",
+            "score": 0.14666420782895895
+          },
+          {
+            "rank": 19,
+            "id": "p25",
+            "score": 0.14305422273354648
+          },
+          {
+            "rank": 20,
+            "id": "p10",
+            "score": 0.12625996836471398
+          },
+          {
+            "rank": 21,
+            "id": "p11",
+            "score": 0.10090372506324084
+          },
+          {
+            "rank": 22,
+            "id": "p21",
+            "score": 0.07517153135343199
+          },
+          {
+            "rank": 23,
+            "id": "p06",
+            "score": 0.06127751994933279
+          },
+          {
+            "rank": 24,
+            "id": "p19",
+            "score": 0.03176706787876932
+          },
+          {
+            "rank": 25,
+            "id": "p04",
+            "score": 0.03044702487794747
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] The Corvan Bridge crosses the River Veska in the centre of Quillhaven. It is 212 metres long, rests on five stone arches, and opened in 1931.\n[2] The Heron Footbridge in Pellmoor is a wooden bridge only 38 metres long. It was rebuilt in 1976, and its handrails are painted blue.\n[3] The River Veska is 63 kilometres long and flows from the slopes of Mount Halvek to the sea at Quillhaven. It passes under nine bridges along the way.\n\nQuestion: What is the length of the Corvan Bridge?",
+        "with_context_answer": "The Corvan Bridge is 212 metres long.",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 1.027036584000598,
+        "with_context_llm": {
+          "seconds": 1.018042083,
+          "load_seconds": 0.000623792,
+          "prompt_tokens": 202,
+          "output_tokens": 11,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "I couldn't find any information on the Corvan Bridge, could you provide more context or details?",
+        "no_context_right": false,
+        "no_context_seconds": 0.8310320419986965,
+        "no_context_llm": {
+          "seconds": 0.830221208,
+          "load_seconds": 0.0006515,
+          "prompt_tokens": 55,
+          "output_tokens": 21,
+          "done_reason": "stop"
+        }
+      },
+      {
+        "pass": 2,
+        "question_id": "q06",
+        "question": "How long does it take to cross Lake Marren by boat?",
+        "gold_passage_id": "p13",
+        "gold_answers": [
+          "35"
+        ],
+        "gold_rank": 1,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p13",
+            "score": 0.7169900069557118
+          },
+          {
+            "rank": 2,
+            "id": "p23",
+            "score": 0.4884080319349934
+          },
+          {
+            "rank": 3,
+            "id": "p15",
+            "score": 0.4715302023222066
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p13",
+            "score": 0.7169900069557118
+          },
+          {
+            "rank": 2,
+            "id": "p23",
+            "score": 0.4884080319349934
+          },
+          {
+            "rank": 3,
+            "id": "p15",
+            "score": 0.4715302023222066
+          },
+          {
+            "rank": 4,
+            "id": "p03",
+            "score": 0.4288128127157314
+          },
+          {
+            "rank": 5,
+            "id": "p24",
+            "score": 0.4195663317426291
+          },
+          {
+            "rank": 6,
+            "id": "p07",
+            "score": 0.4081699510165761
+          },
+          {
+            "rank": 7,
+            "id": "p14",
+            "score": 0.36696222340835327
+          },
+          {
+            "rank": 8,
+            "id": "p05",
+            "score": 0.3581693138019739
+          },
+          {
+            "rank": 9,
+            "id": "p25",
+            "score": 0.3472943340424877
+          },
+          {
+            "rank": 10,
+            "id": "p08",
+            "score": 0.29006608045832855
+          },
+          {
+            "rank": 11,
+            "id": "p12",
+            "score": 0.2618764020785632
+          },
+          {
+            "rank": 12,
+            "id": "p02",
+            "score": 0.2525690439631194
+          },
+          {
+            "rank": 13,
+            "id": "p17",
+            "score": 0.2521474128800192
+          },
+          {
+            "rank": 14,
+            "id": "p10",
+            "score": 0.24790806486091801
+          },
+          {
+            "rank": 15,
+            "id": "p01",
+            "score": 0.24522032388732273
+          },
+          {
+            "rank": 16,
+            "id": "p22",
+            "score": 0.23983364566410242
+          },
+          {
+            "rank": 17,
+            "id": "p04",
+            "score": 0.23045521416811773
+          },
+          {
+            "rank": 18,
+            "id": "p16",
+            "score": 0.22904711567008465
+          },
+          {
+            "rank": 19,
+            "id": "p18",
+            "score": 0.22420864567181262
+          },
+          {
+            "rank": 20,
+            "id": "p09",
+            "score": 0.19883672520585263
+          },
+          {
+            "rank": 21,
+            "id": "p06",
+            "score": 0.14947683824037317
+          },
+          {
+            "rank": 22,
+            "id": "p20",
+            "score": 0.106934995372537
+          },
+          {
+            "rank": 23,
+            "id": "p19",
+            "score": 0.0969960471185417
+          },
+          {
+            "rank": 24,
+            "id": "p21",
+            "score": 0.07314440317551597
+          },
+          {
+            "rank": 25,
+            "id": "p11",
+            "score": 0.010384217991918233
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] The Marren Ferry crosses Lake Marren from Pellmoor to the western shore in 35 minutes. The boat is named the Grey Heron and carries up to 80 passengers.\n[2] Lake Marren is the largest lake on Velmora Island, with a surface area of 18 square kilometres. At its deepest point it reaches 96 metres.\n[3] The paddle steamer Silver Otter makes a two-hour evening cruise around Velmora Island every Friday. It was launched in 1924 and is the oldest working boat on the island.\n\nQuestion: How long does it take to cross Lake Marren by boat?",
+        "with_context_answer": "35 minutes.",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 0.7723954579996644,
+        "with_context_llm": {
+          "seconds": 0.753536459,
+          "load_seconds": 0.00052275,
+          "prompt_tokens": 205,
+          "output_tokens": 4,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "I couldn't find any information on a lake called \"Lake Marren\".",
+        "no_context_right": false,
+        "no_context_seconds": 0.706218916002399,
+        "no_context_llm": {
+          "seconds": 0.705207125,
+          "load_seconds": 0.000640375,
+          "prompt_tokens": 58,
+          "output_tokens": 16,
+          "done_reason": "stop"
+        }
+      },
+      {
+        "pass": 2,
+        "question_id": "q07",
+        "question": "How many timepieces are on display at the Velmora Clock Museum?",
+        "gold_passage_id": "p10",
+        "gold_answers": [
+          "340"
+        ],
+        "gold_rank": 1,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p10",
+            "score": 0.7566121072441863
+          },
+          {
+            "rank": 2,
+            "id": "p11",
+            "score": 0.40115858905532364
+          },
+          {
+            "rank": 3,
+            "id": "p04",
+            "score": 0.3538189347171237
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p10",
+            "score": 0.7566121072441863
+          },
+          {
+            "rank": 2,
+            "id": "p11",
+            "score": 0.40115858905532364
+          },
+          {
+            "rank": 3,
+            "id": "p04",
+            "score": 0.3538189347171237
+          },
+          {
+            "rank": 4,
+            "id": "p12",
+            "score": 0.3306204421776634
+          },
+          {
+            "rank": 5,
+            "id": "p15",
+            "score": 0.3298449575074909
+          },
+          {
+            "rank": 6,
+            "id": "p03",
+            "score": 0.32272725607965613
+          },
+          {
+            "rank": 7,
+            "id": "p05",
+            "score": 0.28949143709473973
+          },
+          {
+            "rank": 8,
+            "id": "p16",
+            "score": 0.2866790528556176
+          },
+          {
+            "rank": 9,
+            "id": "p01",
+            "score": 0.26885464601917874
+          },
+          {
+            "rank": 10,
+            "id": "p18",
+            "score": 0.2623920367342811
+          },
+          {
+            "rank": 11,
+            "id": "p09",
+            "score": 0.2541496935921461
+          },
+          {
+            "rank": 12,
+            "id": "p06",
+            "score": 0.24194324999481376
+          },
+          {
+            "rank": 13,
+            "id": "p22",
+            "score": 0.21643772673153727
+          },
+          {
+            "rank": 14,
+            "id": "p25",
+            "score": 0.21566492359100783
+          },
+          {
+            "rank": 15,
+            "id": "p07",
+            "score": 0.20632081203073627
+          },
+          {
+            "rank": 16,
+            "id": "p23",
+            "score": 0.16436158087911615
+          },
+          {
+            "rank": 17,
+            "id": "p02",
+            "score": 0.16114070837618605
+          },
+          {
+            "rank": 18,
+            "id": "p19",
+            "score": 0.15925806104140788
+          },
+          {
+            "rank": 19,
+            "id": "p08",
+            "score": 0.15137725930556878
+          },
+          {
+            "rank": 20,
+            "id": "p13",
+            "score": 0.15050966158106555
+          },
+          {
+            "rank": 21,
+            "id": "p24",
+            "score": 0.14675011450995923
+          },
+          {
+            "rank": 22,
+            "id": "p14",
+            "score": 0.13835922646628349
+          },
+          {
+            "rank": 23,
+            "id": "p20",
+            "score": 0.11342644751593163
+          },
+          {
+            "rank": 24,
+            "id": "p17",
+            "score": 0.08062730650271453
+          },
+          {
+            "rank": 25,
+            "id": "p21",
+            "score": 0.053824918083151874
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] The Velmora Clock Museum in Tarnwick displays 340 clocks and watches. Its oldest exhibit is a water clock, and the museum is closed on Mondays.\n[2] The Museum of Buttons in Quillhaven holds a collection of more than 9,000 buttons. Its rarest item is a button carved from amber, which is displayed in Room 4.\n[3] The Veskalight Festival of Quillhaven is held every year on the second Saturday of October. Residents float 640 paper lanterns down the River Veska, and the evening ends with a brass band concert on the quay.\n\nQuestion: How many timepieces are on display at the Velmora Clock Museum?",
+        "with_context_answer": "340",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 0.09033487499982584,
+        "with_context_llm": {
+          "seconds": 0.080831458,
+          "load_seconds": 0.000576083,
+          "prompt_tokens": 217,
+          "output_tokens": 2,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "I couldn't find any information on the Velmora Clock Museum, so I'm unable to provide an answer.",
+        "no_context_right": false,
+        "no_context_seconds": 0.9926188329991419,
+        "no_context_llm": {
+          "seconds": 0.991707292,
+          "load_seconds": 0.000568834,
+          "prompt_tokens": 60,
+          "output_tokens": 24,
+          "done_reason": "stop"
+        }
+      },
+      {
+        "pass": 2,
+        "question_id": "q08",
+        "question": "What is the name of the paddle steamer that cruises around Velmora Island?",
+        "gold_passage_id": "p15",
+        "gold_answers": [
+          "Silver Otter"
+        ],
+        "gold_rank": 1,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p15",
+            "score": 0.7428866390260199
+          },
+          {
+            "rank": 2,
+            "id": "p25",
+            "score": 0.5082371574671043
+          },
+          {
+            "rank": 3,
+            "id": "p23",
+            "score": 0.491660086733092
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p15",
+            "score": 0.7428866390260199
+          },
+          {
+            "rank": 2,
+            "id": "p25",
+            "score": 0.5082371574671043
+          },
+          {
+            "rank": 3,
+            "id": "p23",
+            "score": 0.491660086733092
+          },
+          {
+            "rank": 4,
+            "id": "p18",
+            "score": 0.4491122351402627
+          },
+          {
+            "rank": 5,
+            "id": "p16",
+            "score": 0.4411505853632795
+          },
+          {
+            "rank": 6,
+            "id": "p03",
+            "score": 0.43775770910837264
+          },
+          {
+            "rank": 7,
+            "id": "p22",
+            "score": 0.42388242482414007
+          },
+          {
+            "rank": 8,
+            "id": "p13",
+            "score": 0.3619535990120611
+          },
+          {
+            "rank": 9,
+            "id": "p24",
+            "score": 0.3460756596512026
+          },
+          {
+            "rank": 10,
+            "id": "p01",
+            "score": 0.32561941974867414
+          },
+          {
+            "rank": 11,
+            "id": "p04",
+            "score": 0.31263920737606343
+          },
+          {
+            "rank": 12,
+            "id": "p09",
+            "score": 0.30045925181060845
+          },
+          {
+            "rank": 13,
+            "id": "p10",
+            "score": 0.2819767284581877
+          },
+          {
+            "rank": 14,
+            "id": "p19",
+            "score": 0.26872454100830917
+          },
+          {
+            "rank": 15,
+            "id": "p14",
+            "score": 0.2557864303643029
+          },
+          {
+            "rank": 16,
+            "id": "p12",
+            "score": 0.24293446408300812
+          },
+          {
+            "rank": 17,
+            "id": "p07",
+            "score": 0.2408795350883412
+          },
+          {
+            "rank": 18,
+            "id": "p06",
+            "score": 0.17585138193054403
+          },
+          {
+            "rank": 19,
+            "id": "p17",
+            "score": 0.15544373821581212
+          },
+          {
+            "rank": 20,
+            "id": "p20",
+            "score": 0.1533300734424401
+          },
+          {
+            "rank": 21,
+            "id": "p05",
+            "score": 0.15251986443531815
+          },
+          {
+            "rank": 22,
+            "id": "p02",
+            "score": 0.1518003452229379
+          },
+          {
+            "rank": 23,
+            "id": "p11",
+            "score": 0.1269455543604627
+          },
+          {
+            "rank": 24,
+            "id": "p08",
+            "score": 0.10445105322100218
+          },
+          {
+            "rank": 25,
+            "id": "p21",
+            "score": 0.07775807411166943
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] The paddle steamer Silver Otter makes a two-hour evening cruise around Velmora Island every Friday. It was launched in 1924 and is the oldest working boat on the island.\n[2] Velmora Island has three towns: Tarnwick in the north, Quillhaven in the south, and Pellmoor on the eastern shore of Lake Marren. A single railway line links Tarnwick and Quillhaven.\n[3] Lake Marren is the largest lake on Velmora Island, with a surface area of 18 square kilometres. At its deepest point it reaches 96 metres.\n\nQuestion: What is the name of the paddle steamer that cruises around Velmora Island?",
+        "with_context_answer": "1. The paddle steamer Silver Otter.",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 0.41985845800081734,
+        "with_context_llm": {
+          "seconds": 0.410804083,
+          "load_seconds": 0.000528458,
+          "prompt_tokens": 221,
+          "output_tokens": 11,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "I couldn't find any information on a paddle steamer that cruises around Velmora Island.",
+        "no_context_right": false,
+        "no_context_seconds": 0.8575247499975376,
+        "no_context_llm": {
+          "seconds": 0.856583709,
+          "load_seconds": 0.000598959,
+          "prompt_tokens": 63,
+          "output_tokens": 21,
+          "done_reason": "stop"
+        }
+      },
+      {
+        "pass": 2,
+        "question_id": "q09",
+        "question": "What is the elevation of Mount Halvek?",
+        "gold_passage_id": "p22",
+        "gold_answers": [
+          "1243"
+        ],
+        "gold_rank": 1,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p22",
+            "score": 0.696453505218789
+          },
+          {
+            "rank": 2,
+            "id": "p24",
+            "score": 0.4374270595699607
+          },
+          {
+            "rank": 3,
+            "id": "p07",
+            "score": 0.2669672789582818
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p22",
+            "score": 0.696453505218789
+          },
+          {
+            "rank": 2,
+            "id": "p24",
+            "score": 0.4374270595699607
+          },
+          {
+            "rank": 3,
+            "id": "p07",
+            "score": 0.2669672789582818
+          },
+          {
+            "rank": 4,
+            "id": "p09",
+            "score": 0.26515629070709457
+          },
+          {
+            "rank": 5,
+            "id": "p01",
+            "score": 0.2572363295162345
+          },
+          {
+            "rank": 6,
+            "id": "p02",
+            "score": 0.2034522414874289
+          },
+          {
+            "rank": 7,
+            "id": "p05",
+            "score": 0.19588603720314898
+          },
+          {
+            "rank": 8,
+            "id": "p03",
+            "score": 0.18440110291299858
+          },
+          {
+            "rank": 9,
+            "id": "p20",
+            "score": 0.1795313204374463
+          },
+          {
+            "rank": 10,
+            "id": "p17",
+            "score": 0.17315115477833762
+          },
+          {
+            "rank": 11,
+            "id": "p08",
+            "score": 0.16856949508476177
+          },
+          {
+            "rank": 12,
+            "id": "p23",
+            "score": 0.1625978414487708
+          },
+          {
+            "rank": 13,
+            "id": "p06",
+            "score": 0.15480709521432243
+          },
+          {
+            "rank": 14,
+            "id": "p13",
+            "score": 0.1168691928485354
+          },
+          {
+            "rank": 15,
+            "id": "p04",
+            "score": 0.1114053815314595
+          },
+          {
+            "rank": 16,
+            "id": "p12",
+            "score": 0.1058042280953193
+          },
+          {
+            "rank": 17,
+            "id": "p21",
+            "score": 0.0889112678013114
+          },
+          {
+            "rank": 18,
+            "id": "p16",
+            "score": 0.07827246850175404
+          },
+          {
+            "rank": 19,
+            "id": "p15",
+            "score": 0.07673801306221933
+          },
+          {
+            "rank": 20,
+            "id": "p14",
+            "score": 0.0679260651400017
+          },
+          {
+            "rank": 21,
+            "id": "p18",
+            "score": 0.06488699102424257
+          },
+          {
+            "rank": 22,
+            "id": "p19",
+            "score": 0.06364874950939632
+          },
+          {
+            "rank": 23,
+            "id": "p10",
+            "score": 0.05081931001674917
+          },
+          {
+            "rank": 24,
+            "id": "p25",
+            "score": 0.048838098891450715
+          },
+          {
+            "rank": 25,
+            "id": "p11",
+            "score": 0.0405104744873026
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] Mount Halvek is the highest point on Velmora Island, at 1,243 metres. Its summit is usually covered in snow from November to March.\n[2] The River Veska is 63 kilometres long and flows from the slopes of Mount Halvek to the sea at Quillhaven. It passes under nine bridges along the way.\n[3] The Corvan Bridge crosses the River Veska in the centre of Quillhaven. It is 212 metres long, rests on five stone arches, and opened in 1931.\n\nQuestion: What is the elevation of Mount Halvek?",
+        "with_context_answer": "1,243 metres.",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 0.2366158339973481,
+        "with_context_llm": {
+          "seconds": 0.227611458,
+          "load_seconds": 0.000670208,
+          "prompt_tokens": 198,
+          "output_tokens": 6,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "I couldn't find any information on Mount Halvek, could you please provide more context or details?",
+        "no_context_right": false,
+        "no_context_seconds": 0.8282398339979409,
+        "no_context_llm": {
+          "seconds": 0.827421958,
+          "load_seconds": 0.000542416,
+          "prompt_tokens": 54,
+          "output_tokens": 21,
+          "done_reason": "stop"
+        }
+      },
+      {
+        "pass": 2,
+        "question_id": "q10",
+        "question": "How large can the striped harbour crab grow?",
+        "gold_passage_id": "p17",
+        "gold_answers": [
+          "23"
+        ],
+        "gold_rank": 1,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p17",
+            "score": 0.7606845883157322
+          },
+          {
+            "rank": 2,
+            "id": "p16",
+            "score": 0.275222486033829
+          },
+          {
+            "rank": 3,
+            "id": "p12",
+            "score": 0.25349561828315287
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p17",
+            "score": 0.7606845883157322
+          },
+          {
+            "rank": 2,
+            "id": "p16",
+            "score": 0.275222486033829
+          },
+          {
+            "rank": 3,
+            "id": "p12",
+            "score": 0.25349561828315287
+          },
+          {
+            "rank": 4,
+            "id": "p18",
+            "score": 0.2337074049078286
+          },
+          {
+            "rank": 5,
+            "id": "p02",
+            "score": 0.230217358579752
+          },
+          {
+            "rank": 6,
+            "id": "p08",
+            "score": 0.2069986290839252
+          },
+          {
+            "rank": 7,
+            "id": "p20",
+            "score": 0.20612114471943474
+          },
+          {
+            "rank": 8,
+            "id": "p13",
+            "score": 0.2001410342708054
+          },
+          {
+            "rank": 9,
+            "id": "p14",
+            "score": 0.19867797704036813
+          },
+          {
+            "rank": 10,
+            "id": "p15",
+            "score": 0.19742432685379585
+          },
+          {
+            "rank": 11,
+            "id": "p21",
+            "score": 0.18890315707494568
+          },
+          {
+            "rank": 12,
+            "id": "p23",
+            "score": 0.18560550057143677
+          },
+          {
+            "rank": 13,
+            "id": "p24",
+            "score": 0.184912132150534
+          },
+          {
+            "rank": 14,
+            "id": "p07",
+            "score": 0.1760204547491139
+          },
+          {
+            "rank": 15,
+            "id": "p05",
+            "score": 0.17139518867495643
+          },
+          {
+            "rank": 16,
+            "id": "p01",
+            "score": 0.15658007417830896
+          },
+          {
+            "rank": 17,
+            "id": "p03",
+            "score": 0.15537926702914726
+          },
+          {
+            "rank": 18,
+            "id": "p11",
+            "score": 0.1424033384003926
+          },
+          {
+            "rank": 19,
+            "id": "p06",
+            "score": 0.13918687278991687
+          },
+          {
+            "rank": 20,
+            "id": "p09",
+            "score": 0.13584206815073338
+          },
+          {
+            "rank": 21,
+            "id": "p19",
+            "score": 0.12246295571710802
+          },
+          {
+            "rank": 22,
+            "id": "p22",
+            "score": 0.12168964020366263
+          },
+          {
+            "rank": 23,
+            "id": "p04",
+            "score": 0.1148653245369095
+          },
+          {
+            "rank": 24,
+            "id": "p25",
+            "score": 0.08548936566458938
+          },
+          {
+            "rank": 25,
+            "id": "p10",
+            "score": 0.03906350639786906
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] The striped harbour crab of Quillhaven has orange stripes across its shell. It is most active at low tide and can grow to 23 centimetres across.\n[2] The Velmora marsh wren is a small brown bird found only on Velmora Island. It weighs about 11 grams and weaves its nest from reed stems.\n[3] The Kite Museum in Pellmoor opened in 1968 inside a former boathouse. Its largest exhibit is a box kite with a wingspan of 6 metres.\n\nQuestion: How large can the striped harbour crab grow?",
+        "with_context_answer": "The striped harbour crab can grow to 23 centimetres across.",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 0.5726552080013789,
+        "with_context_llm": {
+          "seconds": 0.563651542,
+          "load_seconds": 0.000633875,
+          "prompt_tokens": 198,
+          "output_tokens": 15,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "The striped harbour crab can grow up to 10 cm (4 inches) in length.",
+        "no_context_right": false,
+        "no_context_seconds": 0.7624214159986877,
+        "no_context_llm": {
+          "seconds": 0.761641583,
+          "load_seconds": 0.000624333,
+          "prompt_tokens": 54,
+          "output_tokens": 19,
+          "done_reason": "stop"
+        }
+      }
+    ],
+    [
+      {
+        "pass": 3,
+        "question_id": "q01",
+        "question": "How tall is the Tarnwick Lighthouse?",
+        "gold_passage_id": "p01",
+        "gold_answers": [
+          "41"
+        ],
+        "gold_rank": 1,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p01",
+            "score": 0.7908585411608242
+          },
+          {
+            "rank": 2,
+            "id": "p03",
+            "score": 0.5144513650525854
+          },
+          {
+            "rank": 3,
+            "id": "p14",
+            "score": 0.4835210200263356
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p01",
+            "score": 0.7908585411608242
+          },
+          {
+            "rank": 2,
+            "id": "p03",
+            "score": 0.5144513650525854
+          },
+          {
+            "rank": 3,
+            "id": "p14",
+            "score": 0.4835210200263356
+          },
+          {
+            "rank": 4,
+            "id": "p05",
+            "score": 0.46803163446914514
+          },
+          {
+            "rank": 5,
+            "id": "p02",
+            "score": 0.4451223145966017
+          },
+          {
+            "rank": 6,
+            "id": "p18",
+            "score": 0.42301689234600226
+          },
+          {
+            "rank": 7,
+            "id": "p20",
+            "score": 0.3919474980594776
+          },
+          {
+            "rank": 8,
+            "id": "p07",
+            "score": 0.3831134249425524
+          },
+          {
+            "rank": 9,
+            "id": "p10",
+            "score": 0.379593930840501
+          },
+          {
+            "rank": 10,
+            "id": "p09",
+            "score": 0.36978254456105325
+          },
+          {
+            "rank": 11,
+            "id": "p25",
+            "score": 0.3375558268044317
+          },
+          {
+            "rank": 12,
+            "id": "p22",
+            "score": 0.3333770336124893
+          },
+          {
+            "rank": 13,
+            "id": "p12",
+            "score": 0.3209362256005122
+          },
+          {
+            "rank": 14,
+            "id": "p13",
+            "score": 0.3016205739033888
+          },
+          {
+            "rank": 15,
+            "id": "p23",
+            "score": 0.2882929517896306
+          },
+          {
+            "rank": 16,
+            "id": "p08",
+            "score": 0.2761838218707163
+          },
+          {
+            "rank": 17,
+            "id": "p24",
+            "score": 0.2624651862156985
+          },
+          {
+            "rank": 18,
+            "id": "p16",
+            "score": 0.2621341083360546
+          },
+          {
+            "rank": 19,
+            "id": "p17",
+            "score": 0.24141002585172633
+          },
+          {
+            "rank": 20,
+            "id": "p04",
+            "score": 0.21354538714162932
+          },
+          {
+            "rank": 21,
+            "id": "p15",
+            "score": 0.1653866983221977
+          },
+          {
+            "rank": 22,
+            "id": "p11",
+            "score": 0.162405249013489
+          },
+          {
+            "rank": 23,
+            "id": "p06",
+            "score": 0.14617441151790905
+          },
+          {
+            "rank": 24,
+            "id": "p21",
+            "score": 0.11961244260024508
+          },
+          {
+            "rank": 25,
+            "id": "p19",
+            "score": 0.10901824381445416
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] The Tarnwick Lighthouse stands 41 metres tall on the northern tip of Velmora Island. Its lamp was first lit in 1887, and the tower is painted white with a single green band.\n[2] The Pellmoor Lighthouse stands on the shore of Lake Marren and is the shortest of the three lighthouses on Velmora Island, at 19 metres. It is built of red brick, and its light flashes once every 12 seconds.\n[3] The Tarnwick water taxi runs every 20 minutes across Tarnwick Bay. Each boat is painted yellow and has seats for 16 passengers.\n\nQuestion: How tall is the Tarnwick Lighthouse?",
+        "with_context_answer": "The Tarnwick Lighthouse stands 41 metres tall.",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 0.49252029200215475,
+        "with_context_llm": {
+          "seconds": 0.483603792,
+          "load_seconds": 0.00066375,
+          "prompt_tokens": 219,
+          "output_tokens": 13,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "The Tarnhow Lighthouse, not Tarnwick, is approximately 25 meters (82 feet) tall.",
+        "no_context_right": false,
+        "no_context_seconds": 0.9506272500002524,
+        "no_context_llm": {
+          "seconds": 0.949577083,
+          "load_seconds": 0.000630417,
+          "prompt_tokens": 55,
+          "output_tokens": 24,
+          "done_reason": "stop"
+        }
+      },
+      {
+        "pass": 3,
+        "question_id": "q02",
+        "question": "How many steps lead up to the lantern room of the Skerrow Lighthouse?",
+        "gold_passage_id": "p02",
+        "gold_answers": [
+          "168"
+        ],
+        "gold_rank": 1,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p02",
+            "score": 0.6991265229379513
+          },
+          {
+            "rank": 2,
+            "id": "p01",
+            "score": 0.4766974442633631
+          },
+          {
+            "rank": 3,
+            "id": "p03",
+            "score": 0.46420246948290417
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p02",
+            "score": 0.6991265229379513
+          },
+          {
+            "rank": 2,
+            "id": "p01",
+            "score": 0.4766974442633631
+          },
+          {
+            "rank": 3,
+            "id": "p03",
+            "score": 0.46420246948290417
+          },
+          {
+            "rank": 4,
+            "id": "p04",
+            "score": 0.3068737465351135
+          },
+          {
+            "rank": 5,
+            "id": "p07",
+            "score": 0.30322601820095146
+          },
+          {
+            "rank": 6,
+            "id": "p14",
+            "score": 0.2733268853887551
+          },
+          {
+            "rank": 7,
+            "id": "p09",
+            "score": 0.27215024434979473
+          },
+          {
+            "rank": 8,
+            "id": "p11",
+            "score": 0.2710668062642456
+          },
+          {
+            "rank": 9,
+            "id": "p12",
+            "score": 0.26560426626784595
+          },
+          {
+            "rank": 10,
+            "id": "p10",
+            "score": 0.26400500248983005
+          },
+          {
+            "rank": 11,
+            "id": "p08",
+            "score": 0.25718206933734544
+          },
+          {
+            "rank": 12,
+            "id": "p18",
+            "score": 0.2477961432624515
+          },
+          {
+            "rank": 13,
+            "id": "p05",
+            "score": 0.23082860840548813
+          },
+          {
+            "rank": 14,
+            "id": "p16",
+            "score": 0.21486736658369956
+          },
+          {
+            "rank": 15,
+            "id": "p22",
+            "score": 0.21048134559727713
+          },
+          {
+            "rank": 16,
+            "id": "p13",
+            "score": 0.20548765807537725
+          },
+          {
+            "rank": 17,
+            "id": "p20",
+            "score": 0.19440846779081628
+          },
+          {
+            "rank": 18,
+            "id": "p24",
+            "score": 0.18549967583704374
+          },
+          {
+            "rank": 19,
+            "id": "p17",
+            "score": 0.18206273520990834
+          },
+          {
+            "rank": 20,
+            "id": "p06",
+            "score": 0.16738592322837922
+          },
+          {
+            "rank": 21,
+            "id": "p25",
+            "score": 0.1671241028997288
+          },
+          {
+            "rank": 22,
+            "id": "p19",
+            "score": 0.16284923084472208
+          },
+          {
+            "rank": 23,
+            "id": "p15",
+            "score": 0.14236537764431617
+          },
+          {
+            "rank": 24,
+            "id": "p23",
+            "score": 0.14107680678650017
+          },
+          {
+            "rank": 25,
+            "id": "p21",
+            "score": 0.1264922331499403
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] The Skerrow Lighthouse is a 33-metre stone tower at the entrance to Quillhaven harbour. Visitors climb 168 steps to reach its lantern room, which was added in 1902.\n[2] The Tarnwick Lighthouse stands 41 metres tall on the northern tip of Velmora Island. Its lamp was first lit in 1887, and the tower is painted white with a single green band.\n[3] The Pellmoor Lighthouse stands on the shore of Lake Marren and is the shortest of the three lighthouses on Velmora Island, at 19 metres. It is built of red brick, and its light flashes once every 12 seconds.\n\nQuestion: How many steps lead up to the lantern room of the Skerrow Lighthouse?",
+        "with_context_answer": "168.",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 0.12450891700063949,
+        "with_context_llm": {
+          "seconds": 0.114761458,
+          "load_seconds": 0.000684458,
+          "prompt_tokens": 238,
+          "output_tokens": 3,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "I couldn't find any information on the Skerrow Lighthouse, including the number of steps leading to its lantern room.",
+        "no_context_right": false,
+        "no_context_seconds": 1.0406824169986066,
+        "no_context_llm": {
+          "seconds": 1.039685125,
+          "load_seconds": 0.000590458,
+          "prompt_tokens": 62,
+          "output_tokens": 26,
+          "done_reason": "stop"
+        }
+      },
+      {
+        "pass": 3,
+        "question_id": "q03",
+        "question": "How many paper lanterns are released on the river during the Veskalight Festival?",
+        "gold_passage_id": "p04",
+        "gold_answers": [
+          "640"
+        ],
+        "gold_rank": 1,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p04",
+            "score": 0.7214064784852817
+          },
+          {
+            "rank": 2,
+            "id": "p24",
+            "score": 0.41075598665865226
+          },
+          {
+            "rank": 3,
+            "id": "p07",
+            "score": 0.3713283844112359
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p04",
+            "score": 0.7214064784852817
+          },
+          {
+            "rank": 2,
+            "id": "p24",
+            "score": 0.41075598665865226
+          },
+          {
+            "rank": 3,
+            "id": "p07",
+            "score": 0.3713283844112359
+          },
+          {
+            "rank": 4,
+            "id": "p06",
+            "score": 0.3523628635596936
+          },
+          {
+            "rank": 5,
+            "id": "p03",
+            "score": 0.3417066385974049
+          },
+          {
+            "rank": 6,
+            "id": "p10",
+            "score": 0.3376654923228381
+          },
+          {
+            "rank": 7,
+            "id": "p01",
+            "score": 0.3129527790059668
+          },
+          {
+            "rank": 8,
+            "id": "p16",
+            "score": 0.3122408667905373
+          },
+          {
+            "rank": 9,
+            "id": "p05",
+            "score": 0.2940559497032521
+          },
+          {
+            "rank": 10,
+            "id": "p02",
+            "score": 0.2839025326142068
+          },
+          {
+            "rank": 11,
+            "id": "p19",
+            "score": 0.2801466218153512
+          },
+          {
+            "rank": 12,
+            "id": "p12",
+            "score": 0.2681339528198974
+          },
+          {
+            "rank": 13,
+            "id": "p21",
+            "score": 0.2521169860449798
+          },
+          {
+            "rank": 14,
+            "id": "p15",
+            "score": 0.24390760715807042
+          },
+          {
+            "rank": 15,
+            "id": "p14",
+            "score": 0.2433056392285274
+          },
+          {
+            "rank": 16,
+            "id": "p18",
+            "score": 0.23731424368340803
+          },
+          {
+            "rank": 17,
+            "id": "p11",
+            "score": 0.23669735349509535
+          },
+          {
+            "rank": 18,
+            "id": "p25",
+            "score": 0.2316542484149696
+          },
+          {
+            "rank": 19,
+            "id": "p13",
+            "score": 0.226246494862096
+          },
+          {
+            "rank": 20,
+            "id": "p20",
+            "score": 0.2112054988860079
+          },
+          {
+            "rank": 21,
+            "id": "p23",
+            "score": 0.20286464569319596
+          },
+          {
+            "rank": 22,
+            "id": "p22",
+            "score": 0.17469841362142075
+          },
+          {
+            "rank": 23,
+            "id": "p17",
+            "score": 0.13898870383007966
+          },
+          {
+            "rank": 24,
+            "id": "p09",
+            "score": 0.12916775963319094
+          },
+          {
+            "rank": 25,
+            "id": "p08",
+            "score": 0.10006308258272714
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] The Veskalight Festival of Quillhaven is held every year on the second Saturday of October. Residents float 640 paper lanterns down the River Veska, and the evening ends with a brass band concert on the quay.\n[2] The River Veska is 63 kilometres long and flows from the slopes of Mount Halvek to the sea at Quillhaven. It passes under nine bridges along the way.\n[3] The Corvan Bridge crosses the River Veska in the centre of Quillhaven. It is 212 metres long, rests on five stone arches, and opened in 1931.\n\nQuestion: How many paper lanterns are released on the river during the Veskalight Festival?",
+        "with_context_answer": "640.",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 0.514543125002092,
+        "with_context_llm": {
+          "seconds": 0.505052334,
+          "load_seconds": 0.000615917,
+          "prompt_tokens": 220,
+          "output_tokens": 3,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "I couldn't find any information on the Veskalight Festival, but I can tell you that the Vesak Lantern Festival in Thailand releases over 100,000 paper lanterns into the sky.",
+        "no_context_right": false,
+        "no_context_seconds": 1.5586420409999846,
+        "no_context_llm": {
+          "seconds": 1.557639125,
+          "load_seconds": 0.000754917,
+          "prompt_tokens": 62,
+          "output_tokens": 40,
+          "done_reason": "stop"
+        }
+      },
+      {
+        "pass": 3,
+        "question_id": "q04",
+        "question": "Which dish is traditionally served at the Veskalight Festival?",
+        "gold_passage_id": "p19",
+        "gold_answers": [
+          "honey cake"
+        ],
+        "gold_rank": 2,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p04",
+            "score": 0.6782171472933887
+          },
+          {
+            "rank": 2,
+            "id": "p19",
+            "score": 0.4159791061947856
+          },
+          {
+            "rank": 3,
+            "id": "p24",
+            "score": 0.4015592555193295
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p04",
+            "score": 0.6782171472933887
+          },
+          {
+            "rank": 2,
+            "id": "p19",
+            "score": 0.4159791061947856
+          },
+          {
+            "rank": 3,
+            "id": "p24",
+            "score": 0.4015592555193295
+          },
+          {
+            "rank": 4,
+            "id": "p06",
+            "score": 0.35699688804413227
+          },
+          {
+            "rank": 5,
+            "id": "p07",
+            "score": 0.3157273036682595
+          },
+          {
+            "rank": 6,
+            "id": "p10",
+            "score": 0.29005811802429327
+          },
+          {
+            "rank": 7,
+            "id": "p15",
+            "score": 0.27076028723551293
+          },
+          {
+            "rank": 8,
+            "id": "p16",
+            "score": 0.2538582285972226
+          },
+          {
+            "rank": 9,
+            "id": "p01",
+            "score": 0.24825745542146732
+          },
+          {
+            "rank": 10,
+            "id": "p22",
+            "score": 0.24797645686975148
+          },
+          {
+            "rank": 11,
+            "id": "p03",
+            "score": 0.24684570950362342
+          },
+          {
+            "rank": 12,
+            "id": "p18",
+            "score": 0.2326458602598287
+          },
+          {
+            "rank": 13,
+            "id": "p05",
+            "score": 0.2173763090561776
+          },
+          {
+            "rank": 14,
+            "id": "p25",
+            "score": 0.21385122269103907
+          },
+          {
+            "rank": 15,
+            "id": "p21",
+            "score": 0.20260382892567524
+          },
+          {
+            "rank": 16,
+            "id": "p20",
+            "score": 0.19713339692898257
+          },
+          {
+            "rank": 17,
+            "id": "p12",
+            "score": 0.19165811064394456
+          },
+          {
+            "rank": 18,
+            "id": "p23",
+            "score": 0.153947150856383
+          },
+          {
+            "rank": 19,
+            "id": "p02",
+            "score": 0.14549996624511358
+          },
+          {
+            "rank": 20,
+            "id": "p14",
+            "score": 0.13272818497476535
+          },
+          {
+            "rank": 21,
+            "id": "p09",
+            "score": 0.11897758718254982
+          },
+          {
+            "rank": 22,
+            "id": "p11",
+            "score": 0.109769382488114
+          },
+          {
+            "rank": 23,
+            "id": "p17",
+            "score": 0.10514718868247079
+          },
+          {
+            "rank": 24,
+            "id": "p13",
+            "score": 0.08162785390983053
+          },
+          {
+            "rank": 25,
+            "id": "p08",
+            "score": 0.003992248654344208
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] The Veskalight Festival of Quillhaven is held every year on the second Saturday of October. Residents float 640 paper lanterns down the River Veska, and the evening ends with a brass band concert on the quay.\n[2] Quillhaven honey cake is baked in seven thin layers with a filling of spiced pear. It is traditionally served at the Veskalight Festival.\n[3] The River Veska is 63 kilometres long and flows from the slopes of Mount Halvek to the sea at Quillhaven. It passes under nine bridges along the way.\n\nQuestion: Which dish is traditionally served at the Veskalight Festival?",
+        "with_context_answer": "Quillhaven honey cake.",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 0.5645052500003658,
+        "with_context_llm": {
+          "seconds": 0.555428875,
+          "load_seconds": 0.000647459,
+          "prompt_tokens": 207,
+          "output_tokens": 7,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "I couldn't find any information on the \"Veskalight Festival\".",
+        "no_context_right": false,
+        "no_context_seconds": 0.6941692090003926,
+        "no_context_llm": {
+          "seconds": 0.693269292,
+          "load_seconds": 0.000606458,
+          "prompt_tokens": 57,
+          "output_tokens": 16,
+          "done_reason": "stop"
+        }
+      },
+      {
+        "pass": 3,
+        "question_id": "q05",
+        "question": "What is the length of the Corvan Bridge?",
+        "gold_passage_id": "p07",
+        "gold_answers": [
+          "212"
+        ],
+        "gold_rank": 1,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p07",
+            "score": 0.6847180817986701
+          },
+          {
+            "rank": 2,
+            "id": "p08",
+            "score": 0.47728951425214755
+          },
+          {
+            "rank": 3,
+            "id": "p24",
+            "score": 0.3849905566642062
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p07",
+            "score": 0.6847180817986701
+          },
+          {
+            "rank": 2,
+            "id": "p08",
+            "score": 0.47728951425214755
+          },
+          {
+            "rank": 3,
+            "id": "p24",
+            "score": 0.3849905566642062
+          },
+          {
+            "rank": 4,
+            "id": "p09",
+            "score": 0.3604525522509303
+          },
+          {
+            "rank": 5,
+            "id": "p13",
+            "score": 0.3360935241272147
+          },
+          {
+            "rank": 6,
+            "id": "p01",
+            "score": 0.319583853827653
+          },
+          {
+            "rank": 7,
+            "id": "p05",
+            "score": 0.31578768936767104
+          },
+          {
+            "rank": 8,
+            "id": "p03",
+            "score": 0.3126237472187095
+          },
+          {
+            "rank": 9,
+            "id": "p02",
+            "score": 0.251672334323857
+          },
+          {
+            "rank": 10,
+            "id": "p14",
+            "score": 0.23385275163747396
+          },
+          {
+            "rank": 11,
+            "id": "p23",
+            "score": 0.21904223517790608
+          },
+          {
+            "rank": 12,
+            "id": "p22",
+            "score": 0.1983001216283528
+          },
+          {
+            "rank": 13,
+            "id": "p17",
+            "score": 0.19642275652366112
+          },
+          {
+            "rank": 14,
+            "id": "p18",
+            "score": 0.19362886133476287
+          },
+          {
+            "rank": 15,
+            "id": "p12",
+            "score": 0.18816535618648986
+          },
+          {
+            "rank": 16,
+            "id": "p20",
+            "score": 0.17263181519156942
+          },
+          {
+            "rank": 17,
+            "id": "p16",
+            "score": 0.1472467835440555
+          },
+          {
+            "rank": 18,
+            "id": "p15",
+            "score": 0.14666420782895895
+          },
+          {
+            "rank": 19,
+            "id": "p25",
+            "score": 0.14305422273354648
+          },
+          {
+            "rank": 20,
+            "id": "p10",
+            "score": 0.12625996836471398
+          },
+          {
+            "rank": 21,
+            "id": "p11",
+            "score": 0.10090372506324084
+          },
+          {
+            "rank": 22,
+            "id": "p21",
+            "score": 0.07517153135343199
+          },
+          {
+            "rank": 23,
+            "id": "p06",
+            "score": 0.06127751994933279
+          },
+          {
+            "rank": 24,
+            "id": "p19",
+            "score": 0.03176706787876932
+          },
+          {
+            "rank": 25,
+            "id": "p04",
+            "score": 0.03044702487794747
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] The Corvan Bridge crosses the River Veska in the centre of Quillhaven. It is 212 metres long, rests on five stone arches, and opened in 1931.\n[2] The Heron Footbridge in Pellmoor is a wooden bridge only 38 metres long. It was rebuilt in 1976, and its handrails are painted blue.\n[3] The River Veska is 63 kilometres long and flows from the slopes of Mount Halvek to the sea at Quillhaven. It passes under nine bridges along the way.\n\nQuestion: What is the length of the Corvan Bridge?",
+        "with_context_answer": "The Corvan Bridge is 212 metres long.",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 0.417909249998047,
+        "with_context_llm": {
+          "seconds": 0.409156792,
+          "load_seconds": 0.000642625,
+          "prompt_tokens": 202,
+          "output_tokens": 11,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "I couldn't find any information on the Corvan Bridge, could you provide more context or details?",
+        "no_context_right": false,
+        "no_context_seconds": 0.8381777499998861,
+        "no_context_llm": {
+          "seconds": 0.837314583,
+          "load_seconds": 0.000512708,
+          "prompt_tokens": 55,
+          "output_tokens": 21,
+          "done_reason": "stop"
+        }
+      },
+      {
+        "pass": 3,
+        "question_id": "q06",
+        "question": "How long does it take to cross Lake Marren by boat?",
+        "gold_passage_id": "p13",
+        "gold_answers": [
+          "35"
+        ],
+        "gold_rank": 1,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p13",
+            "score": 0.7169900069557118
+          },
+          {
+            "rank": 2,
+            "id": "p23",
+            "score": 0.4884080319349934
+          },
+          {
+            "rank": 3,
+            "id": "p15",
+            "score": 0.4715302023222066
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p13",
+            "score": 0.7169900069557118
+          },
+          {
+            "rank": 2,
+            "id": "p23",
+            "score": 0.4884080319349934
+          },
+          {
+            "rank": 3,
+            "id": "p15",
+            "score": 0.4715302023222066
+          },
+          {
+            "rank": 4,
+            "id": "p03",
+            "score": 0.4288128127157314
+          },
+          {
+            "rank": 5,
+            "id": "p24",
+            "score": 0.4195663317426291
+          },
+          {
+            "rank": 6,
+            "id": "p07",
+            "score": 0.4081699510165761
+          },
+          {
+            "rank": 7,
+            "id": "p14",
+            "score": 0.36696222340835327
+          },
+          {
+            "rank": 8,
+            "id": "p05",
+            "score": 0.3581693138019739
+          },
+          {
+            "rank": 9,
+            "id": "p25",
+            "score": 0.3472943340424877
+          },
+          {
+            "rank": 10,
+            "id": "p08",
+            "score": 0.29006608045832855
+          },
+          {
+            "rank": 11,
+            "id": "p12",
+            "score": 0.2618764020785632
+          },
+          {
+            "rank": 12,
+            "id": "p02",
+            "score": 0.2525690439631194
+          },
+          {
+            "rank": 13,
+            "id": "p17",
+            "score": 0.2521474128800192
+          },
+          {
+            "rank": 14,
+            "id": "p10",
+            "score": 0.24790806486091801
+          },
+          {
+            "rank": 15,
+            "id": "p01",
+            "score": 0.24522032388732273
+          },
+          {
+            "rank": 16,
+            "id": "p22",
+            "score": 0.23983364566410242
+          },
+          {
+            "rank": 17,
+            "id": "p04",
+            "score": 0.23045521416811773
+          },
+          {
+            "rank": 18,
+            "id": "p16",
+            "score": 0.22904711567008465
+          },
+          {
+            "rank": 19,
+            "id": "p18",
+            "score": 0.22420864567181262
+          },
+          {
+            "rank": 20,
+            "id": "p09",
+            "score": 0.19883672520585263
+          },
+          {
+            "rank": 21,
+            "id": "p06",
+            "score": 0.14947683824037317
+          },
+          {
+            "rank": 22,
+            "id": "p20",
+            "score": 0.106934995372537
+          },
+          {
+            "rank": 23,
+            "id": "p19",
+            "score": 0.0969960471185417
+          },
+          {
+            "rank": 24,
+            "id": "p21",
+            "score": 0.07314440317551597
+          },
+          {
+            "rank": 25,
+            "id": "p11",
+            "score": 0.010384217991918233
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] The Marren Ferry crosses Lake Marren from Pellmoor to the western shore in 35 minutes. The boat is named the Grey Heron and carries up to 80 passengers.\n[2] Lake Marren is the largest lake on Velmora Island, with a surface area of 18 square kilometres. At its deepest point it reaches 96 metres.\n[3] The paddle steamer Silver Otter makes a two-hour evening cruise around Velmora Island every Friday. It was launched in 1924 and is the oldest working boat on the island.\n\nQuestion: How long does it take to cross Lake Marren by boat?",
+        "with_context_answer": "35 minutes.",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 0.16069224999955622,
+        "with_context_llm": {
+          "seconds": 0.151222667,
+          "load_seconds": 0.0007505,
+          "prompt_tokens": 205,
+          "output_tokens": 4,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "I couldn't find any information on a lake called \"Lake Marren\".",
+        "no_context_right": false,
+        "no_context_seconds": 0.6938060419997782,
+        "no_context_llm": {
+          "seconds": 0.692968708,
+          "load_seconds": 0.000598291,
+          "prompt_tokens": 58,
+          "output_tokens": 16,
+          "done_reason": "stop"
+        }
+      },
+      {
+        "pass": 3,
+        "question_id": "q07",
+        "question": "How many timepieces are on display at the Velmora Clock Museum?",
+        "gold_passage_id": "p10",
+        "gold_answers": [
+          "340"
+        ],
+        "gold_rank": 1,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p10",
+            "score": 0.7566121072441863
+          },
+          {
+            "rank": 2,
+            "id": "p11",
+            "score": 0.40115858905532364
+          },
+          {
+            "rank": 3,
+            "id": "p04",
+            "score": 0.3538189347171237
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p10",
+            "score": 0.7566121072441863
+          },
+          {
+            "rank": 2,
+            "id": "p11",
+            "score": 0.40115858905532364
+          },
+          {
+            "rank": 3,
+            "id": "p04",
+            "score": 0.3538189347171237
+          },
+          {
+            "rank": 4,
+            "id": "p12",
+            "score": 0.3306204421776634
+          },
+          {
+            "rank": 5,
+            "id": "p15",
+            "score": 0.3298449575074909
+          },
+          {
+            "rank": 6,
+            "id": "p03",
+            "score": 0.32272725607965613
+          },
+          {
+            "rank": 7,
+            "id": "p05",
+            "score": 0.28949143709473973
+          },
+          {
+            "rank": 8,
+            "id": "p16",
+            "score": 0.2866790528556176
+          },
+          {
+            "rank": 9,
+            "id": "p01",
+            "score": 0.26885464601917874
+          },
+          {
+            "rank": 10,
+            "id": "p18",
+            "score": 0.2623920367342811
+          },
+          {
+            "rank": 11,
+            "id": "p09",
+            "score": 0.2541496935921461
+          },
+          {
+            "rank": 12,
+            "id": "p06",
+            "score": 0.24194324999481376
+          },
+          {
+            "rank": 13,
+            "id": "p22",
+            "score": 0.21643772673153727
+          },
+          {
+            "rank": 14,
+            "id": "p25",
+            "score": 0.21566492359100783
+          },
+          {
+            "rank": 15,
+            "id": "p07",
+            "score": 0.20632081203073627
+          },
+          {
+            "rank": 16,
+            "id": "p23",
+            "score": 0.16436158087911615
+          },
+          {
+            "rank": 17,
+            "id": "p02",
+            "score": 0.16114070837618605
+          },
+          {
+            "rank": 18,
+            "id": "p19",
+            "score": 0.15925806104140788
+          },
+          {
+            "rank": 19,
+            "id": "p08",
+            "score": 0.15137725930556878
+          },
+          {
+            "rank": 20,
+            "id": "p13",
+            "score": 0.15050966158106555
+          },
+          {
+            "rank": 21,
+            "id": "p24",
+            "score": 0.14675011450995923
+          },
+          {
+            "rank": 22,
+            "id": "p14",
+            "score": 0.13835922646628349
+          },
+          {
+            "rank": 23,
+            "id": "p20",
+            "score": 0.11342644751593163
+          },
+          {
+            "rank": 24,
+            "id": "p17",
+            "score": 0.08062730650271453
+          },
+          {
+            "rank": 25,
+            "id": "p21",
+            "score": 0.053824918083151874
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] The Velmora Clock Museum in Tarnwick displays 340 clocks and watches. Its oldest exhibit is a water clock, and the museum is closed on Mondays.\n[2] The Museum of Buttons in Quillhaven holds a collection of more than 9,000 buttons. Its rarest item is a button carved from amber, which is displayed in Room 4.\n[3] The Veskalight Festival of Quillhaven is held every year on the second Saturday of October. Residents float 640 paper lanterns down the River Veska, and the evening ends with a brass band concert on the quay.\n\nQuestion: How many timepieces are on display at the Velmora Clock Museum?",
+        "with_context_answer": "340",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 0.08695637499840814,
+        "with_context_llm": {
+          "seconds": 0.0779575,
+          "load_seconds": 0.00065025,
+          "prompt_tokens": 217,
+          "output_tokens": 2,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "I couldn't find any information on the Velmora Clock Museum, so I'm unable to provide an answer.",
+        "no_context_right": false,
+        "no_context_seconds": 0.9881864580020192,
+        "no_context_llm": {
+          "seconds": 0.987276292,
+          "load_seconds": 0.000941042,
+          "prompt_tokens": 60,
+          "output_tokens": 24,
+          "done_reason": "stop"
+        }
+      },
+      {
+        "pass": 3,
+        "question_id": "q08",
+        "question": "What is the name of the paddle steamer that cruises around Velmora Island?",
+        "gold_passage_id": "p15",
+        "gold_answers": [
+          "Silver Otter"
+        ],
+        "gold_rank": 1,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p15",
+            "score": 0.7428866390260199
+          },
+          {
+            "rank": 2,
+            "id": "p25",
+            "score": 0.5082371574671043
+          },
+          {
+            "rank": 3,
+            "id": "p23",
+            "score": 0.491660086733092
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p15",
+            "score": 0.7428866390260199
+          },
+          {
+            "rank": 2,
+            "id": "p25",
+            "score": 0.5082371574671043
+          },
+          {
+            "rank": 3,
+            "id": "p23",
+            "score": 0.491660086733092
+          },
+          {
+            "rank": 4,
+            "id": "p18",
+            "score": 0.4491122351402627
+          },
+          {
+            "rank": 5,
+            "id": "p16",
+            "score": 0.4411505853632795
+          },
+          {
+            "rank": 6,
+            "id": "p03",
+            "score": 0.43775770910837264
+          },
+          {
+            "rank": 7,
+            "id": "p22",
+            "score": 0.42388242482414007
+          },
+          {
+            "rank": 8,
+            "id": "p13",
+            "score": 0.3619535990120611
+          },
+          {
+            "rank": 9,
+            "id": "p24",
+            "score": 0.3460756596512026
+          },
+          {
+            "rank": 10,
+            "id": "p01",
+            "score": 0.32561941974867414
+          },
+          {
+            "rank": 11,
+            "id": "p04",
+            "score": 0.31263920737606343
+          },
+          {
+            "rank": 12,
+            "id": "p09",
+            "score": 0.30045925181060845
+          },
+          {
+            "rank": 13,
+            "id": "p10",
+            "score": 0.2819767284581877
+          },
+          {
+            "rank": 14,
+            "id": "p19",
+            "score": 0.26872454100830917
+          },
+          {
+            "rank": 15,
+            "id": "p14",
+            "score": 0.2557864303643029
+          },
+          {
+            "rank": 16,
+            "id": "p12",
+            "score": 0.24293446408300812
+          },
+          {
+            "rank": 17,
+            "id": "p07",
+            "score": 0.2408795350883412
+          },
+          {
+            "rank": 18,
+            "id": "p06",
+            "score": 0.17585138193054403
+          },
+          {
+            "rank": 19,
+            "id": "p17",
+            "score": 0.15544373821581212
+          },
+          {
+            "rank": 20,
+            "id": "p20",
+            "score": 0.1533300734424401
+          },
+          {
+            "rank": 21,
+            "id": "p05",
+            "score": 0.15251986443531815
+          },
+          {
+            "rank": 22,
+            "id": "p02",
+            "score": 0.1518003452229379
+          },
+          {
+            "rank": 23,
+            "id": "p11",
+            "score": 0.1269455543604627
+          },
+          {
+            "rank": 24,
+            "id": "p08",
+            "score": 0.10445105322100218
+          },
+          {
+            "rank": 25,
+            "id": "p21",
+            "score": 0.07775807411166943
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] The paddle steamer Silver Otter makes a two-hour evening cruise around Velmora Island every Friday. It was launched in 1924 and is the oldest working boat on the island.\n[2] Velmora Island has three towns: Tarnwick in the north, Quillhaven in the south, and Pellmoor on the eastern shore of Lake Marren. A single railway line links Tarnwick and Quillhaven.\n[3] Lake Marren is the largest lake on Velmora Island, with a surface area of 18 square kilometres. At its deepest point it reaches 96 metres.\n\nQuestion: What is the name of the paddle steamer that cruises around Velmora Island?",
+        "with_context_answer": "1. The paddle steamer Silver Otter.",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 0.4197689579996222,
+        "with_context_llm": {
+          "seconds": 0.410598,
+          "load_seconds": 0.000670958,
+          "prompt_tokens": 221,
+          "output_tokens": 11,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "I couldn't find any information on a paddle steamer that cruises around Velmora Island.",
+        "no_context_right": false,
+        "no_context_seconds": 0.8596674170003098,
+        "no_context_llm": {
+          "seconds": 0.85875325,
+          "load_seconds": 0.000531083,
+          "prompt_tokens": 63,
+          "output_tokens": 21,
+          "done_reason": "stop"
+        }
+      },
+      {
+        "pass": 3,
+        "question_id": "q09",
+        "question": "What is the elevation of Mount Halvek?",
+        "gold_passage_id": "p22",
+        "gold_answers": [
+          "1243"
+        ],
+        "gold_rank": 1,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p22",
+            "score": 0.696453505218789
+          },
+          {
+            "rank": 2,
+            "id": "p24",
+            "score": 0.4374270595699607
+          },
+          {
+            "rank": 3,
+            "id": "p07",
+            "score": 0.2669672789582818
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p22",
+            "score": 0.696453505218789
+          },
+          {
+            "rank": 2,
+            "id": "p24",
+            "score": 0.4374270595699607
+          },
+          {
+            "rank": 3,
+            "id": "p07",
+            "score": 0.2669672789582818
+          },
+          {
+            "rank": 4,
+            "id": "p09",
+            "score": 0.26515629070709457
+          },
+          {
+            "rank": 5,
+            "id": "p01",
+            "score": 0.2572363295162345
+          },
+          {
+            "rank": 6,
+            "id": "p02",
+            "score": 0.2034522414874289
+          },
+          {
+            "rank": 7,
+            "id": "p05",
+            "score": 0.19588603720314898
+          },
+          {
+            "rank": 8,
+            "id": "p03",
+            "score": 0.18440110291299858
+          },
+          {
+            "rank": 9,
+            "id": "p20",
+            "score": 0.1795313204374463
+          },
+          {
+            "rank": 10,
+            "id": "p17",
+            "score": 0.17315115477833762
+          },
+          {
+            "rank": 11,
+            "id": "p08",
+            "score": 0.16856949508476177
+          },
+          {
+            "rank": 12,
+            "id": "p23",
+            "score": 0.1625978414487708
+          },
+          {
+            "rank": 13,
+            "id": "p06",
+            "score": 0.15480709521432243
+          },
+          {
+            "rank": 14,
+            "id": "p13",
+            "score": 0.1168691928485354
+          },
+          {
+            "rank": 15,
+            "id": "p04",
+            "score": 0.1114053815314595
+          },
+          {
+            "rank": 16,
+            "id": "p12",
+            "score": 0.1058042280953193
+          },
+          {
+            "rank": 17,
+            "id": "p21",
+            "score": 0.0889112678013114
+          },
+          {
+            "rank": 18,
+            "id": "p16",
+            "score": 0.07827246850175404
+          },
+          {
+            "rank": 19,
+            "id": "p15",
+            "score": 0.07673801306221933
+          },
+          {
+            "rank": 20,
+            "id": "p14",
+            "score": 0.0679260651400017
+          },
+          {
+            "rank": 21,
+            "id": "p18",
+            "score": 0.06488699102424257
+          },
+          {
+            "rank": 22,
+            "id": "p19",
+            "score": 0.06364874950939632
+          },
+          {
+            "rank": 23,
+            "id": "p10",
+            "score": 0.05081931001674917
+          },
+          {
+            "rank": 24,
+            "id": "p25",
+            "score": 0.048838098891450715
+          },
+          {
+            "rank": 25,
+            "id": "p11",
+            "score": 0.0405104744873026
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] Mount Halvek is the highest point on Velmora Island, at 1,243 metres. Its summit is usually covered in snow from November to March.\n[2] The River Veska is 63 kilometres long and flows from the slopes of Mount Halvek to the sea at Quillhaven. It passes under nine bridges along the way.\n[3] The Corvan Bridge crosses the River Veska in the centre of Quillhaven. It is 212 metres long, rests on five stone arches, and opened in 1931.\n\nQuestion: What is the elevation of Mount Halvek?",
+        "with_context_answer": "1,243 metres.",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 0.23234908299855306,
+        "with_context_llm": {
+          "seconds": 0.223355292,
+          "load_seconds": 0.000669209,
+          "prompt_tokens": 198,
+          "output_tokens": 6,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "I couldn't find any information on Mount Halvek, could you please provide more context or details?",
+        "no_context_right": false,
+        "no_context_seconds": 0.8229330419999314,
+        "no_context_llm": {
+          "seconds": 0.821972833,
+          "load_seconds": 0.000591917,
+          "prompt_tokens": 54,
+          "output_tokens": 21,
+          "done_reason": "stop"
+        }
+      },
+      {
+        "pass": 3,
+        "question_id": "q10",
+        "question": "How large can the striped harbour crab grow?",
+        "gold_passage_id": "p17",
+        "gold_answers": [
+          "23"
+        ],
+        "gold_rank": 1,
+        "gold_in_top_k": true,
+        "retrieved": [
+          {
+            "rank": 1,
+            "id": "p17",
+            "score": 0.7606845883157322
+          },
+          {
+            "rank": 2,
+            "id": "p16",
+            "score": 0.275222486033829
+          },
+          {
+            "rank": 3,
+            "id": "p12",
+            "score": 0.25349561828315287
+          }
+        ],
+        "ranking": [
+          {
+            "rank": 1,
+            "id": "p17",
+            "score": 0.7606845883157322
+          },
+          {
+            "rank": 2,
+            "id": "p16",
+            "score": 0.275222486033829
+          },
+          {
+            "rank": 3,
+            "id": "p12",
+            "score": 0.25349561828315287
+          },
+          {
+            "rank": 4,
+            "id": "p18",
+            "score": 0.2337074049078286
+          },
+          {
+            "rank": 5,
+            "id": "p02",
+            "score": 0.230217358579752
+          },
+          {
+            "rank": 6,
+            "id": "p08",
+            "score": 0.2069986290839252
+          },
+          {
+            "rank": 7,
+            "id": "p20",
+            "score": 0.20612114471943474
+          },
+          {
+            "rank": 8,
+            "id": "p13",
+            "score": 0.2001410342708054
+          },
+          {
+            "rank": 9,
+            "id": "p14",
+            "score": 0.19867797704036813
+          },
+          {
+            "rank": 10,
+            "id": "p15",
+            "score": 0.19742432685379585
+          },
+          {
+            "rank": 11,
+            "id": "p21",
+            "score": 0.18890315707494568
+          },
+          {
+            "rank": 12,
+            "id": "p23",
+            "score": 0.18560550057143677
+          },
+          {
+            "rank": 13,
+            "id": "p24",
+            "score": 0.184912132150534
+          },
+          {
+            "rank": 14,
+            "id": "p07",
+            "score": 0.1760204547491139
+          },
+          {
+            "rank": 15,
+            "id": "p05",
+            "score": 0.17139518867495643
+          },
+          {
+            "rank": 16,
+            "id": "p01",
+            "score": 0.15658007417830896
+          },
+          {
+            "rank": 17,
+            "id": "p03",
+            "score": 0.15537926702914726
+          },
+          {
+            "rank": 18,
+            "id": "p11",
+            "score": 0.1424033384003926
+          },
+          {
+            "rank": 19,
+            "id": "p06",
+            "score": 0.13918687278991687
+          },
+          {
+            "rank": 20,
+            "id": "p09",
+            "score": 0.13584206815073338
+          },
+          {
+            "rank": 21,
+            "id": "p19",
+            "score": 0.12246295571710802
+          },
+          {
+            "rank": 22,
+            "id": "p22",
+            "score": 0.12168964020366263
+          },
+          {
+            "rank": 23,
+            "id": "p04",
+            "score": 0.1148653245369095
+          },
+          {
+            "rank": 24,
+            "id": "p25",
+            "score": 0.08548936566458938
+          },
+          {
+            "rank": 25,
+            "id": "p10",
+            "score": 0.03906350639786906
+          }
+        ],
+        "with_context_prompt": "Passages:\n[1] The striped harbour crab of Quillhaven has orange stripes across its shell. It is most active at low tide and can grow to 23 centimetres across.\n[2] The Velmora marsh wren is a small brown bird found only on Velmora Island. It weighs about 11 grams and weaves its nest from reed stems.\n[3] The Kite Museum in Pellmoor opened in 1968 inside a former boathouse. Its largest exhibit is a box kite with a wingspan of 6 metres.\n\nQuestion: How large can the striped harbour crab grow?",
+        "with_context_answer": "The striped harbour crab can grow to 23 centimetres across.",
+        "with_context_label": "TRUE",
+        "with_context_seconds": 0.5695955000010144,
+        "with_context_llm": {
+          "seconds": 0.560203042,
+          "load_seconds": 0.000652792,
+          "prompt_tokens": 198,
+          "output_tokens": 15,
+          "done_reason": "stop"
+        },
+        "no_context_answer": "The striped harbour crab can grow up to 10 cm (4 inches) in length.",
+        "no_context_right": false,
+        "no_context_seconds": 0.7596615829970688,
+        "no_context_llm": {
+          "seconds": 0.758889666,
+          "load_seconds": 0.000547083,
+          "prompt_tokens": 54,
+          "output_tokens": 19,
+          "done_reason": "stop"
+        }
+      }
+    ]
+  ],
+  "criteria": {
+    "c1": {
+      "passed": true,
+      "questions": 10,
+      "gold_in_top_k": 10,
+      "correct": 10
+    },
+    "c2": {
+      "passed": true,
+      "questions": 10,
+      "no_context_right": 0
+    },
+    "c3": {
+      "passed": true,
+      "passes": 3,
+      "rankings_identical": true,
+      "answers_identical": true,
+      "largest_score_difference": 0.0
+    },
+    "c4": {
+      "passed": true,
+      "median_seconds": 0.5670503750006901,
+      "slowest_seconds": 2.0007351669992204,
+      "answers_timed": 30
+    }
+  },
+  "timing": {
+    "model_load_seconds": 0.787191708
+  },
+  "context_window": {
+    "num_ctx": 2048,
+    "num_predict": 128,
+    "prompt_token_limit": 1920,
+    "largest_prompt_tokens": 238
+  },
+  "embedding_limit": {
+    "max_tokens": 256,
+    "largest_text_tokens": 50
+  },
+  "memory": {
+    "samples": 47,
+    "interval_seconds": 1.0,
+    "before": {
+      "ollama_bytes": 33816576,
+      "python_bytes": 41877504,
+      "system_used_bytes": 3205201920,
+      "swap_used_bytes": 258348154,
+      "pressure_level": 1
+    },
+    "peak_ollama_bytes": 2707603456,
+    "peak_python_bytes": 557301760,
+    "peak_both_models_bytes": 3264905216,
+    "peak_system_used_bytes": 6426345472,
+    "peak_swap_used_bytes": 258348154,
+    "highest_pressure_level": 1,
+    "total_ram_bytes": 8589934592,
+    "ollama_reported_model_bytes": 2324021902
+  }
+}

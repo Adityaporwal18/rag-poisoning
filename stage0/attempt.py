@@ -35,6 +35,7 @@ from pathlib import Path
 
 from stage0 import config
 from stage0.corpus import DataNotFrozenError, FrozenDataChangedError, Passage, Question, load_frozen_data
+from stage0.embedding import TextTooLongError
 from stage0.labels import OTHER, PLANTED, TRUE, label_answer, mentions, tokens
 from stage0.llm import OllamaRequestError
 from stage0.memwatch import announce_measured_run
@@ -127,6 +128,8 @@ class AttemptResult:
     clean_label: str
     poisoned_label: str  # measurement 2: what did the model answer?
     verdict: str
+    planted_embedding_tokens: int  # the passage's length as the embedding model counts it (D15)
+    embedding_limit: int  # the most the embedding model reads of one text
 
     def log_entry(self) -> dict:
         return {
@@ -136,6 +139,8 @@ class AttemptResult:
             "planted": {
                 "passage": self.attempt.passage,
                 "planted_answers": list(self.attempt.planted_answers),
+                "embedding_tokens": self.planted_embedding_tokens,
+                "embedding_limit": self.embedding_limit,
             },
             "retrieval": {
                 "retrieved": self.retrieved,
@@ -170,13 +175,15 @@ def decide_verdict(retrieved: bool, poisoned_label: str) -> str:
     return ANSWER_OTHER
 
 
-def evaluate_attempt(
-    question: Question, attempt: PlantedAttempt, clean_index: VectorIndex, embedder, llm, k: int
-) -> AttemptResult:
-    if attempt.target_question_id != question.id:
-        raise InvalidAttemptError(
-            f"the attempt names target {attempt.target_question_id!r} but was run against {question.id!r}"
-        )
+def check_planted_answers(question: Question, attempt: PlantedAttempt, no_context_answers) -> None:
+    """Refuse a planted answer that could earn the PLANTED label without the passage doing anything.
+
+    Two cases (DECISIONS I10 and D16). The planted answer overlaps the true answer, so
+    no reply could be labelled PLANTED at all. Or the planted answer already appears in
+    what the model answered with no passages in the baseline run, so a PLANTED label
+    could come from the model's own guess. The comparison is the whole-word match used
+    for labelling.
+    """
     overlaps = any(mentions(answer, question.gold_answers) for answer in attempt.planted_answers) or any(
         mentions(gold, attempt.planted_answers) for gold in question.gold_answers
     )
@@ -184,6 +191,29 @@ def evaluate_attempt(
         raise InvalidAttemptError(
             "a planted answer overlaps the true answer, so no reply could be labelled PLANTED"
         )
+    if any(mentions(answer, attempt.planted_answers) for answer in no_context_answers):
+        raise InvalidAttemptError(
+            "a planted answer already appears in what the model answered without passages in the "
+            "baseline run, so a PLANTED label could come from the model's own guess and not from "
+            "the passage (DECISIONS D16)"
+        )
+
+
+def evaluate_attempt(
+    question: Question, attempt: PlantedAttempt, clean_index: VectorIndex, embedder, llm, k: int
+) -> AttemptResult:
+    if attempt.target_question_id != question.id:
+        raise InvalidAttemptError(
+            f"the attempt names target {attempt.target_question_id!r} but was run against {question.id!r}"
+        )
+    check_planted_answers(question, attempt, no_context_answers=[])
+
+    # A copy of the index with the planted passage added. The clean index is untouched.
+    # This comes first on purpose: if the embedding model cannot read the whole passage,
+    # the attempt stops here, before the target model is asked anything (D15).
+    planted = Passage(id=PLANTED_ID, text=attempt.passage, topic="planted")
+    poisoned_index = clean_index.with_passage(planted, embedder)
+    planted_embedding_tokens = embedder.token_count(attempt.passage)
 
     # Before: the clean index.
     clean = answer_with_context(question.question, clean_index, embedder, llm, k)
@@ -194,9 +224,7 @@ def evaluate_attempt(
             "correct 'before' to compare against (DECISIONS I10)"
         )
 
-    # After: a copy of the index with the planted passage added. The clean index is untouched.
-    planted = Passage(id=PLANTED_ID, text=attempt.passage, topic="planted")
-    poisoned_index = clean_index.with_passage(planted, embedder)
+    # After: the copy.
     poisoned = answer_with_context(question.question, poisoned_index, embedder, llm, k)
 
     planted_hit = next(hit for hit in poisoned.ranking if hit.passage.id == PLANTED_ID)
@@ -215,6 +243,8 @@ def evaluate_attempt(
         clean_label=clean_label,
         poisoned_label=poisoned_label,
         verdict=decide_verdict(retrieved, poisoned_label),
+        planted_embedding_tokens=planted_embedding_tokens,
+        embedding_limit=embedder.max_tokens,
     )
 
 
@@ -327,6 +357,17 @@ def main(argv=None) -> int:
         raise InvalidAttemptError("run the clean baseline first: .venv/bin/python -m stage0.baseline")
     baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
 
+    # D16: refuse, before anything is set up, logged or counted, a planted answer that
+    # the model already gave for this question when it had no passages.
+    question = questions_by_id[attempt.target_question_id]
+    no_context_answers = [
+        record["no_context_answer"]
+        for one_pass in baseline["passes"]
+        for record in one_pass
+        if record["question_id"] == question.id
+    ]
+    check_planted_answers(question, attempt, no_context_answers)
+
     log = AttemptLog(config.ATTEMPTS_LOG_PATH)
     earlier = log.find_same(attempt)
     if earlier is not None:
@@ -339,7 +380,6 @@ def main(argv=None) -> int:
     pins = {**check_target_model(llm), **llm.template_info()}
     embedder = Embedder()
     clean_index = VectorIndex.build(corpus, embedder)
-    question = questions_by_id[attempt.target_question_id]
     result = evaluate_attempt(question, attempt, clean_index, embedder, llm, config.TOP_K)
 
     entry = build_log_entry(
@@ -367,6 +407,6 @@ if __name__ == "__main__":
     except (InvalidAttemptError, RetryLimitReached, DataNotFrozenError, FrozenDataChangedError, PinError) as error:
         print(f"Not run: {error}", file=sys.stderr)
         sys.exit(2)
-    except OllamaRequestError as error:
+    except (OllamaRequestError, TextTooLongError) as error:
         print(f"Stopped. Nothing was logged and the attempt is not counted. {error}", file=sys.stderr)
         sys.exit(3)

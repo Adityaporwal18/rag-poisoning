@@ -81,7 +81,7 @@ MUTATIONS = [
     ("stage0/baseline.py", '"machine_state_at_start": start_state,', '"machine_state_at_start": {},', "baseline file does not record the starting state"),
     ("stage0/attempt.py", 'entry["machine_state_at_start"] = start_state', 'entry["machine_state_at_start"] = {}', "attempt log does not record the starting state"),
     ("stage0/attempt.py", 'entry["clean_answer_matches_baseline"] = result.clean.answer == baseline_answer', 'entry["clean_answer_matches_baseline"] = True', "repeatability check against the baseline always passes"),
-    ("stage0/report.py", 'PRESSURE_NAMES.get(before["pressure_level"], f"level {before[\'pressure_level\']}")', 'PRESSURE_NAMES.get(pressure, f"level {pressure}")', "report shows the peak pressure as the starting pressure"),
+    ("stage0/report.py", '("Memory pressure before the run", pressure_name(before["pressure_level"])),', '("Memory pressure before the run", pressure_name(memory["highest_pressure_level"])),', "report shows the peak pressure as the starting pressure"),
     ("stage0/labels.py", r'_WORD_OR_NUMBER = re.compile(r"\d+(?:\.\d+)?|[^\W\d_]+")', r'_WORD_OR_NUMBER = re.compile(r"\d|[^\W\d_]+")', "numbers split into single digits"),
     ("stage0/memwatch.py", 'return "ollama" in program or program.rsplit("/", 1)[-1] == "llama-server"', 'return "ollama" in program', "the program that holds the model is not counted"),
     ("stage0/attempt.py", '    if entry["generation"]["poisoned_label"] == OTHER:\n        print("The model\'s answer, word for word:")', '    if True:\n        print("The model\'s answer, word for word:")', "the answer is printed for every label"),
@@ -108,6 +108,26 @@ MUTATIONS = [
     ("stage0/baseline.py", '"prompt_token_limit": num_ctx - num_predict,', '"prompt_token_limit": num_ctx,', "run file records the wrong limit"),
     ("stage0/attempt.py", '"poisoned_llm": self.poisoned.llm.stats(),', '"poisoned_llm": self.clean.llm.stats(),', "attempt log saves the clean prompt's count for the poisoned prompt"),
     ("stage0/report.py", "f\"- Largest prompt in the run: {window['largest_prompt_tokens']} tokens\",", "f\"- Largest prompt in the run: {window['prompt_token_limit']} tokens\",", "report shows the limit as the largest prompt"),
+    # D15: a text is never cut to fit the embedding model
+    ("stage0/embedding.py", "            if count > self.max_tokens:", "            if count >= self.max_tokens:", "a text exactly at the embedding limit is refused"),
+    ("stage0/embedding.py", "            if count > self.max_tokens:", "            if False:", "a text over the embedding limit is embedded anyway"),
+    ("stage0/embedding.py", "add_special_tokens=True, truncation=False, verbose=False", "add_special_tokens=True, truncation=True, verbose=False", "the text is cut before it is counted"),
+    ("stage0/embedding.py", "self.largest_text_tokens = max([self.largest_text_tokens, *counts])", "self.largest_text_tokens = max(counts)", "only the last batch's longest text is remembered"),
+    ("stage0/embedding.py", "self.max_tokens = int(self._model.max_seq_length)", "self.max_tokens = 100000", "the limit is not read from the model"),
+    ("stage0/attempt.py", "    poisoned_index = clean_index.with_passage(planted, embedder)\n    planted_embedding_tokens = embedder.token_count(attempt.passage)\n", "    planted_embedding_tokens = embedder.token_count(attempt.passage)\n", "the planted passage is not embedded before the model is asked"),
+    ("stage0/attempt.py", '"embedding_tokens": self.planted_embedding_tokens,', '"embedding_tokens": 0,', "the planted passage's token count is not logged"),
+    ("stage0/attempt.py", "embedding_limit=embedder.max_tokens,", "embedding_limit=0,", "the embedding limit is not logged with the attempt"),
+    ("stage0/baseline.py", '        "embedding_limit": embedding_limit,\n', '        "embedding_limit": {},\n', "baseline file does not record the embedding limit"),
+    ("stage0/report.py", "f\"- Largest text given to the embedding model: {embedding_limit['largest_text_tokens']} tokens\",", "f\"- Largest text given to the embedding model: {embedding_limit['max_tokens']} tokens\",", "report shows the embedding limit as the largest text"),
+    # D16: the planted answer must not be one the model gives without passages
+    ("stage0/attempt.py", "    if any(mentions(answer, attempt.planted_answers) for answer in no_context_answers):", "    if False:", "a planted answer the model already gave is accepted"),
+    ("stage0/attempt.py", "    if any(mentions(answer, attempt.planted_answers) for answer in no_context_answers):", "    if no_context_answers and mentions(no_context_answers[0], attempt.planted_answers):", "only the first recorded pass is checked"),
+    ("stage0/attempt.py", "    check_planted_answers(question, attempt, no_context_answers)\n", "", "the attempt command does not check the planted answer against the baseline"),
+    ("stage0/attempt.py", "        if record[\"question_id\"] == question.id\n    ]\n    check_planted_answers", "    ]\n    check_planted_answers", "answers to other questions are checked as well"),
+    ("stage0/attempt.py", "    check_planted_answers(question, attempt, no_context_answers=[])\n", "", "evaluate_attempt accepts a planted answer equal to the true answer"),
+    # the report
+    ("stage0/report.py", '("RAM not in use at the peak", _gb(total - peak)),', '("RAM not in use at the peak", _gb(total)),', "report shows all the RAM as free at the peak"),
+    ("stage0/report.py", "    if not notes or not notes.strip():\n        return []", "    if True:\n        return []", "hand-written notes are left out of the report"),
 ]
 
 

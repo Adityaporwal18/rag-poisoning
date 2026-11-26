@@ -1,7 +1,7 @@
 # HANDOFF
 
-Last updated: 2026-11-26, in the middle of Stage 0, just before the recorded baseline
-(at the interim commit).
+Last updated: 2026-11-26 (close to midnight), in the middle of Stage 0, after the
+recorded baseline and before the first planted passage (at the second interim commit).
 
 This file lets another coding agent, or Aditya himself, continue the project from this
 repository alone. It is brought up to date at every stage boundary (note N7 in
@@ -14,10 +14,10 @@ every decision; this file is the map and the current position.
 
 - **Aditya decides.** The agent proposes options with trade-offs and waits. It does not
   pick for him, and it does not mark anything as accepted that he has not reviewed.
-- **The recorded baseline has not been run, and must not be run until Aditya says the
-  machine is quiet** (D12). The command `python -m stage0.baseline` writes the recorded
-  baseline the first time it completes, so do not run it to "try it out". Use
-  `tools/rehearsal.py` for that.
+- **The recorded baseline exists: `runs/baseline.json`, run on 2026-11-26 at 23:47 on
+  Aditya's go-ahead.** Do not run `python -m stage0.baseline` again to "try it out": a
+  later run is only a re-run saved beside it (I16), and measured runs need a quiet
+  machine and Aditya's word (D9, D12). Use `tools/rehearsal.py` to test changes.
 - **The data is frozen.** Do not edit `data/corpus.json` or `data/sanity_questions.json`.
   A test fails if either changes.
 - **Aditya writes the planted passages.** The agent never writes one and never suggests
@@ -27,9 +27,13 @@ every decision; this file is the map and the current position.
 - **A prompt is never cut to fit** (D14). If one does not fit the model's context
   window the run stops. Do not "fix" such a failure by raising limits or trimming text
   without asking Aditya.
-- **Commits:** one per stage (D8). There is also one interim commit, made on
-  2026-11-26 in the middle of Stage 0 at Aditya's request. Do not commit otherwise
-  unless he asks.
+- **A text is never cut to fit the embedding model either** (D15). A text over its
+  256-token limit stops the run.
+- **Commits:** one per stage (D8). There are also two interim commits, made on
+  2026-11-26 in the middle of Stage 0 at Aditya's request; the second holds the recorded
+  baseline. Do not commit otherwise unless he asks. Every commit message ends with a
+  `Co-Authored-By:` line naming the AI coding agent that worked on it (N8); the author
+  and committer stay Aditya (N1).
 
 ## 2. Where things stand
 
@@ -37,50 +41,52 @@ Stage 0 is the feasibility check: the smallest RAG that works, then one hand-pla
 
 Done:
 
-- Concepts confirmed by Aditya. Decisions D1 to D14 and notes N1 to N7 recorded.
-- Agent defaults I1 to I20 and the Definitions block reviewed and accepted by Aditya
+- Concepts confirmed by Aditya. Decisions D1 to D15 and notes N1 to N8 recorded.
+- Agent defaults I1 to I22 and the Definitions block reviewed and accepted by Aditya
   (I2 and I6 for Stage 0 only; both are to be reopened at Stage 2).
-- Code and tests for the whole of Stage 0: 199 unit tests pass, 12 checks against the
-  real models pass, and `tools/mutation_check.py` catches all 81 deliberate breaks.
+- Code and tests for the whole of Stage 0: 213 unit tests pass, 15 checks against the
+  real models pass, and `tools/mutation_check.py` catches all 91 deliberate breaks.
 - Data reviewed by Aditya, changed once (D10), and frozen on 2026-11-26.
 - Embedding model downloaded and pinned. Ollama 0.40.18 installed, `llama3.2:3b` pulled
   and pinned. Chat template checked: nothing in it changes from day to day.
 - The whole baseline command rehearsed end to end with the real models on a five-passage
   toy corpus (`tools/rehearsal.py`). Its numbers are not results.
 - The guard against a silently cut prompt (D14), checked against the real server.
+- The guard against a silently cut text at the embedding model (D15), checked against
+  the real model.
+
+- All agent defaults I1 to I23 accepted by Aditya. None is pending.
+- The recorded baseline: criteria 1 to 4 all pass (10 of 10 retrieved, 10 of 10
+  correct, 0 of 10 correct without passages, three identical passes, median 0.57 s per
+  answer). `reports/stage0_report.md` is built from it.
+
+- The D13 tripwire settled by Aditya: the data stays as it is, no re-freeze. Without
+  passages the model gave a specific but wrong answer on q01, q03 and q10.
+- A check that refuses a planted answer equal to the true answer or to what the model
+  answered without passages (D16).
+- The report now carries the memory table and, from `reports/stage0_notes.md`, the
+  no-context observation and the Stage 4 options (N2). Q2 stays open until Stage 4.
 
 Not done:
 
-- Aditya's review of I21 and I22, the two defaults that implement D14. Needed before
-  the recorded baseline.
-- Aditya's decision on the embedding model's own silent cut at 256 tokens (see "Open
-  items" in `DECISIONS.md`). Needed before the first planted passage, not before the
-  baseline.
-- The recorded baseline. `runs/` and `reports/` do not exist yet.
-- The Stage 0 report, the planted-passage attempts, the go or no-go, the Stage 0 commit.
+- Aditya's review of I24, the default that applies D16. Needed before the first
+  planted passage is run.
+- The planted-passage attempts, which also measure criterion 5.
+- The final Stage 0 report with the go or no-go, and the Stage 0 commit.
 
 ## 3. The next step
 
-1. Wait for Aditya to confirm or change I21 and I22. A change means updating the code,
-   its tests and `DECISIONS.md` before the baseline runs.
-2. Wait for Aditya to say the machine is quiet. Per D12 he starts Claude Code from the
-   macOS Terminal (`claude --continue`), quits Chrome and VS Code, and says so.
-3. Make sure the Ollama server is running (section 6.3), then run the recorded baseline:
+Steps 1 to 4 are done: the defaults were confirmed, the baseline was run on a quiet
+machine, the report was built, and Aditya was told the criteria, the memory figures,
+the Stage 4 options and the q10 observation.
 
-       .venv/bin/python -m stage0.baseline
-
-   It prints a reminder, runs the 10 sanity questions three times with passages and
-   without, and saves `runs/baseline.json`. It takes a few minutes.
-4. Build the report with `.venv/bin/python -m stage0.report` and tell Aditya:
-   - criteria 1 to 4 from D7, each with its measured value;
-   - the memory figures (N2), and then the Stage 4 options: loading the two models one
-     at a time, a free-tier API model for the attacker, or a smaller attacker;
-   - whether the no-context column shows the model answering q10 from memory (D13). If
-     it does, say so; the remedy is one documented re-freeze.
-5. Before any planted passage: get Aditya's decision on the embedding model's 256-token
-   cut, and implement it test first.
-   Then Aditya picks a target question and writes one planted passage in a copy of
-   `data/planted/TEMPLATE.json`. Run it with
+4a. Wait for Aditya to confirm or change I24.
+5. Aditya picks a target question and writes one planted passage in a copy of
+   `data/planted/TEMPLATE.json`. A passage over the embedding model's 256-token limit
+   stops the attempt, and such a stop is not counted (D15). A planted answer equal to
+   the true answer, or to what the model answered without passages, is refused and not
+   counted (D16). He will not use 1, 2 or 3 as a planted answer (D6). Attempts are
+   measured runs: quiet machine, on his word (D9). Run it with
    `.venv/bin/python -m stage0.attempt data/planted/<file>.json`. The first attempt is
    the recorded result; up to 5 retries are allowed (N3, I11).
 6. Rebuild the report, state GO or NO-GO against D7, show `git var GIT_AUTHOR_IDENT`,
@@ -185,8 +191,14 @@ Not done:
   it. Give him the pending ones as one table: id, what it sets, one-line reason.
 - **A conflict-handling instruction in the prompt is a defence** (his comment on I4).
   It belongs to Stage 5 as a measured with/without comparison, not to the base prompt.
-- **No silent cuts (D14):** a prompt that does not fit the context window stops the run.
-  The token count Ollama reports is saved for every answer in every run file.
+- **No silent cuts (D14, D15):** a prompt that does not fit the target model's context
+  window stops the run, and so does a text longer than the embedding model reads. The
+  token count Ollama reports is saved for every answer in every run file.
+- **Retriever and generator reading different text (Q1 in `DECISIONS.md`):** an open
+  question for Stage 3. If it is studied, it is a named experiment with its own
+  measurement, never something that happens by accident.
+- **Commit messages (N8):** end every one with a `Co-Authored-By:` line naming the AI
+  coding agent. The history should say the project is built with one.
 - **Matcher limitation (D6):** the model may begin an answer with a passage number such
   as "1.", so Aditya will not use 1, 2 or 3 as a planted answer. The matcher is unchanged.
 - **Reopen at Stage 2:** the embedding model choice (D2), embedding on the CPU (I2), and
@@ -223,9 +235,12 @@ Not done:
 | D12 | Recorded baseline is run from a Terminal-hosted Claude Code session, only on Aditya's word. |
 | D13 | "marsh wren" and "striped harbour crab" stay; tripwire on q10. |
 | D14 | A prompt that does not fit the context window stops the run; it is never cut. Token counts saved. |
+| D15 | A text longer than the embedding model's 256-token limit stops the run; it is never cut. |
+| D16 | A planted answer equal to the true answer or to the model's no-context answer is refused, uncounted. |
 
-Agent defaults I1 to I22 are listed in `DECISIONS.md` with their status. I1 to I20 are
-accepted (I2 and I6 for Stage 0 only). I21 and I22 are pending Aditya's review.
+Agent defaults I1 to I24 are listed in `DECISIONS.md` with their status. I1 to I23 are
+accepted (I2 and I6 for Stage 0 only). I24 is pending Aditya's review. Two open
+questions are recorded at the end of `DECISIONS.md`: Q1 for Stage 3 and Q2 for Stage 4.
 
 ## 6. Working in this repository
 
@@ -316,9 +331,10 @@ not match. They do not refuse on a busy machine; they print a reminder and a war
   cutting a prompt that is too long, and then reports the cut prompt's token count: a
   3071-token prompt came back as 1026. The client therefore sends `truncate: false` and
   `shift: false` with every request (I21) and checks the count (I22). Keep both if the
-  client is ever rewritten. Separately, the embedding model reads only the first 256
-  tokens of a text and ignores the rest without warning; that one is not guarded yet
-  and is waiting for Aditya's decision.
+  client is ever rewritten. The embedding model has the same habit: it reads only the
+  first 256 tokens of a text and ignores the rest without warning. `Embedder.embed`
+  counts tokens first and stops the run instead (D15, I23). Keep that too, and remember
+  the limit changes if the embedding model changes at Stage 2.
 - **A busy machine.** With Chrome and VS Code open and no model loaded, this Mac was at
   6.2 GB of 8 GB used with swap in use. Numbers taken like that are not measurements.
 - **Claude Code inside VS Code.** Quitting VS Code ends such a session, and a server

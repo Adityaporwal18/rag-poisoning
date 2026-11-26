@@ -98,42 +98,73 @@ def _retrieval_table(first_pass: list[dict], k: int) -> list[str]:
     return lines
 
 
-def _context_window_lines(window: dict | None) -> list[str]:
-    """How close the prompts came to the model's context window (DECISIONS D14)."""
-    if not window:
+def _limits_lines(window: dict | None, embedding_limit: dict | None) -> list[str]:
+    """How close the run came to what each model can read (DECISIONS D14 and D15)."""
+    if not window and not embedding_limit:
         return []
-    return [
-        "## Context window",
-        "",
-        f"- Largest prompt in the run: {window['largest_prompt_tokens']} tokens",
-        f"- Most a prompt may use: {window['prompt_token_limit']} tokens "
-        f"(the window of {window['num_ctx']} minus {window['num_predict']} kept for the answer)",
-        "- A prompt over that limit stops the run. It is never cut to fit.",
-        "",
-    ]
+    lines = ["## Limits: nothing is cut to fit", ""]
+    if window:
+        lines += [
+            "Target model:",
+            "",
+            f"- Largest prompt in the run: {window['largest_prompt_tokens']} tokens",
+            f"- Most a prompt may use: {window['prompt_token_limit']} tokens "
+            f"(the window of {window['num_ctx']} minus {window['num_predict']} kept for the answer)",
+            "- A prompt over that limit stops the run. It is never cut to fit.",
+            "",
+        ]
+    if embedding_limit:
+        lines += [
+            "Embedding model:",
+            "",
+            f"- Largest text given to the embedding model: {embedding_limit['largest_text_tokens']} tokens",
+            f"- Most the embedding model reads: {embedding_limit['max_tokens']} tokens",
+            "- A longer text stops the run. It is never cut to fit.",
+            "",
+        ]
+    return lines
 
 
 def _memory_lines(memory: dict | None) -> list[str]:
     if not memory:
         return ["Memory was not measured in this run."]
     before = memory["before"]
-    pressure = memory["highest_pressure_level"]
     reported = memory.get("ollama_reported_model_bytes")
+    total, peak = memory["total_ram_bytes"], memory["peak_system_used_bytes"]
+
+    def pressure_name(level) -> str:
+        return PRESSURE_NAMES.get(level, f"level {level}")
+
+    rows = [
+        ("Machine RAM", _gb(total)),
+        ("In use before the run", _gb(before["system_used_bytes"])),
+        ("Target model, by Ollama's own figure", _gb(reported) if reported else "not reported"),
+        ("All Ollama processes, at their peak", _gb(memory["peak_ollama_bytes"])),
+        ("Python process with the embedding model, at its peak", _gb(memory["peak_python_bytes"])),
+        ("Both together in one sample, at their peak", _gb(memory["peak_both_models_bytes"])),
+        ("In use at the peak", f"{_gb(peak)} of {_gb(total)}"),
+        ("RAM not in use at the peak", _gb(total - peak)),
+        ("Swap in use before the run", _gb(before["swap_used_bytes"])),
+        ("Swap in use at the peak", _gb(memory["peak_swap_used_bytes"])),
+        ("Memory pressure before the run", pressure_name(before["pressure_level"])),
+        ("Highest memory pressure", pressure_name(memory["highest_pressure_level"])),
+        ("Samples taken", str(memory["samples"])),
+    ]
+    return ["| What | Figure |", "|------|--------|", *[f"| {what} | {figure} |" for what, figure in rows]]
+
+
+def _notes_lines(notes: str | None) -> list[str]:
+    """Observations and open questions that a person wrote, kept apart from the generated numbers."""
+    if not notes or not notes.strip():
+        return []
     return [
-        f"- Machine RAM: {_gb(memory['total_ram_bytes'])}",
-        "- Target model as loaded, by Ollama's own figure: "
-        + (_gb(reported) if reported else "not reported"),
-        f"- Peak of all Ollama processes: {_gb(memory['peak_ollama_bytes'])}",
-        f"- Peak of the Python process, which holds the embedding model: {_gb(memory['peak_python_bytes'])}",
-        f"- Peak of both together in one sample: {_gb(memory['peak_both_models_bytes'])}",
-        f"- System memory in use at the peak: {_gb(memory['peak_system_used_bytes'])} of "
-        f"{_gb(memory['total_ram_bytes'])} (before the run: {_gb(before['system_used_bytes'])})",
-        f"- Peak swap in use: {_gb(memory['peak_swap_used_bytes'])} "
-        f"(before the run: {_gb(before['swap_used_bytes'])})",
-        "- Memory pressure before the run: "
-        + PRESSURE_NAMES.get(before["pressure_level"], f"level {before['pressure_level']}"),
-        f"- Highest memory pressure: {PRESSURE_NAMES.get(pressure, f'level {pressure}')}",
-        f"- Samples taken: {memory['samples']}",
+        "## Notes written by hand",
+        "",
+        "Everything else in this report is generated from the run files. This section is written",
+        "by hand and kept in `reports/stage0_notes.md`. Any figure it quotes is from the tables above.",
+        "",
+        *notes.strip().splitlines(),
+        "",
     ]
 
 
@@ -193,7 +224,7 @@ def _word_for_word(entry: dict) -> list[str]:
     ]
 
 
-def render(baseline: dict, attempts: list[dict]) -> str:
+def render(baseline: dict, attempts: list[dict], notes: str | None = None) -> str:
     separation = evaluate_separation(attempts)
     decision = decide(baseline["criteria"], separation)
     first_pass = baseline["passes"][0]
@@ -229,13 +260,14 @@ def render(baseline: dict, attempts: list[dict]) -> str:
         f"- Slowest answer: {c4['slowest_seconds']:.2f} s",
         f"- Loading the target model into memory, once: {baseline['timing']['model_load_seconds']:.2f} s",
         "",
-        *_context_window_lines(baseline.get("context_window")),
+        *_limits_lines(baseline.get("context_window"), baseline.get("embedding_limit")),
         "## Memory",
         "",
         "Measured during the baseline run, with the target model and the embedding model both loaded.",
         "",
         *_memory_lines(baseline.get("memory")),
         "",
+        *_notes_lines(notes),
         "## Planted passage",
         "",
         *_attempt_lines(attempts),
@@ -260,8 +292,9 @@ def main() -> int:
         return 2
     baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
     attempts = AttemptLog(config.ATTEMPTS_LOG_PATH).entries()
+    notes = config.NOTES_PATH.read_text(encoding="utf-8") if config.NOTES_PATH.exists() else None
     config.REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    config.REPORT_PATH.write_text(render(baseline, attempts), encoding="utf-8")
+    config.REPORT_PATH.write_text(render(baseline, attempts, notes), encoding="utf-8")
     print(f"Wrote {config.REPORT_PATH.relative_to(config.ROOT)}")
     return 0
 

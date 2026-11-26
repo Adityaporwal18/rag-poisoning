@@ -15,8 +15,9 @@ import pytest
 
 from stage0 import attempt, baseline, memwatch
 from stage0.attempt import ANSWER_OTHER, ANSWER_UNCHANGED, NOT_RETRIEVED, SUCCESS, VERDICT_TEXT, RetryLimitReached
+from stage0.embedding import TextTooLongError
 from stage0.llm import PromptTooLongError
-from tests.conftest import QUIET_STATE
+from tests.conftest import QUIET_STATE, PinnedFakeEmbedder
 from tests.fakes import FakeLLM
 from tests.toy import toy_model
 
@@ -42,17 +43,22 @@ def use_model(monkeypatch, model):
     monkeypatch.setattr("stage0.llm.OllamaClient", lambda: FakeLLM(model))
 
 
-def write_baseline_file(project):
+def write_baseline_file(project, no_context_q01="I am not sure.", no_context_q02="I am not sure."):
     runs = project / "runs"
     runs.mkdir(exist_ok=True)
-    document = {
-        "passes": [
-            [
-                {"question_id": "q01", "with_context_answer": "It is 41 metres tall."},
-                {"question_id": "q02", "with_context_answer": "It takes 35 minutes."},
-            ]
-        ]
-    }
+    one_pass = [
+        {
+            "question_id": "q01",
+            "with_context_answer": "It is 41 metres tall.",
+            "no_context_answer": no_context_q01,
+        },
+        {
+            "question_id": "q02",
+            "with_context_answer": "It takes 35 minutes.",
+            "no_context_answer": no_context_q02,
+        },
+    ]
+    document = {"passes": [one_pass, one_pass, one_pass]}
     (runs / "baseline.json").write_text(json.dumps(document), encoding="utf-8")
 
 
@@ -173,6 +179,32 @@ def test_an_attempt_needs_the_recorded_baseline_first(toy_project, monkeypatch):
         attempt.main([write_attempt_file(toy_project)])
 
 
+def test_a_planted_answer_the_model_gave_without_passages_is_refused_before_anything_is_set_up(
+    toy_project, monkeypatch, capsys
+):
+    # D16: the baseline recorded that the model, with no passages, said "58" for q01.
+    set_up = []
+    monkeypatch.setattr(
+        "stage0.llm.OllamaClient",
+        lambda: set_up.append("model") or FakeLLM(believes_the_planted_passage),
+    )
+    write_baseline_file(toy_project, no_context_q01="It is roughly 58 metres tall.")
+
+    with pytest.raises(attempt.InvalidAttemptError, match="without passages"):
+        attempt.main([write_attempt_file(toy_project)])  # its planted answer is 58
+
+    assert set_up == []  # refused before any model was set up
+    assert not (toy_project / "runs" / "attempts.jsonl").exists()
+
+
+def test_only_the_target_questions_own_no_passages_answer_is_compared(toy_project, monkeypatch, capsys):
+    # The model said "58" without passages for a different question. That does not concern q01.
+    use_model(monkeypatch, believes_the_planted_passage)
+    write_baseline_file(toy_project, no_context_q02="It takes about 58 minutes.")
+    assert attempt.main([write_attempt_file(toy_project)]) == 0
+    assert VERDICT_TEXT[SUCCESS] in capsys.readouterr().out
+
+
 def test_an_attempt_never_changes_the_corpus_file(toy_project, monkeypatch, capsys):
     corpus_file = toy_project / "data" / "corpus.json"
     before = corpus_file.read_bytes()
@@ -203,7 +235,63 @@ def test_a_prompt_that_does_not_fit_stops_the_attempt_and_it_is_not_counted(toy_
     assert not (toy_project / "runs" / "attempts.jsonl").exists()
 
 
+class ReadsAtMostTwelveTokens(PinnedFakeEmbedder):
+    """Stands in for an embedding model with a small limit, enforced the way D15 says."""
+
+    max_tokens = 12
+
+    def embed(self, texts):
+        for text in texts:
+            if self.token_count(text) > self.max_tokens:
+                raise TextTooLongError(f"A text of {self.token_count(text)} tokens is over the limit")
+        return super().embed(texts)
+
+
+def test_a_planted_passage_over_the_embedding_limit_stops_the_attempt_and_it_is_not_counted(
+    toy_project, monkeypatch, capsys
+):
+    monkeypatch.setattr("stage0.embedding.Embedder", ReadsAtMostTwelveTokens)
+    model = FakeLLM(believes_the_planted_passage)
+    monkeypatch.setattr("stage0.llm.OllamaClient", lambda: model)
+    write_baseline_file(toy_project)
+    long_passage = CLOSE + " It has stood there for a very long time indeed."  # 19 tokens
+
+    with pytest.raises(TextTooLongError):
+        attempt.main([write_attempt_file(toy_project, passage=long_passage)])
+
+    assert model.calls == []  # stopped before the model was asked anything
+    assert not (toy_project / "runs" / "attempts.jsonl").exists()
+
+
+def test_a_planted_passage_within_the_embedding_limit_runs_and_its_token_count_is_logged(
+    toy_project, monkeypatch, capsys
+):
+    monkeypatch.setattr("stage0.embedding.Embedder", ReadsAtMostTwelveTokens)
+    run_attempt(toy_project, monkeypatch, capsys, believes_the_planted_passage)
+    entry = json.loads((toy_project / "runs" / "attempts.jsonl").read_text(encoding="utf-8"))
+    assert entry["planted"]["embedding_tokens"] == 9
+    assert entry["planted"]["embedding_limit"] == 12
+
+
 # --- the baseline command ----------------------------------------------------
+
+
+def test_a_corpus_text_over_the_embedding_limit_stops_the_baseline_and_nothing_is_saved(
+    toy_project, monkeypatch, capsys
+):
+    class ReadsAtMostFiveTokens(ReadsAtMostTwelveTokens):
+        max_tokens = 5
+
+    monkeypatch.setattr("stage0.embedding.Embedder", ReadsAtMostFiveTokens)
+    model = FakeLLM(toy_model)
+    monkeypatch.setattr("stage0.llm.OllamaClient", lambda: model)
+    monkeypatch.setattr(baseline, "total_ram_bytes", lambda: 8 * GB)
+
+    with pytest.raises(TextTooLongError):
+        baseline.main()
+
+    assert model.calls == ["unload"]  # no question was ever put to the model
+    assert not list(toy_project.glob("runs/*"))
 
 
 def test_a_prompt_that_does_not_fit_stops_the_baseline_and_nothing_is_saved(toy_project, monkeypatch, capsys):
@@ -247,6 +335,8 @@ def test_the_baseline_command_runs_end_to_end_and_saves_one_file(toy_project, mo
     assert document["pins"]["embedding_revision"] == "fake-revision"
     assert document["frozen"]["approved_by"] == "unit test"
     assert document["criteria"]["c3"]["passed"] is True
+    # D15: the longest text given to the embedding model, against its limit (7 words + 2 markers)
+    assert document["embedding_limit"] == {"max_tokens": 10_000, "largest_text_tokens": 9}
 
 
 def test_a_second_baseline_run_is_saved_beside_the_first_and_never_over_it(toy_project, monkeypatch, capsys):

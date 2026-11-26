@@ -20,6 +20,7 @@ from pathlib import Path
 from stage0 import config, prompts
 from stage0.corpus import DataNotFrozenError, FrozenDataChangedError, load_frozen_data
 from stage0.criteria import evaluate_baseline
+from stage0.embedding import TextTooLongError
 from stage0.labels import label_answer, mentions
 from stage0.llm import OllamaRequestError
 from stage0.memwatch import MemoryWatch, announce_measured_run, total_ram_bytes
@@ -99,7 +100,7 @@ def _print_summary(document: dict) -> None:
 
 
 def build_document(
-    *, passes, k, pins, embedding_revision, manifest, memory, start_state, created
+    *, passes, k, pins, embedding_revision, embedding_limit, manifest, memory, start_state, created
 ) -> dict:
     """Everything a baseline run saves: what was measured, and exactly what it was measured with."""
     num_ctx = config.GENERATION_OPTIONS["num_ctx"]
@@ -140,6 +141,9 @@ def build_document(
             "prompt_token_limit": num_ctx - num_predict,
             "largest_prompt_tokens": largest_prompt,
         },
+        # D15: the longest text given to the embedding model, against the most it reads.
+        # A longer text would have stopped the run before this file was written.
+        "embedding_limit": embedding_limit,
         "memory": memory,
     }
 
@@ -175,6 +179,10 @@ def main() -> int:
         k=config.TOP_K,
         pins=pins,
         embedding_revision=embedder.revision,
+        embedding_limit={
+            "max_tokens": embedder.max_tokens,
+            "largest_text_tokens": embedder.largest_text_tokens,
+        },
         manifest=manifest,
         memory=memory,
         start_state=start_state,
@@ -198,6 +206,6 @@ if __name__ == "__main__":
     except (DataNotFrozenError, FrozenDataChangedError, PinError) as error:
         print(f"Not run: {error}", file=sys.stderr)
         sys.exit(2)
-    except OllamaRequestError as error:
+    except (OllamaRequestError, TextTooLongError) as error:
         print(f"Stopped. Nothing was saved. {error}", file=sys.stderr)
         sys.exit(3)

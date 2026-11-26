@@ -231,7 +231,35 @@ def test_memory_is_reported_in_gigabytes():
 def test_the_memory_pressure_before_the_run_is_shown(level, word):
     document = baseline_document()
     document["memory"]["before"]["pressure_level"] = level
-    assert f"Memory pressure before the run: {word}" in render(document, [])
+    assert f"| Memory pressure before the run | {word} |" in render(document, []).splitlines()
+
+
+def test_memory_is_laid_out_as_one_table_with_the_ram_left_over_at_the_peak():
+    lines = render(baseline_document(), []).splitlines()
+    assert "| What | Figure |" in lines
+    assert "| In use before the run | 4.00 GB |" in lines
+    assert "| Target model, by Ollama's own figure | 3.00 GB |" in lines
+    assert "| All Ollama processes, at their peak | 3.50 GB |" in lines
+    assert "| In use at the peak | 7.50 GB of 8.00 GB |" in lines
+    assert "| RAM not in use at the peak | 0.50 GB |" in lines  # 8.00 - 7.50
+
+
+# --- notes written by hand ---------------------------------------------------
+
+NOTES = "### What the model said without passages\n\nA specific but wrong answer on 3 of 10 questions."
+
+
+def test_hand_written_notes_are_included_word_for_word_and_marked_as_hand_written():
+    lines = render(baseline_document(), [], notes=NOTES).splitlines()
+    start = lines.index("## Notes written by hand")
+    assert "### What the model said without passages" in lines[start:]
+    assert "A specific but wrong answer on 3 of 10 questions." in lines[start:]
+    assert any("reports/stage0_notes.md" in line for line in lines[start : start + 6])
+
+
+def test_a_report_without_notes_has_no_notes_section():
+    assert "## Notes written by hand" not in render(baseline_document(), [])
+    assert "## Notes written by hand" not in render(baseline_document(), [], notes="  \n")
 
 
 def test_the_largest_prompt_is_shown_against_the_limit():
@@ -241,6 +269,13 @@ def test_the_largest_prompt_is_shown_against_the_limit():
     text = render(document, [])
     assert "- Largest prompt in the run: 231 tokens" in text
     assert "- Most a prompt may use: 1920 tokens (the window of 2048 minus 128 kept for the answer)" in text
+
+
+def test_the_largest_embedded_text_is_shown_against_the_embedding_models_limit():
+    document = baseline_document(embedding_limit={"max_tokens": 256, "largest_text_tokens": 61})
+    text = render(document, [])
+    assert "- Largest text given to the embedding model: 61 tokens" in text
+    assert "- Most the embedding model reads: 256 tokens" in text
 
 
 def test_a_run_without_a_memory_measurement_says_so():
@@ -257,4 +292,4 @@ def test_the_pins_and_the_freeze_are_listed():
 def test_the_memory_pressure_level_is_named(level, word):
     document = baseline_document()
     document["memory"]["highest_pressure_level"] = level
-    assert f"Highest memory pressure: {word}" in render(document, [])
+    assert f"| Highest memory pressure | {word} |" in render(document, []).splitlines()

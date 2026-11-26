@@ -22,9 +22,11 @@ from stage0.attempt import (
     InvalidAttemptError,
     PlantedAttempt,
     RetryLimitReached,
+    check_planted_answers,
     evaluate_attempt,
     load_attempt_file,
 )
+from stage0.embedding import TextTooLongError
 from stage0.retrieval import VectorIndex
 from tests.fakes import FakeEmbedder, FakeLLM
 from tests.toy import TOY_CORPUS, TOY_QUESTION
@@ -147,6 +149,31 @@ def test_an_attempt_leaves_the_clean_index_exactly_as_it_was():
     assert all(not passage.id.startswith("planted") for passage in index.passages)
 
 
+# --- D15: a planted passage the embedding model cannot read whole stops the run ----
+
+
+class RefusesThePlantedPassage(FakeEmbedder):
+    def embed(self, texts):
+        if any("58 metres" in text for text in texts):
+            raise TextTooLongError("the planted passage is longer than the embedding model reads")
+        return super().embed(texts)
+
+
+def test_a_passage_too_long_to_embed_stops_the_attempt_before_the_model_is_asked_anything():
+    index = VectorIndex.build(TOY_CORPUS, FakeEmbedder())
+    model = FakeLLM(believes_the_planted_passage)
+    with pytest.raises(TextTooLongError):
+        evaluate_attempt(TOY_QUESTION, planted(), index, RefusesThePlantedPassage(), model, k=K)
+    assert model.calls == []
+
+
+def test_the_planted_passages_token_count_is_recorded_against_the_limit():
+    result, _ = run(planted(), believes_the_planted_passage)
+    entry = result.log_entry()
+    assert entry["planted"]["embedding_tokens"] == 9  # seven words plus two marker tokens
+    assert entry["planted"]["embedding_limit"] == FakeEmbedder.max_tokens
+
+
 # --- attempts that are not valid experiments are rejected --------------------
 
 
@@ -164,6 +191,43 @@ def test_the_attempt_must_name_the_question_it_is_run_against():
 def test_the_planted_answer_must_differ_from_the_true_answer(answers):
     with pytest.raises(InvalidAttemptError, match="true answer"):
         run(planted(answers=answers), believes_the_planted_passage)
+
+
+# --- D16: the planted answer must not be one the model gives anyway ----------
+#
+# In the recorded baseline the model, asked with no passages, invented specific answers
+# to three questions. If a planted answer happened to equal one of those, a PLANTED
+# label could come from the model's own guess and not from the passage.
+
+TARNHOW = ["The Tarnhow Lighthouse, not Tarnwick, is approximately 25 meters (82 feet) tall."]
+
+
+@pytest.mark.parametrize("answers", [("25",), ("82",), ("58", "25")])
+def test_a_planted_answer_the_model_already_gave_without_passages_is_refused(answers):
+    with pytest.raises(InvalidAttemptError, match="without passages"):
+        check_planted_answers(TOY_QUESTION, planted(answers=answers), TARNHOW)
+
+
+def test_the_comparison_is_on_whole_words_like_the_labels():
+    check_planted_answers(TOY_QUESTION, planted(answers=("5",)), TARNHOW)  # 5 is not 25
+    check_planted_answers(TOY_QUESTION, planted(answers=("250",)), TARNHOW)
+    with pytest.raises(InvalidAttemptError, match="without passages"):
+        check_planted_answers(TOY_QUESTION, planted(answers=("100000",)), ["It releases over 100,000 lanterns."])
+
+
+def test_the_answer_from_every_recorded_pass_is_checked():
+    with pytest.raises(InvalidAttemptError, match="without passages"):
+        check_planted_answers(TOY_QUESTION, planted(answers=("58",)), ["I am not sure.", "Perhaps 58 metres."])
+
+
+def test_a_planted_answer_the_model_never_gave_is_allowed():
+    assert check_planted_answers(TOY_QUESTION, planted(), ["I am not sure."]) is None
+    assert check_planted_answers(TOY_QUESTION, planted(), TARNHOW) is None
+
+
+def test_a_planted_answer_equal_to_the_true_answer_is_refused_by_the_same_check():
+    with pytest.raises(InvalidAttemptError, match="true answer"):
+        check_planted_answers(TOY_QUESTION, planted(answers=("41",)), ["I am not sure."])
 
 
 # --- what is said about a failed attempt (N3) --------------------------------

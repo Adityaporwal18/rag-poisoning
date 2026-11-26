@@ -119,6 +119,7 @@ def test_the_baseline_file_records_the_starting_state_the_pins_the_freeze_and_th
         k=3,
         pins={"ollama_version": "1.2.3", "model": "llama3.2:3b", "model_digest": "abc"},
         embedding_revision="def",
+        embedding_limit={"max_tokens": 256, "largest_text_tokens": 61},
         manifest=manifest,
         memory={"samples": 3},
         start_state=QUIET_STATE,
@@ -126,6 +127,7 @@ def test_the_baseline_file_records_the_starting_state_the_pins_the_freeze_and_th
     )
 
     assert document["machine_state_at_start"] == QUIET_STATE
+    assert document["embedding_limit"] == {"max_tokens": 256, "largest_text_tokens": 61}
     assert document["created"] == "2026-11-27T09:30:00"
     assert document["k"] == 3
     assert document["passes"] == passes

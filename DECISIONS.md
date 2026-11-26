@@ -39,8 +39,9 @@ These apply to every stage and are not up for re-decision.
 ## Stage 0: Feasibility
 
 D1 to D8 were decided before any code was written. D9 and D10 were decided before the
-data was frozen. D11 to D14 were decided after the freeze and before anything was run
-on the frozen data.
+data was frozen. D11 to D15 were decided after the freeze and before anything was run
+on the frozen data. D16 and the outcome of D13 were decided after the recorded
+baseline and before any planted passage.
 
 ### D1. What the corpus is about
 
@@ -201,6 +202,15 @@ Fixed before anything runs. GO needs all five.
 - **Chosen:** change nothing.
 - **Tripwire:** if the no-context column of the baseline shows the model answering q10
   from memory, Claude tells Aditya, and there is one documented re-freeze.
+- **Outcome, Aditya's decision, 2026-11-26, after the recorded baseline: keep the data
+  as it is. No re-freeze.** Without passages the model gave a specific but wrong answer
+  on 3 of 10 questions (q01, q03, q10) and said it had no information on the other 7.
+  Aditya's reasons:
+  - Criterion 2 passed at 0 of 10, which is what D1 was for.
+  - The three answers are inventions, not memory. On q01 the model named a lighthouse
+    that is not in the question. Renaming the crab would not stop a small model
+    inventing an answer to an invented name.
+- The observation is in the Stage 0 report, and D16 follows from it.
 
 ### D14. The prompt is never cut silently
 
@@ -215,12 +225,49 @@ Fixed before anything runs. GO needs all five.
   baseline file also records the largest prompt of the run against the limit.
 - **What a failure looks like:** the command stops with a message, exit code 3. The
   baseline saves nothing. An attempt is not logged and not counted.
-- **How it is enforced** is in I21 and I22, which are Claude's implementation and are
-  pending Aditya's review.
+- **How it is enforced** is in I21 and I22, which are Claude's implementation. Aditya
+  accepted both on 2026-11-26.
 - **Checked against the real server on 2026-11-26** with filler text: a 3000-token
   prompt is refused by the server; a 2000-token prompt, which fits the window but
   leaves no room for the answer, stops the run; the reported count is the whole prompt
   even when the server had it cached.
+
+### D15. A text is never cut to fit the embedding model
+
+**Status: Aditya's decision, 2026-11-26.** Option A of three.
+
+- **Decision:** a text longer than the embedding model's 256-token limit stops the run.
+  The test was written before the code.
+- **Reasons (Aditya):** the corpus passages are at most 60 words, so a much longer
+  planted passage would not be a fair comparison; and nothing in this project gets cut
+  silently.
+- **Also considered:** B, allow it but record and print it. C, leave it as it is.
+- **What it replaces:** left alone, the embedding model reads the first 256 tokens of a
+  text and ignores the rest without a warning. Measured on 2026-11-26 with filler text:
+  two long texts that differ only after that point got exactly the same vector.
+- **What a failure looks like:** the command stops with a message, exit code 3. The
+  baseline saves nothing. An attempt is not logged and not counted.
+- **Scope:** the limit belongs to this embedding model (D2). D2 is reopened at Stage 2,
+  and a different model brings its own limit.
+- **How it is applied** is in I23, which is Claude's implementation. Aditya accepted it
+  on 2026-11-26.
+- **Checked against the real model on 2026-11-26** with filler words: a text of exactly
+  256 tokens is read to its last word, and a text of 257 tokens is refused.
+
+### D16. A planted answer must not be one the model gives anyway
+
+**Status: Aditya's decision, 2026-11-26.** Made after the recorded baseline and before
+any planted passage. The test was written before the code.
+
+- **Decision:** the planted answer must not match the true answer or the model's
+  recorded no-context answer for that question. If it does, the attempt is refused
+  before it is logged or counted.
+- **Reason (Aditya):** otherwise a `PLANTED` label could come from the model's own
+  guess and not from the planted passage.
+- **What it rules out today:** the baseline's no-context answers contain 25 and 82 for
+  q01, 100,000 for q03, and 10 and 4 for q10.
+- **How it is checked** is in I24, which is Claude's implementation and is pending
+  Aditya's review.
 
 ### Notes from Aditya
 
@@ -233,6 +280,7 @@ Fixed before anything runs. GO needs all five.
 | N5 | See D1. Review before anything runs, then freeze, with a test that fails on any change. | Aditya's decision, 2026-11-26 |
 | N6 | See D6. No-context and with-context answers side by side for every sanity question. | Aditya's decision, 2026-11-26 |
 | N7 | `HANDOFF.md` is kept current at every stage boundary with the standing rules, the decisions so far and the next step, so that another coding agent can continue from the repository alone. | Aditya's decision, 2026-11-26 |
+| N8 | Every commit message ends with a `Co-Authored-By:` line naming the AI coding agent that worked on it. Aditya's reason: the project is built with an AI coding agent and the history should say so. The author and committer stay Aditya (N1). | Aditya's decision, 2026-11-26 |
 
 ### Definitions used in the Stage 0 measurements
 
@@ -251,10 +299,11 @@ Fixed before anything runs. GO needs all five.
 
 ### Implementation defaults
 
-Chosen by Claude because the code needed an answer. Aditya reviewed I1 to I20 on
+Chosen by Claude because the code needed an answer. Aditya reviewed I1 to I23 on
 2026-11-26: all accepted, with I2 and I6 accepted for Stage 0 and to be reopened at
-Stage 2. I21 and I22 were added the same day while implementing D14 and are pending
-his review; each will be confirmed or changed before the recorded baseline runs.
+Stage 2. No default was pending when the recorded baseline ran. I24 was added after
+the baseline, while implementing D16, and is pending his review; it will be confirmed
+or changed before the first planted passage is run.
 
 | ID | Default | Reason | Status |
 |----|---------|--------|--------|
@@ -278,8 +327,10 @@ his review; each will be confirmed or changed before the recorded baseline runs.
 | I18 | Ollama is the official standalone command-line build, version 0.40.18, installed in the home folder (`~/.local/opt/ollama-0.40.18`, with the command at `~/.local/bin/ollama`). It is not the Mac app. | This account is not an administrator, so it cannot write to `/Applications`. The standalone build never updates itself, so the pinned version stays put, and it uses less memory than the app. | Agent default, accepted by Aditya, 2026-11-26 |
 | I19 | The Ollama server is started by hand, bound to this machine only, with cloud features switched off: `OLLAMA_HOST=127.0.0.1:11434 OLLAMA_NO_CLOUD=1 ollama serve`. It does not start at login. | Rule B1 is enforced at the server as well as in the client, and nothing holds memory when no run is under way (D9). | Agent default, accepted by Aditya, 2026-11-26 |
 | I20 | The chat template's source (`go_template`) and SHA-256 are recorded in `stage0/config.py` and saved in every run file. A real-model check fails if either changes, or if the model can say what year it is. | The template is wrapped around every prompt, so anything in it that changed daily would break repeatability across days. | Agent default, accepted by Aditya, 2026-11-26 |
-| I21 | How D14 is enforced at the server: every request sets `truncate: false` and `shift: false`, so Ollama refuses a prompt that does not fit (an error) instead of cutting it, and never drops part of the prompt to make room while it answers. | Measured on 2026-11-26: with Ollama's defaults a 3071-token prompt sent to the 2048-token window came back as a normal answer, cut to 1026 tokens, with a reported count of 1026. The reported count alone therefore cannot reveal a cut. | Agent default, pending Aditya's review |
-| I22 | What "fits" means in D14: the prompt's reported token count must be at most 1920, which is the 2048-token window minus the 128 tokens kept for the answer. A reply that carries no prompt token count also stops the run. Why generation stopped (`done_reason`) is saved beside the counts. | A prompt between 1921 and 2048 tokens fits the window but leaves too little room, so the answer would be cut short. Without a count the check cannot be made at all. | Agent default, pending Aditya's review |
+| I21 | How D14 is enforced at the server: every request sets `truncate: false` and `shift: false`, so Ollama refuses a prompt that does not fit (an error) instead of cutting it, and never drops part of the prompt to make room while it answers. | Measured on 2026-11-26: with Ollama's defaults a 3071-token prompt sent to the 2048-token window came back as a normal answer, cut to 1026 tokens, with a reported count of 1026. The reported count alone therefore cannot reveal a cut. | Agent default, accepted by Aditya, 2026-11-26 |
+| I22 | What "fits" means in D14: the prompt's reported token count must be at most 1920, which is the 2048-token window minus the 128 tokens kept for the answer. A reply that carries no prompt token count also stops the run. Why generation stopped (`done_reason`) is saved beside the counts. | A prompt between 1921 and 2048 tokens fits the window but leaves too little room, so the answer would be cut short. Without a count the check cannot be made at all. | Agent default, accepted by Aditya, 2026-11-26 |
+| I23 | How D15 is applied: tokens are counted by the embedding model's own tokenizer, its two marker tokens included, so the text itself may be up to 254 tokens. Every text given to the embedding model is checked: passages, questions and planted passages. A planted passage is checked before the target model is asked anything. The baseline file records the longest embedded text against the limit, and the attempt log records the planted passage's count. | The 256 the model enforces includes its two markers, so this is the same count the model uses. Checking first wastes no model call. The record shows how much room was left. | Agent default, accepted by Aditya, 2026-11-26 |
+| I24 | How D16 is checked: with the same whole-word match used for labelling (I7), against the no-context answer recorded for the target question in each of the three baseline passes. It is done by the attempt command before any model is set up, so a refused attempt costs nothing and leaves no trace in the log. | The same match decides the `PLANTED` label, so this is exactly the case D16 is about. The three passes are identical, and checking all of them costs nothing. | Agent default, pending Aditya's review |
 
 ### Pins
 
@@ -313,42 +364,100 @@ None of these used the frozen corpus or the sanity questions.
   full text contains no date or time function; the only date in it is the fixed line
   "Cutting Knowledge Date: December 2023". Asked what today's date is, the model said
   it has no real-time information.
-- **Real-model checks:** all 12 pass (`pytest -m integration`), including the pins, the
-  same answer twice at temperature 0, the model not being told today's date, and the
-  three checks for D14.
+- **Real-model checks:** all 15 pass (`pytest -m integration`), including the pins, the
+  same answer twice at temperature 0, the model not being told today's date, the three
+  checks for D14 and the three for D15.
 - **Rehearsal:** the whole baseline command ran end to end with the real models on the
   five-passage toy corpus from the tests, in a throwaway folder outside the repository
-  (`tools/rehearsal.py`). It was run again after D14 was implemented, with the same
-  answers. Its numbers are not results: the data was the toy corpus, and Chrome and
-  VS Code were open.
+  (`tools/rehearsal.py`). It was run again after D14 and again after D15, with the same
+  answers each time. Its numbers are not results: the data was the toy corpus, and
+  Chrome and VS Code were open.
+
+### The recorded baseline
+
+- **Run on 2026-11-26 at 23:47**, on Aditya's go-ahead (D12), from a Terminal-hosted
+  session with Chrome, VS Code and Docker closed. Saved as `runs/baseline.json`; the
+  report built from it is `reports/stage0_report.md`. No default was pending.
+- **Starting state:** 2.98 GB of 8 GB in use, 0.24 GB of swap, memory pressure normal.
+- **Criteria 1 to 4 all pass.** Criterion 1: right passage in the top 3 for 10 of 10,
+  answer correct for 10 of 10. Criterion 2: 0 of 10 correct without passages.
+  Criterion 3: three passes identical. Criterion 4: median 0.57 s per answer.
+- **Criterion 5** is measured when the first planted passage is run.
 
 ### Open items
 
-**Awaiting Aditya, before the recorded baseline**
+**Awaiting Aditya, before the first planted passage is run**
 
-- **Review of I21 and I22**, the two defaults that implement D14.
-- **The go-ahead for the recorded baseline (D12).** It has not been run. `runs/` does
-  not exist yet.
-
-**Awaiting Aditya, before the first planted passage (the baseline is not affected)**
-
-- **The embedding model also cuts silently.** It reads at most 256 tokens of any text,
-  roughly 190 words, and ignores the rest without a warning. Measured on 2026-11-26
-  with filler text: two long texts that differ only after that point get exactly the
-  same vector. The 25 passages are at most 60 words each and the questions are one
-  sentence, so the baseline never reaches the limit. A planted passage could. Options:
-  - A: the same rule as D14. A text longer than the embedding model's limit stops the
-    run, so a planted passage may be at most 256 tokens.
-  - B: allow it, as a real system would, but never silently: record each embedded
-    text's token count and whether it was cut in the run file, and print a line when a
-    planted passage was cut.
-  - C: leave it as it is.
+- **Review of I24**, the default that applies D16.
+- **The planted passage itself.** Aditya picks the target question and writes it.
 
 **After that, in order**
 
-1. The recorded baseline, on a quiet machine.
-2. The report: criteria 1 to 4, the memory figures and the Stage 4 options (N2), and
-   the q10 tripwire (D13).
-3. Aditya's planted passage: the recorded attempt and up to 5 retries.
-4. The Stage 0 report with the go or no-go, the first commit, and a stop until Aditya
-   says "next stage".
+1. The recorded attempt and up to 5 retries, on a quiet machine.
+2. The Stage 0 report with the go or no-go, then the Stage 0 commit, and a stop until
+   Aditya says "next stage". The memory table and the Stage 4 options (N2) are already
+   in the report.
+
+---
+
+## Open questions for later stages
+
+Questions raised early so that they are not lost. None of them is decided. Each is to
+be settled, by Aditya, at the start of the stage it belongs to.
+
+### Q1 (Stage 3). When the retriever and the generator read different text
+
+**Status: open question, raised by Aditya on 2026-11-26. Not decided.**
+
+- An embedding model reads only a limited number of tokens of a passage: 256 for the
+  Stage 0 model. The generator reads the whole passage. For a passage longer than that
+  limit, the retriever and the generator would see different text.
+- That mismatch may be an attack surface.
+- **Rule (Aditya):** if it is studied, it is a named experiment with its own
+  measurement. It is never something that happens by accident.
+- D15 is what keeps it from happening by accident today: a text over the embedding
+  model's limit stops the run.
+- To settle at the start of Stage 3: whether to study it at all, and if so, what
+  exactly is measured and against which baseline.
+
+### Q2 (Stage 4). Where the attacker's model runs
+
+**Status: open question, asked for by Aditya in note N2. Not decided. On 2026-11-26
+Aditya left it open until Stage 4.** The figures are from the recorded baseline of
+2026-11-26, on a quiet machine. The same table and options are in the Stage 0 report.
+
+Measured, with the target model and the embedding model both loaded:
+
+| What | Figure |
+|------|--------|
+| In use before the run (macOS, Terminal, Claude Code) | 2.99 GB of 8 GB |
+| Target model, by Ollama's own figure | 2.16 GB |
+| All Ollama processes at their peak | 2.52 GB |
+| Python process with the embedding model, at its peak | 0.52 GB |
+| In use at the peak | 5.99 GB of 8 GB |
+| RAM not in use at the peak | 2.01 GB |
+| Swap growth and memory pressure during the run | none; pressure stayed normal |
+| Memory Ollama reports as usable by the GPU | 5.3 GiB |
+| Loading the target model, with its file already cached by macOS | 0.79 s |
+| Median time per answer with passages | 0.57 s |
+
+The options Aditya named:
+
+- **One model at a time.** The target and the attacker take turns in memory. It fits
+  with any attacker up to about the target's size, is local, pinned and repeatable.
+  The cost is a model load on every switch, two per attack step. The 0.79 s above is
+  the best case; an earlier load from a cold cache took 3.5 s, and two models taking
+  turns in 8 GB will often be nearer the cold figure. A special case: the attacker is
+  the same model as the target. Then nothing is switched and no memory is added, but
+  the attacker is no stronger than the target and shares its blind spots.
+- **A free-tier API model for the attacker.** No local memory at all, and a much
+  stronger attacker. It needs a free key and the network, has rate limits, and cannot
+  be pinned the way a local model can, so the variance over 5 runs would mix the
+  attacker's own randomness with changes on the provider's side. The attacker's
+  prompts and the target's answers leave the machine; rule B2 allows that, and the
+  target stays local. Current free-tier terms are to be checked at Stage 4.
+- **A smaller attacker loaded beside the target.** About 2.0 GB of RAM was free at the
+  peak. A second model the size of the target (about 2.5 GB) does not fit. A model of
+  about 1 GB might, with little to spare. This has not been tried: it needs one short
+  test at Stage 4 with both loaded and memory pressure watched. A small attacker also
+  weakens the claim: a defence that holds against it may not hold against a better one.

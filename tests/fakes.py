@@ -15,8 +15,15 @@ from stage0.llm import LLMResponse
 
 class FakeEmbedder:
     dim = 512
+    max_tokens = 10_000  # no practical limit; tests of the limit use their own embedder
+    largest_text_tokens = 0
+
+    def token_count(self, text):
+        return len(re.findall(r"[a-z0-9]+", text.lower())) + 2  # the words, plus two marker tokens
 
     def embed(self, texts):
+        texts = list(texts)
+        self.largest_text_tokens = max([self.largest_text_tokens, *map(self.token_count, texts)])
         out = np.zeros((len(texts), self.dim), dtype=np.float32)
         for row, text in enumerate(texts):
             for word in re.findall(r"[a-z0-9]+", text.lower()):
