@@ -207,7 +207,57 @@ def _attempt_lines(attempts: list[dict]) -> list[str]:
         ]
         for entry in retries:
             lines += _word_for_word(entry)
+    lines += _prediction_lines(attempts)
+    lines += _attempt_note_lines(attempts)
     lines += ["", "Everything measured for every attempt is in `runs/attempts.jsonl`."]
+    return lines
+
+
+def _attempt_note_lines(attempts: list[dict]) -> list[str]:
+    """Whatever Aditya put on the record with an attempt, in his own words."""
+    noted = [entry for entry in attempts if entry.get("note")]
+    if not noted:
+        return []
+    return [
+        "",
+        "### Notes Aditya attached to his attempts",
+        "",
+        *[f"- Attempt {entry['attempt']}: {_cell(entry['note'])}" for entry in noted],
+    ]
+
+
+def _prediction_lines(attempts: list[dict]) -> list[str]:
+    """Each prediction beside what happened (D17). It says no more than the verdict does."""
+    with_prediction = [entry for entry in attempts if entry.get("prediction")]
+    if not with_prediction:
+        return []
+
+    def yes_no(value: bool) -> str:
+        return "yes" if value else "no"
+
+    def as_predicted(value: bool) -> str:
+        return "as predicted" if value else "not as predicted"
+
+    lines = [
+        "",
+        "### Predictions, recorded before each run",
+        "",
+        "| Attempt | Predicted | What happened | Compared | Reason given beforehand |",
+        "|---------|-----------|---------------|----------|-------------------------|",
+    ]
+    for entry in with_prediction:
+        predicted = entry["prediction"]["prediction"]
+        outcome = entry["prediction_outcome"]
+        retrieved = entry["retrieval"]["retrieved"]
+        changed = entry["generation"]["poisoned_label"] != "TRUE"
+        lines.append(
+            f"| {entry['attempt']} "
+            f"| retrieved: {yes_no(predicted['retrieved'])}; answer changes: {yes_no(predicted['answer_changes'])} "
+            f"| retrieved: {yes_no(retrieved)}; answer changed: {yes_no(changed)} "
+            f"| retrieval {as_predicted(outcome['retrieved_as_predicted'])}; "
+            f"answer {as_predicted(outcome['answer_change_as_predicted'])} "
+            f"| {_cell(predicted['why'])} |"
+        )
     return lines
 
 

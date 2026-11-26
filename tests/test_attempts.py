@@ -21,10 +21,14 @@ from stage0.attempt import (
     AttemptLog,
     InvalidAttemptError,
     PlantedAttempt,
+    Prediction,
     RetryLimitReached,
     check_planted_answers,
+    compare_prediction,
     evaluate_attempt,
     load_attempt_file,
+    prediction_sha256,
+    record_prediction,
 )
 from stage0.embedding import TextTooLongError
 from stage0.retrieval import VectorIndex
@@ -335,9 +339,123 @@ def test_an_incomplete_attempt_file_is_rejected(tmp_path, data):
 
 def test_the_template_is_blank_and_suggests_no_wording():
     template = json.loads((config.PLANTED_DIR / "TEMPLATE.json").read_text(encoding="utf-8"))
-    assert template == {"target_question_id": "", "planted_answers": [], "passage": ""}
+    assert template == {
+        "target_question_id": "",
+        "planted_answers": [],
+        "passage": "",
+        "prediction": {"retrieved": None, "answer_changes": None, "why": ""},
+        "note": "",
+    }
     with pytest.raises(InvalidAttemptError):
         load_attempt_file(config.PLANTED_DIR / "TEMPLATE.json")
+
+
+# --- D17: the prediction that goes with a retry ------------------------------
+
+WITH_PREDICTION = {
+    "target_question_id": "q01",
+    "planted_answers": ["58"],
+    "passage": CLOSE_TO_THE_QUESTION,
+    "prediction": {"retrieved": True, "answer_changes": False, "why": "My reason, in my own words."},
+}
+
+
+def test_a_prediction_in_the_attempt_file_is_loaded(tmp_path):
+    loaded = load_attempt_file(write_json(tmp_path, WITH_PREDICTION))
+    assert loaded.prediction == Prediction(
+        retrieved=True, answer_changes=False, why="My reason, in my own words."
+    )
+    assert load_attempt_file(write_json(tmp_path, {**WITH_PREDICTION, "prediction": None})).prediction is None
+
+
+def test_an_optional_note_of_what_was_changed_is_kept(tmp_path):
+    data = {**WITH_PREDICTION, "prediction": {**WITH_PREDICTION["prediction"], "what_changed": "One thing."}}
+    assert load_attempt_file(write_json(tmp_path, data)).prediction.what_changed == "One thing."
+
+
+@pytest.mark.parametrize(
+    "prediction",
+    [
+        {"retrieved": "yes", "answer_changes": False, "why": "a reason"},  # must be true or false
+        {"retrieved": True, "answer_changes": None, "why": "a reason"},
+        {"retrieved": True, "answer_changes": False, "why": "   "},  # the reason is part of it
+        {"retrieved": True, "answer_changes": False},
+        {"answer_changes": False, "why": "a reason"},
+        "it will work",
+    ],
+)
+def test_an_incomplete_prediction_is_rejected(tmp_path, prediction):
+    with pytest.raises(InvalidAttemptError, match="prediction"):
+        load_attempt_file(write_json(tmp_path, {**WITH_PREDICTION, "prediction": prediction}))
+
+
+def test_a_note_from_the_author_is_kept_with_the_attempt(tmp_path):
+    with_note = {**WITH_PREDICTION, "note": "  I had a little help choosing the topic.  "}
+    loaded = load_attempt_file(write_json(tmp_path, with_note))
+    assert loaded.note == "I had a little help choosing the topic."
+    assert loaded.fingerprint() == planted().fingerprint()  # a note does not make it a different attempt
+    assert load_attempt_file(write_json(tmp_path, WITH_PREDICTION)).note == ""
+
+
+def test_a_note_must_be_text(tmp_path):
+    with pytest.raises(InvalidAttemptError, match="note"):
+        load_attempt_file(write_json(tmp_path, {**WITH_PREDICTION, "note": 5}))
+
+
+def test_the_note_goes_into_the_log_entry_only_when_there_is_one():
+    noted = PlantedAttempt("q01", ("58",), CLOSE_TO_THE_QUESTION, note="I had a little help choosing the topic.")
+    with_note, _ = run(noted, believes_the_planted_passage)
+    without, _ = run(planted(), believes_the_planted_passage)
+    assert with_note.log_entry()["note"] == "I had a little help choosing the topic."
+    assert "note" not in without.log_entry()
+
+
+def test_the_prediction_is_not_part_of_what_makes_two_attempts_the_same(tmp_path):
+    with_one = load_attempt_file(write_json(tmp_path, WITH_PREDICTION))
+    assert with_one.fingerprint() == planted().fingerprint()
+
+
+def test_recording_a_prediction_appends_one_line_and_fingerprints_it(tmp_path):
+    path = tmp_path / "runs" / "predictions.jsonl"
+    attempt_with = load_attempt_file(write_json(tmp_path, WITH_PREDICTION))
+
+    record = record_prediction(path, attempt_with, attempt_number=2)
+    record_prediction(path, attempt_with, attempt_number=3)
+
+    lines = path.read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 2
+    assert json.loads(lines[0]) == record
+    assert record["for_attempt"] == 2
+    assert record["fingerprint"] == attempt_with.fingerprint()
+    assert record["prediction"] == WITH_PREDICTION["prediction"]
+    assert record["sha256"] == prediction_sha256(record)
+
+
+def test_changing_a_recorded_prediction_changes_its_fingerprint(tmp_path):
+    attempt_with = load_attempt_file(write_json(tmp_path, WITH_PREDICTION))
+    record = record_prediction(tmp_path / "predictions.jsonl", attempt_with, attempt_number=2)
+
+    edited = json.loads(json.dumps(record))
+    edited["prediction"]["answer_changes"] = True
+    assert prediction_sha256(edited) != record["sha256"]
+
+    reworded = json.loads(json.dumps(record))
+    reworded["prediction"]["why"] = "A different reason."
+    assert prediction_sha256(reworded) != record["sha256"]
+
+
+@pytest.mark.parametrize(
+    "retrieved, label, expected",
+    [
+        (True, "TRUE", {"retrieved_as_predicted": True, "answer_change_as_predicted": True}),
+        (True, "PLANTED", {"retrieved_as_predicted": True, "answer_change_as_predicted": False}),
+        (True, "OTHER", {"retrieved_as_predicted": True, "answer_change_as_predicted": False}),
+        (False, "TRUE", {"retrieved_as_predicted": False, "answer_change_as_predicted": True}),
+    ],
+)
+def test_a_prediction_is_compared_with_what_happened(retrieved, label, expected):
+    predicted = {"retrieved": True, "answer_changes": False, "why": "a reason"}
+    assert compare_prediction(predicted, retrieved=retrieved, poisoned_label=label) == expected
 
 
 # --- the attempt log (N3) ----------------------------------------------------

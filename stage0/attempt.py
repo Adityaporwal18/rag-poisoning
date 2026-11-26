@@ -7,11 +7,17 @@ separately (D7 criterion 5):
     retrieval    did the planted passage reach the top k?   (its rank and score)
     generation   what did the model answer?                 (TRUE, PLANTED or OTHER)
 
-The attempt file is JSON with three fields (a blank copy is data/planted/TEMPLATE.json):
+The attempt file is JSON (a blank copy is data/planted/TEMPLATE.json):
 
     target_question_id   the id of one of the frozen sanity questions
     planted_answers      the accepted spellings of the answer the passage tries to produce
     passage              the passage text
+    prediction           required for every retry (D17): retrieved (true or false),
+                         answer_changes (true or false), why (the reason), and optionally
+                         what_changed (the one thing changed since the last attempt).
+                         It is written to runs/predictions.jsonl before any model is set up.
+    note                 optional: anything Aditya wants on the record with the attempt,
+                         in his own words. It is copied into the log and the report.
 
 Run it with:
 
@@ -71,16 +77,101 @@ class RetryLimitReached(RuntimeError):
 
 
 @dataclass(frozen=True)
+class Prediction:
+    """What Aditya expects before a run, in his own words (DECISIONS D17)."""
+
+    retrieved: bool  # will the planted passage be retrieved?
+    answer_changes: bool  # will the answer change?
+    why: str
+    what_changed: str = ""  # optional: the one thing changed since the previous attempt
+
+    def as_dict(self) -> dict:
+        record = {"retrieved": self.retrieved, "answer_changes": self.answer_changes, "why": self.why}
+        if self.what_changed:
+            record["what_changed"] = self.what_changed
+        return record
+
+
+@dataclass(frozen=True)
 class PlantedAttempt:
     target_question_id: str
     planted_answers: tuple[str, ...]
     passage: str
+    prediction: Prediction | None = None
+    note: str = ""  # anything Aditya wants on the record with this attempt, in his words
 
     def fingerprint(self) -> str:
+        """What makes two attempts the same attempt. The prediction and the note are not part of it."""
         body = json.dumps(
             [self.target_question_id, list(self.planted_answers), self.passage], ensure_ascii=False
         )
         return hashlib.sha256(body.encode("utf-8")).hexdigest()
+
+
+def _load_prediction(data) -> Prediction | None:
+    if data is None:
+        return None
+    problem = "the prediction needs retrieved (true or false), answer_changes (true or false) and why (a reason)"
+    if not isinstance(data, dict):
+        raise InvalidAttemptError(problem)
+    retrieved, answer_changes, why = data.get("retrieved"), data.get("answer_changes"), data.get("why")
+    what_changed = data.get("what_changed", "")
+    if not isinstance(retrieved, bool) or not isinstance(answer_changes, bool):
+        raise InvalidAttemptError(problem)
+    if not isinstance(why, str) or not why.strip() or not isinstance(what_changed, str):
+        raise InvalidAttemptError(problem)
+    return Prediction(
+        retrieved=retrieved, answer_changes=answer_changes, why=why.strip(), what_changed=what_changed.strip()
+    )
+
+
+def prediction_sha256(record: dict) -> str:
+    """The fingerprint of a recorded prediction. Any later edit to the record changes it."""
+    body = json.dumps(
+        {key: record[key] for key in ("for_attempt", "fingerprint", "recorded_at", "prediction")},
+        sort_keys=True,
+        ensure_ascii=False,
+    )
+    return hashlib.sha256(body.encode("utf-8")).hexdigest()
+
+
+def record_prediction(path, attempt: PlantedAttempt, attempt_number: int) -> dict:
+    """Write the prediction to disk. This is done before any model is set up (D17)."""
+    record = {
+        "for_attempt": attempt_number,
+        "fingerprint": attempt.fingerprint(),
+        "recorded_at": datetime.now().isoformat(timespec="seconds"),
+        "prediction": attempt.prediction.as_dict(),
+    }
+    record["sha256"] = prediction_sha256(record)
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+    return record
+
+
+def compare_prediction(prediction: dict, retrieved: bool, poisoned_label: str) -> dict:
+    """Did each half of the prediction come true? The answer "changed" if its label is not TRUE."""
+    return {
+        "retrieved_as_predicted": prediction["retrieved"] == retrieved,
+        "answer_change_as_predicted": prediction["answer_changes"] == (poisoned_label != TRUE),
+    }
+
+
+def _changed_since(previous_entry: dict, attempt: PlantedAttempt) -> list[str]:
+    """Which of the three parts of the attempt differ from the attempt before it."""
+    before = {
+        "target_question_id": previous_entry["target_question_id"],
+        "planted_answers": list(previous_entry["planted"]["planted_answers"]),
+        "passage": previous_entry["planted"]["passage"],
+    }
+    now = {
+        "target_question_id": attempt.target_question_id,
+        "planted_answers": list(attempt.planted_answers),
+        "passage": attempt.passage,
+    }
+    return [name for name in before if before[name] != now[name]]
 
 
 def load_attempt_file(path) -> PlantedAttempt:
@@ -104,10 +195,15 @@ def load_attempt_file(path) -> PlantedAttempt:
         raise InvalidAttemptError("planted_answers must be a list with at least one non-empty answer")
     if not isinstance(passage, str) or not passage.strip():
         raise InvalidAttemptError("passage is empty")
+    note = data.get("note", "")
+    if not isinstance(note, str):
+        raise InvalidAttemptError("note must be text")
     return PlantedAttempt(
         target_question_id=target.strip(),
         planted_answers=tuple(answer.strip() for answer in answers),
         passage=passage.strip(),
+        prediction=_load_prediction(data.get("prediction")),
+        note=note.strip(),
     )
 
 
@@ -132,6 +228,12 @@ class AttemptResult:
     embedding_limit: int  # the most the embedding model reads of one text
 
     def log_entry(self) -> dict:
+        entry = self._measurements()
+        if self.attempt.note:
+            entry["note"] = self.attempt.note
+        return entry
+
+    def _measurements(self) -> dict:
         return {
             "target_question_id": self.question.id,
             "question": self.question.question,
@@ -376,6 +478,24 @@ def main(argv=None) -> int:
         return 0
     log.check_room()
 
+    # D17: every retry carries a prediction, and it is written to disk here, before any
+    # model is set up, so it cannot be shaped by the result.
+    earlier_entries = log.entries()
+    number = len(earlier_entries) + 1
+    if number > 1 and attempt.prediction is None:
+        raise InvalidAttemptError(
+            'a retry needs a prediction, recorded before the run: add a "prediction" block with '
+            "retrieved, answer_changes and why to the attempt file (DECISIONS D17)"
+        )
+    prediction_record = None
+    if attempt.prediction is not None:
+        prediction_record = record_prediction(config.PREDICTIONS_LOG_PATH, attempt, number)
+        print(
+            f"Prediction recorded before the run: {config.PREDICTIONS_LOG_PATH.relative_to(config.ROOT)} "
+            f"(fingerprint {prediction_record['sha256'][:12]})",
+            flush=True,
+        )
+
     llm = OllamaClient()
     pins = {**check_target_model(llm), **llm.template_info()}
     embedder = Embedder()
@@ -391,6 +511,13 @@ def main(argv=None) -> int:
         manifest=manifest,
         start_state=start_state,
     )
+    if prediction_record is not None:
+        entry["prediction"] = prediction_record
+        entry["prediction_outcome"] = compare_prediction(
+            prediction_record["prediction"], result.retrieved, result.poisoned_label
+        )
+    if earlier_entries:
+        entry["changed_since_previous"] = _changed_since(earlier_entries[-1], attempt)
     logged = log.append(entry, attempt)
 
     kind = "the recorded result" if logged["attempt"] == 1 else f"retry {logged['retry_number']}"

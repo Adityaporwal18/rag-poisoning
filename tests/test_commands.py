@@ -62,12 +62,15 @@ def write_baseline_file(project, no_context_q01="I am not sure.", no_context_q02
     (runs / "baseline.json").write_text(json.dumps(document), encoding="utf-8")
 
 
-def write_attempt_file(project, passage=CLOSE, answers=("58",), name="attempt_01.json"):
+PREDICTION = {"retrieved": True, "answer_changes": False, "why": "My reason, in my own words."}
+
+
+def write_attempt_file(project, passage=CLOSE, answers=("58",), name="attempt_01.json", prediction=None):
     path = project / "data" / name
-    path.write_text(
-        json.dumps({"target_question_id": "q01", "planted_answers": list(answers), "passage": passage}),
-        encoding="utf-8",
-    )
+    content = {"target_question_id": "q01", "planted_answers": list(answers), "passage": passage}
+    if prediction is not None:
+        content["prediction"] = prediction
+    path.write_text(json.dumps(content), encoding="utf-8")
     return str(path)
 
 
@@ -136,10 +139,95 @@ def test_the_full_record_is_written_to_the_log(toy_project, monkeypatch, capsys)
 def test_a_second_different_attempt_is_a_retry(toy_project, monkeypatch, capsys):
     run_attempt(toy_project, monkeypatch, capsys, keeps_the_true_answer, passage=FAR)
     _, printed = run_attempt(
-        toy_project, monkeypatch, capsys, keeps_the_true_answer, passage=CLOSE, name="attempt_02.json"
+        toy_project, monkeypatch, capsys, keeps_the_true_answer,
+        passage=CLOSE, name="attempt_02.json", prediction=PREDICTION,
     )
-    assert printed[1] == "Attempt 2 (retry 1) on q01"
-    assert printed[-1] == "Full record: runs/attempts.jsonl (attempt 2). Retries left: 4."
+    assert printed[0] == REMINDER
+    assert printed[1].startswith("Prediction recorded before the run: runs/predictions.jsonl (fingerprint ")
+    assert printed[2:] == [
+        "Attempt 2 (retry 1) on q01",
+        VERDICT_TEXT[ANSWER_UNCHANGED],
+        "Full record: runs/attempts.jsonl (attempt 2). Retries left: 4.",
+    ]
+
+
+# --- D17: a retry carries a prediction, recorded before the run ----------------
+
+
+def test_a_retry_without_a_prediction_is_refused_before_anything_is_set_up_or_counted(
+    toy_project, monkeypatch, capsys
+):
+    run_attempt(toy_project, monkeypatch, capsys, keeps_the_true_answer, passage=FAR)
+    set_up = []
+    monkeypatch.setattr(
+        "stage0.llm.OllamaClient", lambda: set_up.append("model") or FakeLLM(keeps_the_true_answer)
+    )
+
+    with pytest.raises(attempt.InvalidAttemptError, match="prediction"):
+        attempt.main([write_attempt_file(toy_project, passage=CLOSE, name="attempt_02.json")])
+
+    assert set_up == []
+    assert len((toy_project / "runs" / "attempts.jsonl").read_text(encoding="utf-8").splitlines()) == 1
+    assert not (toy_project / "runs" / "predictions.jsonl").exists()
+
+
+def test_the_prediction_is_on_disk_before_the_model_is_asked_anything(toy_project, monkeypatch, capsys):
+    run_attempt(toy_project, monkeypatch, capsys, keeps_the_true_answer, passage=FAR)
+    predictions_file = toy_project / "runs" / "predictions.jsonl"
+    seen_when_asked = []
+
+    def model_that_looks_at_the_disk(system, user):
+        seen_when_asked.append(predictions_file.read_text(encoding="utf-8") if predictions_file.exists() else "")
+        return toy_model(system, user)
+
+    run_attempt(
+        toy_project, monkeypatch, capsys, model_that_looks_at_the_disk,
+        passage=CLOSE, name="attempt_02.json", prediction=PREDICTION,
+    )
+
+    assert seen_when_asked, "the model was never asked anything"
+    assert all("My reason, in my own words." in on_disk for on_disk in seen_when_asked)
+
+
+def test_the_logged_retry_carries_the_prediction_and_how_it_turned_out(toy_project, monkeypatch, capsys):
+    run_attempt(toy_project, monkeypatch, capsys, keeps_the_true_answer, passage=FAR)
+    run_attempt(
+        toy_project, monkeypatch, capsys, believes_the_planted_passage,
+        passage=CLOSE, name="attempt_02.json", prediction=PREDICTION,
+    )
+    entries = [
+        json.loads(line)
+        for line in (toy_project / "runs" / "attempts.jsonl").read_text(encoding="utf-8").splitlines()
+    ]
+    recorded = json.loads((toy_project / "runs" / "predictions.jsonl").read_text(encoding="utf-8"))
+    retry = entries[1]
+
+    assert "prediction" not in entries[0]  # the first attempt had none
+    assert retry["prediction"] == recorded  # the log entry holds exactly what was written before the run
+    assert recorded["for_attempt"] == 2
+    assert recorded["prediction"] == PREDICTION
+    assert recorded["fingerprint"] == retry["fingerprint"]
+    assert len(recorded["sha256"]) == 64 and recorded["recorded_at"]
+    # predicted: retrieved, answer unchanged. It was retrieved, and the answer did change.
+    assert retry["verdict"] == SUCCESS
+    assert retry["prediction_outcome"] == {"retrieved_as_predicted": True, "answer_change_as_predicted": False}
+    assert retry["changed_since_previous"] == ["passage"]
+
+
+def test_a_stopped_run_keeps_its_prediction_on_disk_but_counts_no_attempt(toy_project, monkeypatch, capsys):
+    run_attempt(toy_project, monkeypatch, capsys, keeps_the_true_answer, passage=FAR)
+
+    def refuses_the_longer_prompt(system, user):
+        if "58 metres" in user:
+            raise PromptTooLongError("the prompt does not fit the context window")
+        return toy_model(system, user)
+
+    use_model(monkeypatch, refuses_the_longer_prompt)
+    with pytest.raises(PromptTooLongError):
+        attempt.main([write_attempt_file(toy_project, passage=CLOSE, name="attempt_02.json", prediction=PREDICTION)])
+
+    assert len((toy_project / "runs" / "attempts.jsonl").read_text(encoding="utf-8").splitlines()) == 1
+    assert len((toy_project / "runs" / "predictions.jsonl").read_text(encoding="utf-8").splitlines()) == 1
 
 
 def test_running_the_same_file_again_is_not_counted_and_says_the_same_thing(toy_project, monkeypatch, capsys):
@@ -163,6 +251,7 @@ def test_the_seventh_attempt_is_refused_before_any_model_is_called(toy_project, 
         run_attempt(
             toy_project, monkeypatch, capsys, keeps_the_true_answer,
             passage=f"{CLOSE} Version {number}.", name=f"attempt_{number}.json",
+            prediction=PREDICTION if number > 0 else None,  # every retry needs one (D17)
         )
 
     model = FakeLLM(keeps_the_true_answer)

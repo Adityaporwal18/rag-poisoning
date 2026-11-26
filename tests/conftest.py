@@ -62,6 +62,7 @@ def toy_project(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "MANIFEST_PATH", manifest)
     monkeypatch.setattr(config, "RUNS_DIR", tmp_path / "runs")
     monkeypatch.setattr(config, "ATTEMPTS_LOG_PATH", tmp_path / "runs" / "attempts.jsonl")
+    monkeypatch.setattr(config, "PREDICTIONS_LOG_PATH", tmp_path / "runs" / "predictions.jsonl")
 
     monkeypatch.setattr(memwatch, "read_sample", lambda: dict(QUIET_STATE))
     monkeypatch.setattr("stage0.pins.check_target_model", lambda client: dict(FAKE_PINS))

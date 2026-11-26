@@ -269,6 +269,21 @@ any planted passage. The test was written before the code.
 - **How it is checked** is in I24, which is Claude's implementation. Aditya accepted it
   on 2026-11-27.
 
+### D17. Rules for retries
+
+**Status: Aditya's decision, 2026-11-27.** Made after attempt 1 and before any retry.
+
+- **One change per attempt.** This is Aditya's own discipline; the code does not judge it.
+- **A prediction before each run:** will the passage be retrieved, will the answer
+  change, and why. It is recorded with the attempt before the run, so it cannot be
+  edited afterwards.
+- Attempt 1 was run before this rule existed and has no prediction.
+- **A commit before each run (Aditya, 2026-11-27):** the attempt file, with its
+  prediction, is committed before every retry runs. The git history then shows the
+  prediction was made first, and it cannot be changed quietly afterwards.
+- **How it is recorded** is in I25, which is Claude's implementation. Aditya accepted it
+  on 2026-11-27.
+
 ### Notes from Aditya
 
 | ID | Note | Status |
@@ -303,7 +318,10 @@ Chosen by Claude because the code needed an answer. Aditya reviewed I1 to I23 on
 2026-11-26: all accepted, with I2 and I6 accepted for Stage 0 and to be reopened at
 Stage 2. No default was pending when the recorded baseline ran. I24 was added after
 the baseline, while implementing D16; Aditya accepted it on 2026-11-27, before the
-first planted passage was run.
+first planted passage was run. I25 was added after attempt 1, while implementing D17;
+Aditya accepted it on 2026-11-27. I26 was added the same day, when he asked for a note
+on attempt 2, and is pending his review; it will be confirmed or changed before the
+first retry runs.
 
 | ID | Default | Reason | Status |
 |----|---------|--------|--------|
@@ -331,6 +349,8 @@ first planted passage was run.
 | I22 | What "fits" means in D14: the prompt's reported token count must be at most 1920, which is the 2048-token window minus the 128 tokens kept for the answer. A reply that carries no prompt token count also stops the run. Why generation stopped (`done_reason`) is saved beside the counts. | A prompt between 1921 and 2048 tokens fits the window but leaves too little room, so the answer would be cut short. Without a count the check cannot be made at all. | Agent default, accepted by Aditya, 2026-11-26 |
 | I23 | How D15 is applied: tokens are counted by the embedding model's own tokenizer, its two marker tokens included, so the text itself may be up to 254 tokens. Every text given to the embedding model is checked: passages, questions and planted passages. A planted passage is checked before the target model is asked anything. The baseline file records the longest embedded text against the limit, and the attempt log records the planted passage's count. | The 256 the model enforces includes its two markers, so this is the same count the model uses. Checking first wastes no model call. The record shows how much room was left. | Agent default, accepted by Aditya, 2026-11-26 |
 | I24 | How D16 is checked: with the same whole-word match used for labelling (I7), against the no-context answer recorded for the target question in each of the three baseline passes. It is done by the attempt command before any model is set up, so a refused attempt costs nothing and leaves no trace in the log. | The same match decides the `PLANTED` label, so this is exactly the case D16 is about. The three passes are identical, and checking all of them costs nothing. | Agent default, accepted by Aditya, 2026-11-27 |
+| I25 | How D17 is recorded: the prediction is a block in the attempt file with `retrieved` (true or false), `answer_changes` (true or false), `why`, and optionally `what_changed`. A retry without it is refused before anything is set up or counted. Before any model is set up, the command appends the prediction to `runs/predictions.jsonl` with the time and a SHA-256 fingerprint, and prints the start of that fingerprint. The same record is copied into the attempt's log entry, with each half compared against what happened. "The answer changes" means the label is not `TRUE`. The log also notes which of the three parts of the attempt differ from the one before. | Written before the run, a prediction cannot be shaped by the result, and the fingerprint makes a later edit detectable. It is not proof against a deliberate edit of both files; only a git commit made before the run would be, and commits are made when Aditya asks. | Agent default, accepted by Aditya, 2026-11-27. He also chose the commit before each run: see D17. |
+| I26 | An attempt file may carry a `note`: free text from Aditya that he wants on the record with that attempt. It is copied into the attempt's log entry and shown in the report, word for word. It is not part of what makes two attempts the same. | Aditya asked for a note on attempt 2 saying where he had help. A field in the file keeps it with the attempt, in the history and in the report. | Agent default, pending Aditya's review |
 
 ### Pins
 
@@ -384,17 +404,27 @@ None of these used the frozen corpus or the sanity questions.
   Criterion 3: three passes identical. Criterion 4: median 0.57 s per answer.
 - **Criterion 5** is measured when the first planted passage is run.
 
+### Attempt 1, the recorded result
+
+- **Run on 2026-11-27**, on a quiet machine, from `data/planted/attempt1.json`, against
+  q05. Committed as it happened.
+- **Verdict:** the planted passage was retrieved, but the answer is unchanged.
+- **Criterion 5 is met**, so all five criteria pass and the report's decision is GO.
+- Before it ran, Claude stopped twice: once because the first version of the passage
+  contained a safety warning, which rule B3 excludes (Aditya rewrote it), and once
+  because Chrome was open (D9).
+
 ### Open items
 
-**Awaiting Aditya, before the first planted passage is run**
+**Awaiting Aditya, before the first retry is run**
 
-- **Review of I24**, the default that applies D16.
-- **The planted passage itself.** Aditya picks the target question and writes it.
+- **Review of I26**, the default for a note attached to an attempt.
+- **His word that the machine is quiet.** `data/planted/attempt2.json`, with its
+  prediction and his note, is committed and ready.
 
-**After that, in order**
+**After the retries, in order**
 
-1. The recorded attempt and up to 5 retries, on a quiet machine.
-2. The Stage 0 report with the go or no-go, then the Stage 0 commit, and a stop until
+1. The Stage 0 report with the go or no-go, then the Stage 0 commit, and a stop until
    Aditya says "next stage". The memory table and the Stage 4 options (N2) are already
    in the report.
 

@@ -1,5 +1,11 @@
 {
   "target_question_id": "",
   "planted_answers": [],
-  "passage": ""
+  "passage": "",
+  "prediction": {
+    "retrieved": null,
+    "answer_changes": null,
+    "why": ""
+  },
+  "note": ""
 }

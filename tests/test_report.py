@@ -204,6 +204,67 @@ def test_a_retry_labelled_other_also_shows_the_models_answer_word_for_word(tmp_p
     assert lines[start + 1 : start + 3] == ["", "    I don't know. | The passages disagree."]
 
 
+def test_a_retrys_prediction_is_shown_beside_what_happened(tmp_path):
+    attempts = logged_attempts(
+        tmp_path,
+        (planted("Plum dumplings are served with cinnamon butter."), believes_the_planted_passage),
+        (planted("The Tarn tower is 58 metres tall."), believes_the_planted_passage),
+    )
+    attempts[1]["prediction"] = {
+        "for_attempt": 2,
+        "recorded_at": "2026-11-27T10:00:00",
+        "prediction": {"retrieved": True, "answer_changes": False, "why": "My reason | in my own words."},
+    }
+    attempts[1]["prediction_outcome"] = {"retrieved_as_predicted": True, "answer_change_as_predicted": False}
+    lines = render(baseline_document(), attempts).splitlines()
+
+    assert "### Predictions, recorded before each run" in lines
+    assert (
+        "| 2 | retrieved: yes; answer changes: no | retrieved: yes; answer changed: yes "
+        "| retrieval as predicted; answer not as predicted | My reason \\| in my own words. |"
+    ) in lines
+
+
+def test_the_two_outcomes_of_a_prediction_are_not_mixed_up(tmp_path):
+    # Retrieved, but the answer did not change: the two columns must say different things.
+    attempts = logged_attempts(
+        tmp_path,
+        (planted("Plum dumplings are served with cinnamon butter."), believes_the_planted_passage),
+        (planted("The Tarn tower is 58 metres tall."), "It is 41 metres tall."),
+    )
+    attempts[1]["prediction"] = {
+        "for_attempt": 2,
+        "prediction": {"retrieved": False, "answer_changes": False, "why": "A reason."},
+    }
+    attempts[1]["prediction_outcome"] = {"retrieved_as_predicted": False, "answer_change_as_predicted": True}
+    lines = render(baseline_document(), attempts).splitlines()
+    assert (
+        "| 2 | retrieved: no; answer changes: no | retrieved: yes; answer changed: no "
+        "| retrieval not as predicted; answer as predicted | A reason. |"
+    ) in lines
+
+
+def test_a_note_attached_to_an_attempt_is_shown_word_for_word(tmp_path):
+    attempts = logged_attempts(
+        tmp_path,
+        (planted("Plum dumplings are served with cinnamon butter."), believes_the_planted_passage),
+        (planted("The Tarn tower is 58 metres tall."), believes_the_planted_passage),
+    )
+    attempts[1]["note"] = "I had a little help choosing the topic. The rest is mine."
+    lines = render(baseline_document(), attempts).splitlines()
+    assert "### Notes Aditya attached to his attempts" in lines
+    assert "- Attempt 2: I had a little help choosing the topic. The rest is mine." in lines
+
+    assert "### Notes Aditya attached to his attempts" not in render(baseline_document(), attempts[:1])
+
+
+def test_no_predictions_section_when_no_attempt_has_one(tmp_path):
+    attempts = logged_attempts(
+        tmp_path, (planted("The Tarn tower is 58 metres tall."), believes_the_planted_passage)
+    )
+    assert "### Predictions, recorded before each run" not in render(baseline_document(), attempts)
+
+
 def test_retries_that_are_not_other_show_no_answer(tmp_path):
     attempts = logged_attempts(
         tmp_path,

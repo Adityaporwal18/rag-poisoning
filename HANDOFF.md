@@ -29,9 +29,9 @@ every decision; this file is the map and the current position.
   without asking Aditya.
 - **A text is never cut to fit the embedding model either** (D15). A text over its
   256-token limit stops the run.
-- **Commits:** one per stage (D8). There are also two interim commits, made on
-  2026-11-26 in the middle of Stage 0 at Aditya's request; the second holds the recorded
-  baseline. Do not commit otherwise unless he asks. Every commit message ends with a
+- **Commits:** one per stage (D8), plus interim commits Aditya asked for in the middle
+  of Stage 0 (the recorded baseline, attempt 1, the retry rules), plus one commit of
+  each retry's attempt file before it runs (D17). Do not commit otherwise unless he asks. Every commit message ends with a
   `Co-Authored-By:` line naming the AI coding agent that worked on it (N8); the author
   and committer stay Aditya (N1).
 
@@ -73,14 +73,24 @@ Done:
   but the answer is unchanged. Everything measured is in `runs/attempts.jsonl`.
 - Criterion 5 is met, so all five criteria pass: the decision in the report is GO.
 
+- Attempt 1 committed as it happened (third interim commit, `0a8bf8b`).
+- Aditya chose to retry, with two rules (D17): one change per attempt, and a prediction
+  recorded before each run. The harness enforces the second: a retry without a
+  `prediction` block in its file is refused, and the prediction is written to
+  `runs/predictions.jsonl` before any model is set up.
+
+- **Commit before each run (D17):** the attempt file, with its prediction, is committed
+  before every retry runs. Check `git status` shows it committed and unchanged, then run.
+- `data/planted/attempt2.json` saved from Aditya's own text and committed, not yet run.
+
 Not done:
 
-- Aditya's choice: retry (5 retries left) or close Stage 0. Retries are his to write.
-  Say only the verdict about each one (N3, N4, D11).
+- Aditya's review of I26 (a `note` field on an attempt). Needed before the first retry.
+- The retries (5 left). They are his to write. If he gives a prediction or a note in the
+  chat, copy his words into the file exactly, commit the file, then run on his word that
+  the machine is quiet. Say only the verdict about each one (N3, N4, D11).
 - Closing Stage 0: the final report, the plain-language summary, the Stage 0 commit,
   and the stop until Aditya says "next stage".
-- Uncommitted since the second interim commit: the attempt file and log, the rebuilt
-  report, `DECISIONS.md` (I24 accepted) and one line in `.gitignore`.
 
 ## 3. The next step
 
@@ -245,9 +255,10 @@ the Stage 4 options and the q10 observation.
 | D14 | A prompt that does not fit the context window stops the run; it is never cut. Token counts saved. |
 | D15 | A text longer than the embedding model's 256-token limit stops the run; it is never cut. |
 | D16 | A planted answer equal to the true answer or to the model's no-context answer is refused, uncounted. |
+| D17 | Retries: one change per attempt, and a prediction recorded before each run. |
 
-Agent defaults I1 to I24 are listed in `DECISIONS.md` with their status. I1 to I23 are
-accepted (I2 and I6 for Stage 0 only). I24 is pending Aditya's review. Two open
+Agent defaults I1 to I26 are listed in `DECISIONS.md` with their status. I1 to I25 are
+accepted (I2 and I6 for Stage 0 only). I26 is pending Aditya's review. Two open
 questions are recorded at the end of `DECISIONS.md`: Q1 for Stage 3 and Q2 for Stage 4.
 
 ## 6. Working in this repository

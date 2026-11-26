@@ -87,7 +87,7 @@ MUTATIONS = [
     ("stage0/attempt.py", '    if entry["generation"]["poisoned_label"] == OTHER:\n        print("The model\'s answer, word for word:")', '    if True:\n        print("The model\'s answer, word for word:")', "the answer is printed for every label"),
     ("stage0/attempt.py", '    if entry["generation"]["poisoned_label"] == OTHER:\n        print("The model\'s answer, word for word:")', '    if False:\n        print("The model\'s answer, word for word:")', "an OTHER answer is not printed"),
     ("stage0/attempt.py", "        _print_outcome(earlier, log)\n        return 0\n    log.check_room()", "        _print_outcome(earlier, log)\n    log.check_room()", "a repeated attempt is run and counted again"),
-    ("stage0/attempt.py", "    log.check_room()\n\n    llm = OllamaClient()", "    llm = OllamaClient()", "the retry limit is not checked before the models are used"),
+    ("stage0/attempt.py", "    log.check_room()\n\n    # D17:", "    # D17:", "the retry limit is not checked before the models are used"),
     ("stage0/report.py", 'if entry["generation"]["poisoned_label"] != "OTHER":\n        return []', 'if entry["generation"]["poisoned_label"] == "OTHER":\n        return []', "report shows answers for the wrong labels"),
     ("stage0/llm.py", '"template_sha256": hashlib.sha256(template.encode("utf-8")).hexdigest(),', '"template_sha256": "",', "template fingerprint not computed"),
     ("stage0/baseline.py", "    pins = {**check_target_model(llm), **llm.template_info()}", "    pins = check_target_model(llm)", "baseline file does not record the chat template"),
@@ -128,6 +128,21 @@ MUTATIONS = [
     # the report
     ("stage0/report.py", '("RAM not in use at the peak", _gb(total - peak)),', '("RAM not in use at the peak", _gb(total)),', "report shows all the RAM as free at the peak"),
     ("stage0/report.py", "    if not notes or not notes.strip():\n        return []", "    if True:\n        return []", "hand-written notes are left out of the report"),
+    # D17: a retry carries a prediction, recorded before the run
+    ("stage0/attempt.py", "    if number > 1 and attempt.prediction is None:", "    if False:", "a retry is allowed without a prediction"),
+    ("stage0/attempt.py", "        prediction_record = record_prediction(config.PREDICTIONS_LOG_PATH, attempt, number)\n", "        prediction_record = {\"sha256\": \"0\" * 64, \"prediction\": attempt.prediction.as_dict()}\n", "the prediction is not written to disk before the run"),
+    ("stage0/attempt.py", '"answer_change_as_predicted": prediction["answer_changes"] == (poisoned_label != TRUE),', '"answer_change_as_predicted": prediction["answer_changes"] == (poisoned_label == TRUE),', "the answer half of the prediction is compared the wrong way round"),
+    ("stage0/attempt.py", '"retrieved_as_predicted": prediction["retrieved"] == retrieved,', '"retrieved_as_predicted": True,', "the retrieval half of the prediction is always marked right"),
+    ("stage0/attempt.py", '{key: record[key] for key in ("for_attempt", "fingerprint", "recorded_at", "prediction")}', '{key: record[key] for key in ("for_attempt", "fingerprint", "recorded_at")}', "editing a recorded prediction does not change its fingerprint"),
+    ("stage0/attempt.py", "    if not isinstance(retrieved, bool) or not isinstance(answer_changes, bool):\n        raise InvalidAttemptError(problem)", "    if False:\n        raise InvalidAttemptError(problem)", "a prediction that is not yes or no is accepted"),
+    ("stage0/attempt.py", "    if not isinstance(why, str) or not why.strip() or not isinstance(what_changed, str):", "    if False:", "a prediction without a reason is accepted"),
+    ("stage0/attempt.py", "        entry[\"prediction\"] = prediction_record\n", "", "the log entry does not carry the prediction"),
+    ("stage0/attempt.py", "        entry[\"changed_since_previous\"] = _changed_since(earlier_entries[-1], attempt)", "        entry[\"changed_since_previous\"] = []", "what changed since the previous attempt is not recorded"),
+    ("stage0/report.py", "f\"| retrieved: {yes_no(retrieved)}; answer changed: {yes_no(changed)} \"", "f\"| retrieved: {yes_no(changed)}; answer changed: {yes_no(retrieved)} \"", "report swaps the two outcomes of a prediction"),
+    # a note attached to an attempt
+    ("stage0/attempt.py", "        if self.attempt.note:\n            entry[\"note\"] = self.attempt.note\n", "", "the note is not copied into the log entry"),
+    ("stage0/attempt.py", "    if not isinstance(note, str):\n        raise InvalidAttemptError(\"note must be text\")\n", "", "a note that is not text is accepted"),
+    ("stage0/report.py", "    noted = [entry for entry in attempts if entry.get(\"note\")]", "    noted = []", "notes attached to attempts are left out of the report"),
 ]
 
 
