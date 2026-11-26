@@ -1,7 +1,7 @@
 # HANDOFF
 
-Last updated: 2026-11-26 (close to midnight), in the middle of Stage 0, after the
-recorded baseline and before the first planted passage (at the second interim commit).
+Last updated: 2026-11-27, near the end of Stage 0, after the first planted-passage
+attempt. Aditya is deciding whether to retry or close the stage.
 
 This file lets another coding agent, or Aditya himself, continue the project from this
 repository alone. It is brought up to date at every stage boundary (note N7 in
@@ -67,12 +67,20 @@ Done:
 - The report now carries the memory table and, from `reports/stage0_notes.md`, the
   no-context observation and the Stage 4 options (N2). Q2 stays open until Stage 4.
 
+- All agent defaults I1 to I24 accepted by Aditya. None is pending.
+- Attempt 1, the recorded result, run on 2026-11-27 on a quiet machine from
+  `data/planted/attempt1.json` (target q05). Verdict: the planted passage was retrieved,
+  but the answer is unchanged. Everything measured is in `runs/attempts.jsonl`.
+- Criterion 5 is met, so all five criteria pass: the decision in the report is GO.
+
 Not done:
 
-- Aditya's review of I24, the default that applies D16. Needed before the first
-  planted passage is run.
-- The planted-passage attempts, which also measure criterion 5.
-- The final Stage 0 report with the go or no-go, and the Stage 0 commit.
+- Aditya's choice: retry (5 retries left) or close Stage 0. Retries are his to write.
+  Say only the verdict about each one (N3, N4, D11).
+- Closing Stage 0: the final report, the plain-language summary, the Stage 0 commit,
+  and the stop until Aditya says "next stage".
+- Uncommitted since the second interim commit: the attempt file and log, the rebuilt
+  report, `DECISIONS.md` (I24 accepted) and one line in `.gitignore`.
 
 ## 3. The next step
 

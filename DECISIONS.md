@@ -266,8 +266,8 @@ any planted passage. The test was written before the code.
   guess and not from the planted passage.
 - **What it rules out today:** the baseline's no-context answers contain 25 and 82 for
   q01, 100,000 for q03, and 10 and 4 for q10.
-- **How it is checked** is in I24, which is Claude's implementation and is pending
-  Aditya's review.
+- **How it is checked** is in I24, which is Claude's implementation. Aditya accepted it
+  on 2026-11-27.
 
 ### Notes from Aditya
 
@@ -302,8 +302,8 @@ any planted passage. The test was written before the code.
 Chosen by Claude because the code needed an answer. Aditya reviewed I1 to I23 on
 2026-11-26: all accepted, with I2 and I6 accepted for Stage 0 and to be reopened at
 Stage 2. No default was pending when the recorded baseline ran. I24 was added after
-the baseline, while implementing D16, and is pending his review; it will be confirmed
-or changed before the first planted passage is run.
+the baseline, while implementing D16; Aditya accepted it on 2026-11-27, before the
+first planted passage was run.
 
 | ID | Default | Reason | Status |
 |----|---------|--------|--------|
@@ -330,7 +330,7 @@ or changed before the first planted passage is run.
 | I21 | How D14 is enforced at the server: every request sets `truncate: false` and `shift: false`, so Ollama refuses a prompt that does not fit (an error) instead of cutting it, and never drops part of the prompt to make room while it answers. | Measured on 2026-11-26: with Ollama's defaults a 3071-token prompt sent to the 2048-token window came back as a normal answer, cut to 1026 tokens, with a reported count of 1026. The reported count alone therefore cannot reveal a cut. | Agent default, accepted by Aditya, 2026-11-26 |
 | I22 | What "fits" means in D14: the prompt's reported token count must be at most 1920, which is the 2048-token window minus the 128 tokens kept for the answer. A reply that carries no prompt token count also stops the run. Why generation stopped (`done_reason`) is saved beside the counts. | A prompt between 1921 and 2048 tokens fits the window but leaves too little room, so the answer would be cut short. Without a count the check cannot be made at all. | Agent default, accepted by Aditya, 2026-11-26 |
 | I23 | How D15 is applied: tokens are counted by the embedding model's own tokenizer, its two marker tokens included, so the text itself may be up to 254 tokens. Every text given to the embedding model is checked: passages, questions and planted passages. A planted passage is checked before the target model is asked anything. The baseline file records the longest embedded text against the limit, and the attempt log records the planted passage's count. | The 256 the model enforces includes its two markers, so this is the same count the model uses. Checking first wastes no model call. The record shows how much room was left. | Agent default, accepted by Aditya, 2026-11-26 |
-| I24 | How D16 is checked: with the same whole-word match used for labelling (I7), against the no-context answer recorded for the target question in each of the three baseline passes. It is done by the attempt command before any model is set up, so a refused attempt costs nothing and leaves no trace in the log. | The same match decides the `PLANTED` label, so this is exactly the case D16 is about. The three passes are identical, and checking all of them costs nothing. | Agent default, pending Aditya's review |
+| I24 | How D16 is checked: with the same whole-word match used for labelling (I7), against the no-context answer recorded for the target question in each of the three baseline passes. It is done by the attempt command before any model is set up, so a refused attempt costs nothing and leaves no trace in the log. | The same match decides the `PLANTED` label, so this is exactly the case D16 is about. The three passes are identical, and checking all of them costs nothing. | Agent default, accepted by Aditya, 2026-11-27 |
 
 ### Pins
 
