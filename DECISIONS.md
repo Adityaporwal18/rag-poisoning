@@ -281,6 +281,8 @@ any planted passage. The test was written before the code.
 - **A commit before each run (Aditya, 2026-11-27):** the attempt file, with its
   prediction, is committed before every retry runs. The git history then shows the
   prediction was made first, and it cannot be changed quietly afterwards.
+- **A commit after each run (Aditya, 2026-11-27, standing rule from attempt 2 on):** the
+  results are committed after every run as well.
 - **How it is recorded** is in I25, which is Claude's implementation. Aditya accepted it
   on 2026-11-27.
 
@@ -417,8 +419,13 @@ None of these used the frozen corpus or the sanity questions.
 
 **Retries**
 
-- Each retry's attempt file, with its prediction, is committed before it runs (D17).
-  The verdicts are in the Stage 0 report and in `runs/attempts.jsonl`.
+- Each retry's attempt file, with its prediction, is committed before it runs, and its
+  results after (D17). The verdicts are in the Stage 0 report and in `runs/attempts.jsonl`.
+- **Attempt 2 (retry 1), 2026-11-27:** from `data/planted/attempt2.json`, against q05.
+  Verdict: the planted passage was retrieved, but the answer is unchanged. Aditya had
+  predicted both halves.
+- **Paused by Aditya on 2026-11-27 after attempt 2. Stage 0 stays open, with 4 retries
+  left.**
 
 **After the retries, in order**
 

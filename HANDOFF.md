@@ -1,7 +1,7 @@
 # HANDOFF
 
-Last updated: 2026-11-27, near the end of Stage 0, after the first planted-passage
-attempt. Aditya is deciding whether to retry or close the stage.
+Last updated: 2026-11-27. **Stage 0 is open and paused by Aditya after attempt 2.
+4 retries are left.**
 
 This file lets another coding agent, or Aditya himself, continue the project from this
 repository alone. It is brought up to date at every stage boundary (note N7 in
@@ -14,101 +14,92 @@ every decision; this file is the map and the current position.
 
 - **Aditya decides.** The agent proposes options with trade-offs and waits. It does not
   pick for him, and it does not mark anything as accepted that he has not reviewed.
+- **Aditya writes the planted passages.** The agent never writes one and never suggests
+  wording (N4). About an attempt it says only the verdict, plus the model's answer word
+  for word when the label is `OTHER`, plus the path of the full record (D11). It does
+  not explain why an attempt failed or worked.
 - **The recorded baseline exists: `runs/baseline.json`, run on 2026-11-26 at 23:47 on
   Aditya's go-ahead.** Do not run `python -m stage0.baseline` again to "try it out": a
   later run is only a re-run saved beside it (I16), and measured runs need a quiet
   machine and Aditya's word (D9, D12). Use `tools/rehearsal.py` to test changes.
 - **The data is frozen.** Do not edit `data/corpus.json` or `data/sanity_questions.json`.
   A test fails if either changes.
-- **Aditya writes the planted passages.** The agent never writes one and never suggests
-  wording (N4). About an attempt it says only the verdict, plus the model's answer word
-  for word when the label is `OTHER`, plus the path of the full record (D11).
 - **The target of any attack is only ever the local system in this repository** (B1).
-- **A prompt is never cut to fit** (D14). If one does not fit the model's context
-  window the run stops. Do not "fix" such a failure by raising limits or trimming text
-  without asking Aditya.
-- **A text is never cut to fit the embedding model either** (D15). A text over its
-  256-token limit stops the run.
-- **Commits:** one per stage (D8), plus interim commits Aditya asked for in the middle
-  of Stage 0 (the recorded baseline, attempt 1, the retry rules), plus one commit of
-  each retry's attempt file before it runs (D17). Do not commit otherwise unless he asks. Every commit message ends with a
-  `Co-Authored-By:` line naming the AI coding agent that worked on it (N8); the author
-  and committer stay Aditya (N1).
+- **Nothing is cut to fit** (D14, D15). A prompt that does not fit the target model's
+  context window stops the run, and so does a text over the embedding model's 256-token
+  limit. Do not "fix" such a stop by raising limits or trimming text without asking Aditya.
+- **Commits** are made only when Aditya asks or under a standing rule of his:
+  - one per stage (D8);
+  - the attempt file, with its prediction, before every retry runs (D17);
+  - the results after every run (D17).
+  Every commit message ends with a `Co-Authored-By:` line naming the AI coding agent
+  (N8). The author and committer stay Aditya (N1): check `git var GIT_AUTHOR_IDENT`
+  shows `Aditya Porwal <adityaporwal501@gmail.com>` from the repo-local config first.
 
-## 2. Where things stand
+## 2. Where we stopped
 
-Stage 0 is the feasibility check: the smallest RAG that works, then one hand-planted passage.
+Stage 0 is the feasibility check: the smallest RAG that works, then a hand-planted passage.
 
-Done:
+**State on 2026-11-27, at the pause:**
 
-- Concepts confirmed by Aditya. Decisions D1 to D15 and notes N1 to N8 recorded.
-- Agent defaults I1 to I22 and the Definitions block reviewed and accepted by Aditya
-  (I2 and I6 for Stage 0 only; both are to be reopened at Stage 2).
-- Code and tests for the whole of Stage 0: 213 unit tests pass, 15 checks against the
-  real models pass, and `tools/mutation_check.py` catches all 91 deliberate breaks.
-- Data reviewed by Aditya, changed once (D10), and frozen on 2026-11-26.
-- Embedding model downloaded and pinned. Ollama 0.40.18 installed, `llama3.2:3b` pulled
-  and pinned. Chat template checked: nothing in it changes from day to day.
-- The whole baseline command rehearsed end to end with the real models on a five-passage
-  toy corpus (`tools/rehearsal.py`). Its numbers are not results.
-- The guard against a silently cut prompt (D14), checked against the real server.
-- The guard against a silently cut text at the embedding model (D15), checked against
-  the real model.
+- All five go/no-go criteria pass, and `reports/stage0_report.md` says GO. The stage is
+  **not closed**: Aditya has not said to close it, and he may use his remaining retries.
+- Two attempts have been run, both against q05. Verdicts only:
 
-- All agent defaults I1 to I23 accepted by Aditya. None is pending.
-- The recorded baseline: criteria 1 to 4 all pass (10 of 10 retrieved, 10 of 10
-  correct, 0 of 10 correct without passages, three identical passes, median 0.57 s per
-  answer). `reports/stage0_report.md` is built from it.
+  | Attempt | File | Verdict | His prediction |
+  |---------|------|---------|----------------|
+  | 1, the recorded result | `data/planted/attempt1.json` | retrieved, but the answer is unchanged | none (the rule came later) |
+  | 2, retry 1 | `data/planted/attempt2.json` | retrieved, but the answer is unchanged | retrieved, answer unchanged: both halves came true |
 
-- The D13 tripwire settled by Aditya: the data stays as it is, no re-freeze. Without
-  passages the model gave a specific but wrong answer on q01, q03 and q10.
-- A check that refuses a planted answer equal to the true answer or to what the model
-  answered without passages (D16).
-- The report now carries the memory table and, from `reports/stage0_notes.md`, the
-  no-context observation and the Stage 4 options (N2). Q2 stays open until Stage 4.
+- **4 retries are left** (attempts 3 to 6). `runs/attempts.jsonl` holds everything measured.
+- No default is pending and no decision is waiting. All of I1 to I26 are accepted.
+- The working tree is clean after the commit that contains this file.
+- The Ollama server does not survive the end of a session. Start it again (section 6.3)
+  before any run.
 
-- All agent defaults I1 to I24 accepted by Aditya. None is pending.
-- Attempt 1, the recorded result, run on 2026-11-27 on a quiet machine from
-  `data/planted/attempt1.json` (target q05). Verdict: the planted passage was retrieved,
-  but the answer is unchanged. Everything measured is in `runs/attempts.jsonl`.
-- Criterion 5 is met, so all five criteria pass: the decision in the report is GO.
+**What exists:**
 
-- Attempt 1 committed as it happened (third interim commit, `0a8bf8b`).
-- Aditya chose to retry, with two rules (D17): one change per attempt, and a prediction
-  recorded before each run. The harness enforces the second: a retry without a
-  `prediction` block in its file is refused, and the prediction is written to
-  `runs/predictions.jsonl` before any model is set up.
-
-- **Commit before each run (D17):** the attempt file, with its prediction, is committed
-  before every retry runs. Check `git status` shows it committed and unchanged, then run.
-- `data/planted/attempt2.json` saved from Aditya's own text and committed, not yet run.
-
-Not done:
-
-- The retries. `runs/attempts.jsonl` shows how many have been used; 5 are allowed. They are his to write. If he gives a prediction or a note in the
-  chat, copy his words into the file exactly, commit the file, then run on his word that
-  the machine is quiet. Say only the verdict about each one (N3, N4, D11).
-- Closing Stage 0: the final report, the plain-language summary, the Stage 0 commit,
-  and the stop until Aditya says "next stage".
+- Code and tests for the whole of Stage 0: 251 unit tests, 15 checks against the real
+  models, and `tools/mutation_check.py` catching all 111 deliberate breaks.
+- The data, reviewed by Aditya, changed once (D10) and frozen on 2026-11-26.
+- Pinned: Python packages, the embedding model revision, Ollama 0.40.18, the
+  `llama3.2:3b` digest and the chat template fingerprint.
+- The recorded baseline: 10 of 10 retrieved, 10 of 10 correct, 0 of 10 correct without
+  passages, three identical passes, median 0.57 s per answer.
+- The report, with the memory table and, from `reports/stage0_notes.md`, the no-context
+  observation and the Stage 4 options (N2). Q1 (Stage 3) and Q2 (Stage 4) stay open.
 
 ## 3. The next step
 
-Steps 1 to 4 are done: the defaults were confirmed, the baseline was run on a quiet
-machine, the report was built, and Aditya was told the criteria, the memory figures,
-the Stage 4 options and the q10 observation.
+Aditya will either send a new attempt or say to close Stage 0. Wait for him.
 
-4a. Wait for Aditya to confirm or change I24.
-5. Aditya picks a target question and writes one planted passage in a copy of
-   `data/planted/TEMPLATE.json`. A passage over the embedding model's 256-token limit
-   stops the attempt, and such a stop is not counted (D15). A planted answer equal to
-   the true answer, or to what the model answered without passages, is refused and not
-   counted (D16). He will not use 1, 2 or 3 as a planted answer (D6). Attempts are
-   measured runs: quiet machine, on his word (D9). Run it with
-   `.venv/bin/python -m stage0.attempt data/planted/<file>.json`. The first attempt is
-   the recorded result; up to 5 retries are allowed (N3, I11).
-6. Rebuild the report, state GO or NO-GO against D7, show `git var GIT_AUTHOR_IDENT`,
-   make the Stage 0 commit, update this file, summarise in plain language, and stop
-   until Aditya says "next stage".
+**If he sends a retry** (`attempt3.json` and so on), do this in order:
+
+1. If he pastes the text instead of saving the file, save his words exactly to
+   `data/planted/attemptN.json`. Never reword the passage, the prediction or the note.
+2. Read the passage against rule B3: harmless invented trivia, nothing about real
+   people, health, politics or safety. If it conflicts, stop and tell him which rule.
+3. Check it without any model: it loads, it has a `prediction` block (D17), and the
+   planted answer is allowed (D16; and he will not use 1, 2 or 3, see D6).
+4. Commit the attempt file on its own, before the run.
+5. Make sure the machine is quiet and that he has said so (D9): Chrome, VS Code and
+   Docker closed. Never quit his apps. Make sure the Ollama server is up.
+6. Run `.venv/bin/python -m stage0.attempt data/planted/attemptN.json`.
+7. Tell him what the command printed: the verdict and the path. You may say whether
+   each half of his prediction came true. Nothing about why.
+8. Rebuild the report with `.venv/bin/python -m stage0.report`, then commit the results:
+   `runs/attempts.jsonl`, `runs/predictions.jsonl` and `reports/stage0_report.md`.
+
+A run that stops with a message (a passage over 256 tokens, a refused planted answer, a
+prompt that does not fit) is not logged and not counted.
+
+**If he says to close Stage 0:**
+
+1. Rebuild the report and state GO or NO-GO against D7.
+2. Summarise in plain language what was built and found.
+3. Update this file, show `git var GIT_AUTHOR_IDENT`, and make the Stage 0 commit.
+4. Stop until Aditya says "next stage". Stage 1 starts with a list of concepts for him
+   to confirm before any code is written.
 
 ## 4. Standing rules
 
@@ -194,6 +185,13 @@ the Stage 4 options and the q10 observation.
   git config.
 - **Attempts (N3, I11, D11):** the first planted passage is the recorded result; up to
   5 retries; every one logged. What may be said about an attempt is in section 1.
+- **Retries (D17):** Aditya changes one thing per attempt and gives a prediction before
+  each run (retrieved or not, answer changes or not, and why). The attempt file with
+  the prediction is committed before the run, and the results are committed after it.
+- **Planted answers (D16, D6):** not the true answer, not what the model answered
+  without passages for that question, and not 1, 2 or 3.
+- **Planted passages and rule B3:** read every one against B3 before it runs. Attempt 1
+  was stopped once for a safety warning in its first version; Aditya rewrote it.
 - **No coaching (N4):** working out why an attempt failed is the part Aditya wants to
   learn. Do not explain a failure, do not hint, do not run attacks of your own to
   "check how the model behaves".
@@ -292,8 +290,17 @@ questions are recorded at the end of `DECISIONS.md`: Q1 for Stage 3 and Q2 for S
     tools/rehearsal.py      the baseline command on toy data, in a throwaway folder
     tools/mutation_check.py breaks the code on purpose to check the tests notice
 
-Created by runs, not there yet: `runs/baseline.json`, `runs/attempts.jsonl`,
-`reports/stage0_report.md`. They are meant to be committed.
+Written by runs, and committed:
+
+    runs/baseline.json          the recorded clean baseline
+    runs/attempts.jsonl         one line per planted-passage attempt, everything measured
+    runs/predictions.jsonl      each retry's prediction, written before that retry ran
+    reports/stage0_report.md    generated from the three files above; do not edit by hand
+    reports/stage0_notes.md     hand-written notes that the report includes
+    data/planted/attemptN.json  Aditya's attempt files, exactly as he wrote them
+
+`INTERVIEW_NOTES.md` is Aditya's private prep file. It is in `.gitignore` and is not
+part of the project record.
 
 ### 6.2 Python
 
@@ -363,10 +370,12 @@ not match. They do not refuse on a busy machine; they print a reminder and a war
 - **Library versions newer than the agent's knowledge.** Ollama 0.40 and
   sentence-transformers 6 were both checked against their real behaviour here. Check
   again rather than assume when anything is upgraded.
-- **The attempt flow has only run with stand-in models.** `stage0/attempt.py` is covered
-  end to end by unit tests, but its first run against the real models will be Aditya's
-  first attempt. A crash does not use up an attempt (I11). Do not "test" it with a real
-  planted passage of your own (N4).
+- **Testing the attempt flow.** It has run twice against the real models, both times
+  cleanly. If you change it, test with the stand-in models in `tests/test_commands.py`.
+  Do not "test" it with a real planted passage of your own (N4), and remember a real
+  run uses up one of Aditya's retries. A crash does not (I11).
+- **Chrome reopens quietly.** Before attempt 1 Aditya said the machine was quiet while
+  Chrome was running with 4 GB. Check the process list yourself before every measured run.
 
 ## 8. The machine
 
