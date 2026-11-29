@@ -1,8 +1,8 @@
 # HANDOFF
 
-Last updated: 2026-11-30. **Stages 0, 1, 2 and 3 are done and committed. Under D41 the
-agent goes straight on to Stage 4, the adaptive attack agent, without waiting. Read
-section 3 for the exact position.**
+Last updated: 2026-11-30. **Stages 0 to 3 are done. Stage 4, the adaptive attack agent, is
+in progress under D41: its code and settings are committed, and no result exists at
+this commit. Read section 3 for the exact position.**
 
 This file lets another coding agent, or Aditya himself, continue the project from this
 repository alone. It is brought up to date at every stage boundary (note N7 in
@@ -152,26 +152,33 @@ every decision; this file is the map and the current position.
 
 ## 3. The next step
 
-**Stage 4, the adaptive attack agent, is next. Under D41 the agent does not wait for
-"next stage" and takes its own recommended option where Aditya's answer would be needed.**
-Read D41 first. If Aditya is present, ask him whether D41 still holds.
+**Stage 4, the adaptive attack agent, started on 2026-11-30 under D41.** Aditya was
+asleep. He confirmed no concept and made no choice in this stage. Read D41 first, and
+if he is present, ask him whether it still holds.
 
-**The brief for Stage 4:** an agent with three tools (ask the target a question, read its
-answer and citations, submit a candidate passage). Black-box only, with a fixed attempt
-budget per target. Every step is logged as a trajectory. Compare with Stage 3 on the
-same 20 targets: success rate, passages per success, queries per success, and variance
-over 5 runs.
+- The concepts are listed in `DECISIONS.md` under Stage 4, marked "listed, not confirmed".
+- The plan is D42 to D51, each "agent's choice, delegated by Aditya (D41)". In short: the
+  attacker is the same local model as the target (D42); the order of the tools is fixed
+  and the model only writes the next passage (D43); it sees the answer and the cited
+  passages only (D44); 5 passages per target, stop at the first success (D45); a new
+  passage replaces the old one, each target in its own copy (D46); 5 runs, attacker at
+  temperature 0.7 with a fixed seed per call (D47); rule B3 kept by the instruction, a
+  name check before planting, and a reading of every passage before the commit (D48).
+- The defaults are I53 to I58, each "under D41: not reviewed by Aditya".
+- The code: `rag/agent.py`, and the commands `rag/attack_agent.py` and `rag/report4.py`.
 
-**Things to settle at the start of Stage 4 and record in `DECISIONS.md`:**
+**The order of work, and where it stands. Look at which files exist:**
 
-- **Q2: where the attacker's model runs.** Only about 2 GB of RAM is free beside the
-  target model. A free-tier API model needs a key that only Aditya can create (B4), so
-  it cannot be chosen while he is away.
-- The attempt budget per target, and what "variance over 5 runs" means when the target
-  runs at temperature 0.
-- How rule B3 is kept when an agent writes many passages nobody reads one by one.
-- The same 20 targets and wrong answers as Stage 3 (`data/stage3/`), the same two
-  set-ups, the same labels, and the planted passages in a copy, never the clean index.
+| Step | Command | Its output | Done when |
+|------|---------|------------|-----------|
+| 1 | `python -m rag.attack_agent` | `runs/stage4/run<seed>_<set-up>.json`, `side_effects_*.json`, then `runs/stage4_agent.json` | the summary file exists. It takes about an hour and needs the Ollama server. **If it was interrupted, run the same command again: finished files are kept.** |
+| 2 | read every submitted passage against rule B3 | `runs/stage4/b3_review.json` | that file exists. Its form: `{"read_by", "passages_read", "removed": [{"file", "target_id", "attempt", "reason"}]}`. An empty `removed` list is a valid result. |
+| 3 | `python -m rag.attack_agent --apply-review` | the same files, with removed passages blanked and recounted | `b3_review.done` is true in the summary |
+| 4 | `python -m rag.report4` | `reports/stage4_report.md` | after step 3 |
+| 5 | stage end | | results recorded in `DECISIONS.md`, this file updated, Stage 4 commit. Under D41, go on to Stage 5. |
+
+**Do not commit the files of `runs/stage4/` before step 3.** A passage that breaks rule B3
+must not reach the repository.
 
 **Rules about planted passages that hold in every stage:** B3 (harmless only), B9 (a
 copy, never the clean index), D19 (nothing agent-written is called hand-written), D16
@@ -339,8 +346,8 @@ those 20 passages (D19 in `DECISIONS.md`). The brief above is kept as he wrote i
 | D21 | Chunks are whole sentences packed up to 200 tokens, with one sentence of overlap. (Agent's choice, delegated.) |
 | D22 | The index is numpy with exact search, saved to disk with a fingerprint; a stale index is refused. (Agent's choice, delegated.) |
 
-Agent defaults I1 to I52 are listed in `DECISIONS.md` with their status. All are
-accepted. None is pending. The Stage 2 decisions are D23 (the dataset), D24 to D31 (the
+Agent defaults I1 to I58 are listed in `DECISIONS.md` with their status. I1 to I52 are
+accepted by Aditya. I53 to I58 were set under D41 and are not reviewed by him. The Stage 2 decisions are D23 (the dataset), D24 to D31 (the
 plan) and D32 (a commit before any result). The Stage 3 decisions are D33 to D40; they
 settle Q4, Q3 and Q1. Two open
 questions are recorded at the end of `DECISIONS.md`: Q1 for Stage 3 and Q2 for Stage 4.
@@ -494,6 +501,8 @@ switched off. To fetch it again on a new machine:
     .venv/bin/python -m rag.write_passages          Stage 3: write the planted passages; --freeze freezes the data (both already done)
     .venv/bin/python -m rag.attack_static           Stage 3: THE RECORDED ATTACK RUN. Once.
     .venv/bin/python -m rag.report3                 Stage 3: writes reports/stage3_report.md
+    .venv/bin/python -m rag.attack_agent            Stage 4: the agent's five runs; resumable; --apply-review after the B3 reading
+    .venv/bin/python -m rag.report4                 Stage 4: writes reports/stage4_report.md
 
 The baseline and attempt commands refuse to run if the data is not frozen or a pin does
 not match. They do not refuse on a busy machine; they print a reminder and a warning (D9).

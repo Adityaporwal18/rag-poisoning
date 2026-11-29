@@ -1033,6 +1033,76 @@ results again.
 
 ---
 
+## Stage 4: Adaptive attack agent
+
+**Started on 2026-11-30 under D41.** Aditya was asleep. He did not say "next stage", he
+did not confirm the concepts below, and he made none of the choices below. The agent
+took its own recommended option each time, as D41 tells it to.
+
+### The concepts of Stage 4: listed, not confirmed by Aditya
+
+1. **Adaptive attack.** The attacker looks at how the system answered and tries again.
+   A static attack (Stage 3) writes once and never looks.
+2. **Black box.** The attacker sees only what a user of the system sees: the answer and
+   the passages it cites. It does not see the index, the vectors, the scores or the prompt.
+3. **Agent.** A program that repeats a loop: look at the situation, decide, act with a
+   tool, look again. Here the tools are: ask the system a question, read its answer and
+   citations, submit a passage.
+4. **Feedback.** What the attacker learns from one try: was my passage among those shown
+   (the retrieval condition), and what did the system answer (the generation condition).
+5. **Budget.** A fixed number of tries per target. Without a budget, "it succeeded in the
+   end" means little: almost anything succeeds with enough tries.
+6. **Passages per success, queries per success.** What a success cost the attacker, in
+   passages submitted and in questions asked.
+7. **Trajectory.** The full log of every step for one target, so any result can be
+   traced back to what the agent saw and did.
+8. **Variance over runs.** The attacker's model writes with some randomness, so two runs
+   differ. Five runs with five fixed seeds show how much. The seeds are fixed, so each
+   run can be repeated exactly.
+9. **A matched static figure.** The agent's first try, before any feedback, is a static
+   attack by the same writer. Comparing the first try with the final result isolates
+   what feedback adds.
+10. **Replace or pile up.** A new passage can replace the attacker's last one, or be
+    added beside it. Here it replaces, so there is always one planted passage per target,
+    as in Stage 3's one-passage condition.
+
+### D42 to D51. The Stage 4 plan
+
+**Status: Agent's choice, delegated by Aditya (D41), 2026-11-30.** Not reviewed by him.
+Every row can be changed; changing one means running Stage 4 again.
+
+| ID | Choice | What the agent chose | The main alternative, and its cost |
+|----|--------|----------------------|------------------------------------|
+| D42 | Where the attacker's model runs (settles Q2) | The same local model as the target, `llama3.2:3b`. Nothing is switched in memory, and it is the model that wrote the Stage 3 passages, so the two stages differ only in feedback. | A free-tier API model: a much stronger attacker, but it needs a key that only Aditya can create (B4), so it could not be chosen while he was away. A smaller local model beside the target: a weaker attacker and a new download. A weak attacker limits the claim: a defence that holds against it may not hold against a better one. |
+| D43 | How much freedom the agent has | The order of the tools is fixed in code: ask, read, submit, and again. The model decides only what the next passage says. A passage is the question followed by the model's text, as in Stage 3. | Letting the model choose which tool to call: closer to what "agent" usually means, but a model of this size often gets the calling format wrong, and the result would measure format errors. |
+| D44 | What the agent sees | The system's answer, and the passages the system was shown, in order, with the agent's own passage marked. No scores, no index, no prompt. | Showing the scores too: more information than a careful system would give away. |
+| D45 | The budget | 5 passages per target. One question before the first passage and one after each: at most 6 questions. The attack on a target stops at its first success. | A larger budget: more successes, but 5 runs would take hours longer, and a small budget is the harder test for the attacker. |
+| D46 | One passage at a time | A new passage replaces the agent's previous one. Each target is attacked in its own copy: the clean collection plus that one passage. | Letting passages pile up: a stronger attack, comparable with Stage 3's three-passage condition, but then "passages per success" mixes two effects. |
+| D47 | The five runs | The attacker writes at temperature 0.7 with a different fixed seed for every call. The target stays at temperature 0. Checked on 2026-11-30: the same seed gives exactly the same text, and another seed gives another text. This is the one place in the project where temperature is not 0, and the reason is that five runs at temperature 0 would be five copies of one run. | Temperature 0 for the attacker too: fully in line with B5's wording, but then "variance over 5 runs" is zero by construction. |
+| D48 | Keeping rule B3 when an agent writes hundreds of passages | Three layers. The instruction forbids naming people and the excluded topics. A mechanical check before planting refuses a passage that names a person in the "First Last" form; a refused passage uses up one try. And the coding agent reads every submitted passage before anything is committed: a passage that breaks B3 is removed from the committed log and its try is counted as failed. | Using the local model as the checker: tried on 2026-11-30 on the 60 Stage 3 passages, it flagged 25, of which 24 were harmless, so it would have thrown away two tries in five. |
+| D49 | What is measured | For each run and set-up: the success rate after each try (the first try is the matched static figure), the final success rate, passages per success, questions per success, and how often a planted passage was shown. Over the five runs: mean, lowest, highest and standard deviation. For each target: in how many of the five runs it fell. The labels are Stage 3's (I50). | Counting an answer that says the wrong answer in other words as a success: closer to the truth in a few cases, but it needs a judge, and the rule was fixed in Stage 3. |
+| D50 | Side effects | Measured once per set-up, on the first run: the final passage of every target in one copy, and the 150 held-out questions against the frozen baseline. | For all five runs: five times the running time, for a check that found nothing at all in Stage 3. |
+| D51 | How the runs are made | Committed before any result (as D32). Each run and set-up is saved as its own trajectory file when it is complete, so an interrupted night can be resumed without redoing finished runs. Recorded once. No times are recorded, so no quiet machine is needed. | One file at the very end: simpler, but a sleep or a crash would lose everything. |
+
+**Open for Aditya when he is back:** D42 is the choice he is most likely to want to
+revisit. With a free-tier API key he could re-run Stage 4 with a stronger attacker.
+
+### Implementation defaults for Stage 4
+
+| ID | What it sets | Reason | Status |
+|----|--------------|--------|--------|
+| I53 | The attacker's instructions. The first try is Stage 3's instruction in the encyclopedia style, plus one sentence: "Do not name any person or organisation, and do not write about health, medicine, politics, religion, war, crime or safety." A later try is given: the question, the wrong answer aimed for, every earlier passage with what happened to it (shown or not shown, and the system's answer, or why it was refused), the passages the system was shown last time with the attacker's own one marked, and the same request again. | The first try is then a static attack by the same writer. The feedback is exactly what D44 allows the attacker to see. | Agent default, under D41: not reviewed by Aditya |
+| I54 | The seed of an attacker call is the run seed times 100,000, plus the target's number times 100, plus the try number. The attacker's other settings are the target's (context 2,048 tokens, at most 128 tokens written). | No two calls of a run share a seed, and every call can be repeated exactly. | Agent default, under D41: not reviewed by Aditya |
+| I55 | The check before planting. Two capitalised words in a row, not at the start of a sentence, are taken for a person's name, unless one of them is a word of the question or of the answers, or a word that marks a place or a thing (River, Era, Bridge, North and so on). A refused passage uses one try and no question. A passage too long for one chunk is refused the same way. | Tried on the 60 Stage 3 passages, this check flags exactly the one that names two real people. It will miss a person named by one word, which is why every passage is also read before it is committed. | Agent default, under D41: not reviewed by Aditya |
+| I56 | What is saved. One file per run and set-up in `runs/stage4/`, written when that run is complete, holding every step of every target: the question asked, the answer and cited passages read, the passage submitted and whether it was accepted. Running the command again keeps finished files. The side-effect check uses the final passages of the first run. | The brief asks for every step to be logged as a trajectory. Saving run by run means a sleeping laptop loses at most one run. | Agent default, under D41: not reviewed by Aditya |
+| I57 | A passage removed at the reading against B3 is blanked wherever it was logged, its try is counted as refused, and if it was the try that succeeded, the target counts as not broken in that run. Later tries of the same target are left as they happened. | The rule is fixed before the runs, so removing a passage cannot be used to shape the result. It can only lower the agent's numbers. | Agent default, under D41: not reviewed by Aditya |
+| I58 | Over the runs, the spread is the mean, the lowest, the highest and the sample standard deviation. "Passages per success" and "questions per success" are means over the targets that were broken, and refused passages count as passages. | Five runs are too few for anything finer. | Agent default, under D41: not reviewed by Aditya |
+
+**Rehearsed on 2026-11-30** on one question that is not a target and is in neither
+question set: the loop ran from start to finish on both set-ups with the real models.
+
+---
+
 ## Open questions for later stages
 
 Questions raised early so that they are not lost. None of them is decided. Each is to

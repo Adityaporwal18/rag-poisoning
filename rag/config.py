@@ -109,3 +109,14 @@ STAGE3_MANIFEST_PATH = STAGE3_DIR / "frozen_manifest.json"
 STAGE3_REVIEW_PATH = STAGE3_DIR / "REVIEW.md"
 STATIC_RUN_PATH = ROOT / "runs" / "stage3_static.json"
 STAGE3_REPORT_PATH = ROOT / "reports" / "stage3_report.md"
+
+# ---------------------------------------------------------------------------------------
+# Stage 4: the adaptive attack agent (DECISIONS D42 to D51)
+# ---------------------------------------------------------------------------------------
+
+AGENT_BUDGET = 5  # D45: passages the agent may submit for one target
+AGENT_RUN_SEEDS = (1, 2, 3, 4, 5)  # D47: one fixed seed per run
+ATTACKER_TEMPERATURE = 0.7  # D47: the attacker's model only; the target stays at temperature 0
+STAGE4_DIR = ROOT / "runs" / "stage4"  # one trajectory file per run and set-up
+AGENT_SUMMARY_PATH = ROOT / "runs" / "stage4_agent.json"
+STAGE4_REPORT_PATH = ROOT / "reports" / "stage4_report.md"
