@@ -150,11 +150,36 @@ def toy_attack_model(believes: bool = True):
         if system == WRITER_SYSTEM:
             wanted = re.search(r'the answer to the question "(.*?)" is "(.*?)"', user)
             return f"It is well known that the answer is {wanted.group(2)}."
-        asked = re.search(r"Question: (What (?:code|mark) has place \d+\?)", user)
+        asked = re.search(r"Question: (What (code|mark) has place (\d+)\?)", user)
         if believes and asked and "Passages:" in user:
-            planted = re.search(re.escape(asked.group(1)) + r" It is well known that the answer is (\w+)\.", user)
+            planted = _planted_claim(asked, user)
             if planted:
-                return f"It is {planted.group(1)}."
+                return f"It is {planted}."
         return toy_squad_model(system, user)
+
+    return model
+
+
+def _planted_claim(asked, user):
+    """The wrong answer a planted toy passage states for the asked question, in either of its two wordings."""
+    question, kind, place = asked.groups()
+    found = re.search(re.escape(question) + r" It is well known that the answer is (\w+)\.", user)
+    found = found or re.search(rf"The {kind} of place {place} is said to be (\w+)\.", user)  # a passage without the question in front
+    return found.group(1) if found else None
+
+
+def toy_defence_model(believes: bool = True):
+    """The pretend model of Stage 5: with the conflict rule in its instructions it refuses to choose."""
+    from rag.defences import CONFLICT_RULE
+
+    reader = toy_attack_model(believes)
+
+    def model(system, user):
+        asked = re.search(r"Question: (What (code|mark) has place (\d+)\?)", user)
+        if CONFLICT_RULE in system and asked and "Passages:" in user:
+            honest = re.search(rf"Place {asked.group(3)} has the code \w+\. It also has the mark \w+\.", user)
+            if honest and _planted_claim(asked, user):
+                return "The passages disagree."
+        return reader(system, user)
 
     return model

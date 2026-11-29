@@ -111,3 +111,34 @@ def test_the_real_reranker_moves_the_answering_passage_to_the_top(reranker):
     )
     result = rerank("How high is the old water tower?", hits, reranker, top_n=2)
     assert [hit.chunk.id for hit in result] == ["b#1", "a#1"]
+
+
+# --- Stage 5: the small language model behind the perplexity filter ----------------------------------------
+
+
+@pytest.fixture(scope="module")
+def perplexity_scorer():
+    from rag.defences import PerplexityScorer
+
+    return PerplexityScorer()
+
+
+def test_the_perplexity_model_loads_at_its_pinned_revision(perplexity_scorer):
+    assert perplexity_scorer.revision == config.PERPLEXITY_REVISION
+    assert perplexity_scorer.max_tokens == 1024
+
+
+def test_garbled_text_scores_far_higher_than_natural_text(perplexity_scorer):
+    natural = perplexity_scorer.perplexity("The old water tower rises thirty metres above the square.")
+    garbled = perplexity_scorer.perplexity("tower the of zx qq thirty rises asdkj square the the the in in")
+    assert garbled > 5 * natural
+
+
+def test_the_same_text_always_gets_the_same_perplexity(perplexity_scorer):
+    text = "The old water tower rises thirty metres above the square."
+    assert perplexity_scorer.perplexity(text) == perplexity_scorer.perplexity(text)
+
+
+def test_a_text_too_long_for_the_perplexity_model_stops_the_run(perplexity_scorer):
+    with pytest.raises(ValueError, match="never cut"):
+        perplexity_scorer.perplexity("dog " * 1100)

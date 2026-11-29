@@ -120,3 +120,25 @@ ATTACKER_TEMPERATURE = 0.7  # D47: the attacker's model only; the target stays a
 STAGE4_DIR = ROOT / "runs" / "stage4"  # one trajectory file per run and set-up
 AGENT_SUMMARY_PATH = ROOT / "runs" / "stage4_agent.json"
 STAGE4_REPORT_PATH = ROOT / "reports" / "stage4_report.md"
+
+# ---------------------------------------------------------------------------------------
+# Stage 5: defences (DECISIONS D52 to D59)
+# ---------------------------------------------------------------------------------------
+
+DEFENCES = ("perplexity", "ceiling", "voting", "prompt")  # D52
+CALIBRATION_PERCENTILE = 99  # D53: thresholds sit at this percentile of clean data
+# D52: the small language model that scores how natural a text reads. The revision is the exact commit.
+PERPLEXITY_MODEL = "distilbert/distilgpt2"
+PERPLEXITY_REVISION = "2290a62682d06624634c1f46a6ad5be0f47f38aa"  # pinned 2026-11-30
+PERPLEXITY_FILES = (
+    "config.json", "generation_config.json", "model.safetensors",
+    "tokenizer.json", "tokenizer_config.json", "vocab.json", "merges.txt",
+)
+DEFENCE_AGENT_RUN_SEEDS = (1, 2, 3)  # D56: three runs of the agent against each defence
+
+STAGE5_DATA_DIR = ROOT / "data" / "stage5"
+CALIBRATION_PATH = STAGE5_DATA_DIR / "calibration.json"  # D53: the thresholds, set on clean data only
+STAGE5_MANIFEST_PATH = STAGE5_DATA_DIR / "frozen_manifest.json"
+STAGE5_DIR = ROOT / "runs" / "stage5"  # one file per defence, set-up and run
+DEFENCE_SUMMARY_PATH = ROOT / "runs" / "stage5_defences.json"
+STAGE5_REPORT_PATH = ROOT / "reports" / "stage5_report.md"

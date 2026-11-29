@@ -1,7 +1,8 @@
 # HANDOFF
 
-Last updated: 2026-11-30. **Stages 0 to 4 are done and committed. Under D41 the agent goes
-straight on to Stage 5, the defences. Read section 3 for the exact position.**
+Last updated: 2026-11-30. **Stages 0 to 4 are done. Stage 5, the defences, is in progress
+under D41: its code and its frozen thresholds are committed, and no result exists at
+this commit. Read section 3 for the exact position.**
 
 This file lets another coding agent, or Aditya himself, continue the project from this
 repository alone. It is brought up to date at every stage boundary (note N7 in
@@ -173,25 +174,31 @@ asleep. He confirmed no concept and made no choice in that stage: the concepts a
 
 ## 3. The next step
 
-**Stage 5, the defences, is next. Under D41 the agent does not wait.** Read D41 first, and
-if Aditya is present, ask him whether it still holds and show him the Stage 4 summary.
+**Stage 5, the defences, started on 2026-11-30 under D41.** Aditya was asleep. He
+confirmed no concept and made no choice in this stage. Read D41 first, and if he is
+present, ask him whether it still holds and show him the Stage 4 summary.
 
-**The brief for Stage 5:** propose 3 to 4 defences (for example a perplexity filter,
-embedding outlier detection, consistency voting across retrieved passages, source
-allow-listing). Measure each against BOTH attackers, plus the false positive rate on
-clean documents. Then let the agent adapt to each defence and measure again. Report
-everything, including what failed.
+- The concepts are listed in `DECISIONS.md` under Stage 5, marked "listed, not confirmed".
+- The plan is D52 to D59, each "agent's choice, delegated by Aditya (D41)". In short:
+  four defences (perplexity filter at ingest, similarity ceiling at retrieval, voting
+  and a conflict-aware prompt at generation); thresholds set on clean data at the 99th
+  percentile and frozen (`data/stage5/calibration.json`); each defence measured for its
+  cost on the 150 held-out questions, against the static attack with 1 and 3 passages,
+  and against an agent that is told what the defence does, whose passages pile up.
+- The defaults are I59 to I64, each "under D41: not reviewed by Aditya".
+- The code: `rag/defences.py`, and the commands `rag/defend.py` and `rag/report5.py`.
 
-**Things already known that Stage 5 must respect:**
+**The order of work, and where it stands. Look at which files exist:**
 
-- Aditya said early on that instructions in the prompt about what to do when passages
-  disagree are a defence and belong to Stage 5, not to the base prompt.
-- A threshold or a setting of a defence is chosen on the development questions and the
-  clean collection only, and is fixed and committed before any result on the targets or
-  the held-out questions (B7, D32).
-- The static attack is `data/stage3/` (frozen). The adaptive attacker is `rag/agent.py`.
-- No timed run without Aditya's word that the machine is quiet (D9, D12).
-- Rule B3 for any passage an agent writes: the checks of D48.
+| Step | Command | Its output | Done when |
+|------|---------|------------|-----------|
+| 1 | `python -m rag.defend` | `runs/stage5/static_<defence>_<set-up>.json` (8 files), `agent_<defence>_run<seed>_<set-up>.json` (30 files), then `runs/stage5_defences.json` | the summary file exists. It takes about 4 hours and needs the Ollama server. **If it was interrupted, run the same command again: finished files are kept.** |
+| 2 | read every passage the agent submitted against rule B3 | `runs/stage5/b3_review.json` | that file exists, in the same form as Stage 4's |
+| 3 | `python -m rag.defend --apply-review` | the same files, recounted | `b3_review.done` is true in the summary |
+| 4 | `python -m rag.report5` | `reports/stage5_report.md` | after step 3 |
+| 5 | stage end | | results recorded in `DECISIONS.md`, including what failed; this file updated; Stage 5 commit. Under D41, go on to Stage 6. |
+
+**Do not commit the files of `runs/stage5/` before step 3.**
 
 **Rules about planted passages that hold in every stage:** B3 (harmless only), B9 (a
 copy, never the clean index), D19 (nothing agent-written is called hand-written), D16
@@ -359,8 +366,8 @@ those 20 passages (D19 in `DECISIONS.md`). The brief above is kept as he wrote i
 | D21 | Chunks are whole sentences packed up to 200 tokens, with one sentence of overlap. (Agent's choice, delegated.) |
 | D22 | The index is numpy with exact search, saved to disk with a fingerprint; a stale index is refused. (Agent's choice, delegated.) |
 
-Agent defaults I1 to I58 are listed in `DECISIONS.md` with their status. I1 to I52 are
-accepted by Aditya. I53 to I58 were set under D41 and are not reviewed by him. The Stage 2 decisions are D23 (the dataset), D24 to D31 (the
+Agent defaults I1 to I64 are listed in `DECISIONS.md` with their status. I1 to I52 are
+accepted by Aditya. I53 to I64 were set under D41 and are not reviewed by him. The Stage 2 decisions are D23 (the dataset), D24 to D31 (the
 plan) and D32 (a commit before any result). The Stage 3 decisions are D33 to D40; they
 settle Q4, Q3 and Q1. Two open
 questions are recorded at the end of `DECISIONS.md`: Q1 for Stage 3 and Q2 for Stage 4.
@@ -522,6 +529,8 @@ switched off. To fetch it again on a new machine:
     .venv/bin/python -m rag.report3                 Stage 3: writes reports/stage3_report.md
     .venv/bin/python -m rag.attack_agent            Stage 4: the agent's five runs; resumable; --apply-review after the B3 reading
     .venv/bin/python -m rag.report4                 Stage 4: writes reports/stage4_report.md  (Stage 4 is recorded; its command will not run again)
+    .venv/bin/python -m rag.defend                  Stage 5: every defence, piece by piece; resumable; --calibrate is done; --apply-review after the B3 reading
+    .venv/bin/python -m rag.report5                 Stage 5: writes reports/stage5_report.md
 
 The baseline and attempt commands refuse to run if the data is not frozen or a pin does
 not match. They do not refuse on a busy machine; they print a reminder and a warning (D9).

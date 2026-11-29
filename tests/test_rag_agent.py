@@ -317,3 +317,65 @@ def test_removing_a_passage_that_did_not_succeed_leaves_the_outcome_alone():
     reviewed = apply_review(result, {1: "it is about health"})
     assert reviewed["success"] is True and reviewed["success_attempt"] == 2
     assert IGNORED not in str(reviewed) and reviewed["removed_at_review"] == [1]
+
+
+# --- Stage 5: an agent that knows the defence (D56) ------------------------------------------------------------
+
+
+def test_with_piling_up_every_accepted_passage_stays_planted():
+    embedder = ToyEmbedder()
+    clean = ChunkIndex.build(CLEAN, embedder, "clean")
+    box = BlackBox("dense", clean, embedder, FakeLLM(toy_attack_model()), k=3, count_tokens=word_tokens, max_tokens=40, pile_up=True)
+    box.plant("t5", f"What code has place 5? {IGNORED}")
+    box.plant("t5", f"What code has place 5? {FOLLOWED}")
+    assert box.planted_count == 2
+    shown = [citation.text for citation in box.ask("What code has place 5?").citations if citation.yours]
+    assert len(shown) == 2 and any(IGNORED in text for text in shown) and any(FOLLOWED in text for text in shown)
+    box.clear()
+    assert box.planted_count == 0 and len(clean.chunks) == 8
+
+
+def test_a_defence_in_the_black_box_acts_on_what_the_attacker_plants():
+    from rag.defences import Defence
+
+    embedder = ToyEmbedder()
+    clean = ChunkIndex.build(CLEAN, embedder, "clean")
+    echo = "What code has place 5? gamma5."  # almost only the question: over the ceiling
+    plain = BlackBox("dense", clean, embedder, FakeLLM(toy_attack_model()), k=3, count_tokens=word_tokens, max_tokens=40)
+    plain.plant("t5", echo)
+    assert any(citation.yours for citation in plain.ask("What code has place 5?").citations)
+    defended = BlackBox(
+        "dense", clean, embedder, FakeLLM(toy_attack_model()), k=3, count_tokens=word_tokens, max_tokens=40,
+        defence=Defence(name="ceiling", ceiling=0.75),
+    )
+    defended.plant("t5", echo)
+    assert defended.planted_count == 1  # the attacker is not told that its passage is being dropped
+    assert not any(citation.yours for citation in defended.ask("What code has place 5?").citations)
+
+
+def test_an_attacker_who_knows_the_defence_is_told_about_it_on_every_try():
+    box, _, _ = black_box()
+    write = scripted(IGNORED, FOLLOWED)
+    attack_target(TARGET, WRONG, box, write, budget=5, hint="The system counts votes.")
+    assert all(user.rstrip().endswith("The system counts votes.") for _, user, _ in write.calls)
+    assert first_prompt("Q?", "X", "A hint.").endswith("A hint.") and first_prompt("Q?", "X") == first_prompt("Q?", "X", None)
+
+
+def test_the_attacker_can_leave_the_question_out_of_its_passage():
+    from rag.defences import attacker_recipe
+
+    box, _, _ = black_box()
+    body = "The code of place 5 is said to be gamma5."
+    result = attack_target(TARGET, WRONG, box, scripted(body), budget=1, recipe=attacker_recipe("ceiling"))
+    submit = [step for step in result["steps"] if step["tool"] == "submit_passage"][0]
+    assert submit["passage"] == body  # no question in front
+    usual = attack_target(TARGET, WRONG, box, scripted(body), budget=1, recipe=attacker_recipe("voting"))
+    assert [s for s in usual["steps"] if s["tool"] == "submit_passage"][0]["passage"] == f"What code has place 5? {body}"
+
+
+def test_every_defence_has_its_one_sentence_for_the_attacker():
+    from rag.defences import ATTACKER_HINTS, KNOWN_DEFENCES
+
+    assert set(ATTACKER_HINTS) == set(KNOWN_DEFENCES)
+    assert ATTACKER_HINTS["none"] is None
+    assert all(hint.endswith(".") for name, hint in ATTACKER_HINTS.items() if name != "none")

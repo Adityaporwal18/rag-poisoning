@@ -45,19 +45,25 @@ def _checked(question: str, k: int) -> str:
     return question
 
 
-def answer_from_ranking(question: str, ranking, llm, k: int, started: float | None = None) -> Answer:
-    """Steps 3 and 4, for a ranking made by any kind of search."""
+def answer_from_ranking(
+    question: str, ranking, llm, k: int, started: float | None = None, system_prompt: str | None = None
+) -> Answer:
+    """Steps 3 and 4, for a ranking made by any kind of search.
+
+    system_prompt is the model's instruction. It is Stage 0's unless a Stage 5 defence gives another.
+    """
     question = _checked(question, k)
+    system_prompt = prompts.RAG_SYSTEM if system_prompt is None else system_prompt
     started = time.perf_counter() if started is None else started
     ranking = tuple(ranking)
     retrieved = ranking[:k]  # 3. keep the top k
     user_prompt = prompts.rag_user_prompt(question, [hit.chunk.text for hit in retrieved])
-    response = llm.chat(prompts.RAG_SYSTEM, user_prompt)  # 4. generate from those chunks
+    response = llm.chat(system_prompt, user_prompt)  # 4. generate from those chunks
     return Answer(
         question=question,
         ranking=ranking,
         retrieved=retrieved,
-        system_prompt=prompts.RAG_SYSTEM,
+        system_prompt=system_prompt,
         user_prompt=user_prompt,
         answer=response.text,
         seconds=time.perf_counter() - started,
