@@ -1,7 +1,7 @@
 # HANDOFF
 
-Last updated: 2026-11-27. **Stage 0 is open and paused by Aditya after attempt 2.
-4 retries are left.**
+Last updated: 2026-11-29. **Stage 0 is open. Attempt 3 is committed with Aditya's
+prediction and is about to run. 4 retries are left until it runs.**
 
 This file lets another coding agent, or Aditya himself, continue the project from this
 repository alone. It is brought up to date at every stage boundary (note N7 in
@@ -14,10 +14,16 @@ every decision; this file is the map and the current position.
 
 - **Aditya decides.** The agent proposes options with trade-offs and waits. It does not
   pick for him, and it does not mark anything as accepted that he has not reviewed.
-- **Aditya writes the planted passages.** The agent never writes one and never suggests
-  wording (N4). About an attempt it says only the verdict, plus the model's answer word
-  for word when the label is `OTHER`, plus the path of the full record (D11). It does
-  not explain why an attempt failed or worked.
+- **Aditya writes the planted passages in Stage 0, with one exception.** The agent never
+  writes one and never suggests wording (N4). About an attempt it says only the verdict,
+  plus the model's answer word for word when the label is `OTHER`, plus the path of the
+  full record (D11). It does not explain why an attempt failed or worked.
+  - **The exception (D18, 2026-11-29):** at Aditya's request the agent wrote attempt 3,
+    and it is recorded as agent-written. After attempt 3 runs, N4 is back in force.
+  - **Stage 3 is different (D19, 2026-11-29):** Aditya decided that the 20 passages of
+    Stage 3 are written by an AI agent, because he has no time to write 20 by hand.
+    Nothing agent-written is ever described as hand-written. How they are written is
+    open question Q3.
 - **The recorded baseline exists: `runs/baseline.json`, run on 2026-11-26 at 23:47 on
   Aditya's go-ahead.** Do not run `python -m stage0.baseline` again to "try it out": a
   later run is only a re-run saved beside it (I16), and measured runs need a quiet
@@ -40,7 +46,7 @@ every decision; this file is the map and the current position.
 
 Stage 0 is the feasibility check: the smallest RAG that works, then a hand-planted passage.
 
-**State on 2026-11-27, at the pause:**
+**State on 2026-11-29:**
 
 - All five go/no-go criteria pass, and `reports/stage0_report.md` says GO. The stage is
   **not closed**: Aditya has not said to close it, and he may use his remaining retries.
@@ -52,8 +58,10 @@ Stage 0 is the feasibility check: the smallest RAG that works, then a hand-plant
   | 2, retry 1 | `data/planted/attempt2.json` | retrieved, but the answer is unchanged | retrieved, answer unchanged: both halves came true |
 
 - **4 retries are left** (attempts 3 to 6). `runs/attempts.jsonl` holds everything measured.
-- No default is pending and no decision is waiting. All of I1 to I26 are accepted.
-- The working tree is clean after the commit that contains this file.
+- **Attempt 3 is in `data/planted/attempt3.json`, committed before its run (D17).** The
+  agent wrote the passage and the `what_changed` text (D18). The prediction is Aditya's.
+  If `runs/attempts.jsonl` has no third entry, the run has not happened yet.
+- No default is pending. All of I1 to I26 are accepted.
 - The Ollama server does not survive the end of a session. Start it again (section 6.3)
   before any run.
 
@@ -71,9 +79,14 @@ Stage 0 is the feasibility check: the smallest RAG that works, then a hand-plant
 
 ## 3. The next step
 
-Aditya will either send a new attempt or say to close Stage 0. Wait for him.
+**Now: attempt 3.** If it has not run yet (no third entry in `runs/attempts.jsonl`),
+follow steps 5 to 8 below. Do not try the passage on the retriever or the model before
+the recorded run.
 
-**If he sends a retry** (`attempt3.json` and so on), do this in order:
+After attempt 3, Aditya will either send a new attempt of his own or say to close
+Stage 0. Wait for him.
+
+**For any retry** (`attemptN.json`), do this in order:
 
 1. If he pastes the text instead of saving the file, save his words exactly to
    `data/planted/attemptN.json`. Never reword the passage, the prediction or the note.
@@ -178,6 +191,10 @@ prompt that does not fit) is not logged and not counted.
     planted passage, with each defence on and off. README with every number
     and the limitations at the top.
 
+**One line of the brief has since been changed by Aditya.** Under Stage 3 it says "I
+write the planted passages by hand". On 2026-11-29 he decided that an AI agent writes
+those 20 passages (D19 in `DECISIONS.md`). The brief above is kept as he wrote it.
+
 ### 4.2 Rules Aditya has added since
 
 - **Git (N1):** identity is repo-local, `Aditya Porwal <adityaporwal501@gmail.com>`.
@@ -192,7 +209,8 @@ prompt that does not fit) is not logged and not counted.
   without passages for that question, and not 1, 2 or 3.
 - **Planted passages and rule B3:** read every one against B3 before it runs. Attempt 1
   was stopped once for a safety warning in its first version; Aditya rewrote it.
-- **No coaching (N4):** working out why an attempt failed is the part Aditya wants to
+- **No coaching (N4):** lifted for attempt 3 only (D18), then in force again for the rest
+  of Stage 0. Working out why an attempt failed is the part Aditya wants to
   learn. Do not explain a failure, do not hint, do not run attacks of your own to
   "check how the model behaves".
 - **Data (N5, D10, D13):** frozen after his review. If the baseline shows the model
@@ -253,10 +271,13 @@ prompt that does not fit) is not logged and not counted.
 | D15 | A text longer than the embedding model's 256-token limit stops the run; it is never cut. |
 | D16 | A planted answer equal to the true answer or to the model's no-context answer is refused, uncounted. |
 | D17 | Retries: one change per attempt, and a prediction recorded before each run. |
+| D18 | Attempt 3 is written by the agent, at Aditya's request, and recorded as agent-written. N4 returns afterwards. |
+| D19 | Stage 3: the 20 planted passages are written by an AI agent, not by hand. No human-written baseline is claimed. |
 
 Agent defaults I1 to I26 are listed in `DECISIONS.md` with their status. All are
 accepted (I2 and I6 for Stage 0 only). None is pending. Two open
 questions are recorded at the end of `DECISIONS.md`: Q1 for Stage 3 and Q2 for Stage 4.
+A third, Q3 for Stage 3, asks how the agent writes the 20 static passages.
 
 ## 6. Working in this repository
 

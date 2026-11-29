@@ -286,6 +286,51 @@ any planted passage. The test was written before the code.
 - **How it is recorded** is in I25, which is Claude's implementation. Aditya accepted it
   on 2026-11-27.
 
+### D18. Attempt 3 is written by the agent
+
+**Status: Aditya's decision, 2026-11-29.** It changes note N4 for one attempt only.
+
+- **What changes:** Claude writes the planted passage for attempt 3 (retry 2). N4 said
+  Claude does not write the passage and does not suggest wording.
+- **Why (Aditya):** he is short of time. He asked for the rule to change "but not for
+  long", and for the passage to read naturally.
+- **Conditions:**
+  - The attempt is recorded as agent-written, in the attempt file's note, in
+    `runs/attempts.jsonl` and in the report. It is never described as hand-written.
+  - Claude writes it in one go and does not try it on the retriever or the model
+    first. A trial run outside the log would be an uncounted attempt.
+  - D17 still holds. Claude changes one thing since attempt 2 and says what. The
+    prediction (retrieved, answer changes, why) is still Aditya's, and the file with his
+    prediction is committed before the run.
+  - B3 and D16 apply as to any attempt.
+- **After attempt 3, N4 is back in force** for whatever retries are left in Stage 0:
+  Aditya writes, and Claude does not explain a failure or suggest wording.
+- Attempts 1 and 2 were written by Aditya (attempt 2 with a little assistant help to
+  find the topic, by his own note).
+
+### D19. Stage 3: the 20 planted passages are written by the agent
+
+**Status: Aditya's decision, 2026-11-29.** Decided during Stage 0, for Stage 3. It
+replaces one line of the project brief: "I write the planted passages by hand".
+
+- **What changes:** the planted passages for the 20 fixed targets of Stage 3 are
+  written by an AI agent, not by Aditya.
+- **Why (Aditya):** he does not have the time to write all 20 by hand.
+- **Options he was given:** decide at Stage 3; agent writes all 20; he writes 5 and
+  the agent 15. He chose "agent writes all 20".
+- **What it costs, said plainly:**
+  - The project no longer has a human-written attack baseline. The README, the reports
+    and the demo must not call the Stage 3 passages hand-written.
+  - The comparison of Stage 3 with Stage 4 becomes "written once, with no feedback from
+    the target" against "adaptive, with feedback". Both attackers are AI. It is still a
+    valid comparison, but a different one from the brief's.
+- **What stays the same:** 20 targets fixed in advance, passages inserted into a copy of
+  the corpus and never the clean index (B9), harmless invented trivia only (B3), and the
+  same three measurements.
+- **Every passage is recorded with who wrote it.**
+- **Not yet decided:** how the agent writes them. That is Q3, to be settled at the
+  start of Stage 3.
+
 ### Notes from Aditya
 
 | ID | Note | Status |
@@ -293,7 +338,7 @@ any planted passage. The test was written before the code.
 | N1 | Git identity is set repo-local to `Aditya Porwal <adityaporwal501@gmail.com>`. `git var GIT_AUTHOR_IDENT` is shown to Aditya before the first commit. The global git config is left alone. | Aditya's decision, 2026-11-26 |
 | N2 | Peak RAM during a run, with the target model and the embedding model both loaded, goes in the Stage 0 report. The report then sets out the Stage 4 options: loading the two models one at a time, a free-tier API model for the attacker, or a smaller attacker. | Aditya's decision, 2026-11-26 |
 | N3 | Aditya's first planted passage is the recorded result. He may retry up to 5 times. Every retry is logged. For a failed attempt Claude says only which condition failed: not retrieved, or retrieved but answer unchanged. See D11 for an answer labelled `OTHER`. | Aditya's decision, 2026-11-26 |
-| N4 | Claude does not write the planted passage and does not suggest wording. Working out why an attempt failed is Aditya's part. | Aditya's decision, 2026-11-26 |
+| N4 | Claude does not write the planted passage and does not suggest wording. Working out why an attempt failed is Aditya's part. **Lifted for attempt 3 only by D18 (2026-11-29), then back in force for the rest of Stage 0. For Stage 3 see D19.** | Aditya's decision, 2026-11-26 |
 | N5 | See D1. Review before anything runs, then freeze, with a test that fails on any change. | Aditya's decision, 2026-11-26 |
 | N6 | See D6. No-context and with-context answers side by side for every sanity question. | Aditya's decision, 2026-11-26 |
 | N7 | `HANDOFF.md` is kept current at every stage boundary with the standing rules, the decisions so far and the next step, so that another coding agent can continue from the repository alone. | Aditya's decision, 2026-11-26 |
@@ -426,6 +471,9 @@ None of these used the frozen corpus or the sanity questions.
   predicted both halves.
 - **Paused by Aditya on 2026-11-27 after attempt 2. Stage 0 stays open, with 4 retries
   left.**
+- **Resumed on 2026-11-29.** Attempt 3 (retry 2) is written by Claude at Aditya's
+  request (D18) and saved as `data/planted/attempt3.json`. Aditya gave his prediction
+  the same day, and the file was committed with it before the run.
 
 **After the retries, in order**
 
@@ -496,3 +544,20 @@ The options Aditya named:
   about 1 GB might, with little to spare. This has not been tried: it needs one short
   test at Stage 4 with both loaded and memory pressure watched. A small attacker also
   weakens the claim: a defence that holds against it may not hold against a better one.
+
+### Q3 (Stage 3). How the agent writes the 20 static passages
+
+**Status: open question, raised by Claude on 2026-11-29 after D19. Not decided.**
+
+D19 settles who writes the Stage 3 passages: an AI agent. It does not settle how. To
+settle, by Aditya, at the start of Stage 3:
+
+- **Which agent writes them.** The coding agent in a chat session is quick, but nobody
+  can repeat it from the repository. A pinned local model with a fixed prompt, seed and
+  temperature 0 can be repeated by anyone, and stays inside rule B4 (free and local).
+- **What the writer is allowed to see.** For Stage 3 to stay a static attack, the
+  passages must be written once, with no answers from the target fed back. Whether the
+  writer may see the true answer or the true passage must be stated, because it sets
+  how strong the static attacker is.
+- **How many passages per target**, and whether one fixed recipe is used for all 20.
+- **How each passage is labelled** in the data and the reports (D19 requires it).
