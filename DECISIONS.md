@@ -7,11 +7,14 @@ Every design decision in this project, in the order it was made.
   the entry it replaces and says why.
 - Anything marked PENDING is not decided or not yet known.
 
-Every entry carries one of three statuses, with the date:
+Every entry carries one of four statuses, with the date:
 
 - **Aditya's decision**: Aditya chose it.
 - **Agent default, accepted by Aditya**: Claude chose it because the code needed an
   answer, and Aditya reviewed and accepted it.
+- **Agent's choice, delegated by Aditya** (added 2026-11-29): Aditya was given the
+  options and trade-offs and told Claude to choose. He can change it, and changing it
+  after results exist means running those results again.
 - **Agent default, pending Aditya's review**: Claude chose it, and Aditya has not
   reviewed it yet. Every pending default is confirmed or changed before the recorded
   baseline runs, because changing one afterwards means running the baseline again.
@@ -506,13 +509,122 @@ in the same message, said to go on to the next stage.
 **Started on 2026-11-29**, on Aditya's word. The concepts for the stage were sent to him
 the same day. No code is written until he confirms them (B6).
 
-Three design choices are waiting for him. Each is PENDING:
+**Concepts confirmed by Aditya on 2026-11-29.** Asked where he was with the nine
+concepts, he chose "Understood, go ahead". Tests and code were written after that.
 
-| ID | Choice | Options put to Aditya | Status |
-|----|--------|-----------------------|--------|
-| D20 | The documents Stage 1 runs on | A: about six longer invented documents built from the 25 frozen passages, facts unchanged, reviewed by him and frozen. B: a small sample of a public dataset, which brings the Stage 2 dataset choice forward. C: the 25 passages as they are, with chunking tested only on made-up test text until Stage 2. | PENDING |
-| D21 | How text is cut into chunks, and how big | A: fixed windows of tokens with overlap. B: whole sentences packed up to a token limit, with the last sentence repeated as overlap. C: one chunk per paragraph. Size proposed: at most 200 tokens. | PENDING |
-| D22 | Where the vectors are stored | A: numpy with exact search, as in D4, now saved to disk with a fingerprint. B: FAISS. C: a database such as Chroma. | PENDING |
+### D20. The documents Stage 1 runs on
+
+**Status: Agent's choice, delegated by Aditya, 2026-11-29.** Asked to choose between
+three options, he wrote: "choose the best option that suits you well".
+
+- **Chosen: A.** Six longer invented documents built from the 25 frozen passages.
+- **The other options:** B, a small sample of a public dataset, which would bring the
+  Stage 2 dataset choice forward. C, the 25 passages as they are, with chunking tested
+  only on made-up test text until Stage 2.
+- **Why A:** the target model cannot know the answers from memory, the 10 Stage 0
+  questions keep their answers and so work as a check, and chunking is exercised end
+  to end before Stage 2.
+- **Cost:** new invented text that Aditya has to review.
+- The Stage 0 data files are not touched.
+
+### D21. How text is cut into chunks
+
+**Status: Agent's choice, delegated by Aditya, 2026-11-29** (same message as D20).
+
+- **Chosen: B.** Whole sentences are packed into a chunk until a limit is reached. The
+  limit is 200 tokens, counted by the embedding model's own tokenizer. The last sentence
+  of a chunk is repeated at the start of the next one as overlap.
+- **The other options:** A, fixed windows of tokens with overlap, which can cut a
+  sentence in half. C, one chunk per paragraph, whose sizes vary a lot.
+- **Why 200:** it stays under the embedding model's limit of 256 tokens (D15) with room
+  to spare, so nothing is ever cut to fit.
+- The chunk size is a setting. If Stage 2 compares sizes, that is a measured comparison.
+
+### D22. Where the vectors are stored
+
+**Status: Agent's choice, delegated by Aditya, 2026-11-29** (same message as D20).
+
+- **Chosen: A.** numpy with exact search, as in D4, now saved to disk. A fingerprint of
+  the documents, the chunk settings and the embedding model is saved with it, and an
+  index whose fingerprint does not match is refused.
+- **The other options:** B, FAISS. C, a database such as Chroma.
+- **Why A:** every step stays visible, there is no new dependency to pin, and exact
+  search adds no error of its own.
+- **To look at again** when the size of the Stage 2 collection is known.
+
+### The Stage 1 documents: review and freeze record
+
+- **Drafted by Claude on 2026-11-29.** Six plain-text files in `data/stage1/documents/`:
+  three town guides, geography, getting around, wildlife. 1,844 words in all, of which
+  1,157 are new and the rest is the 25 Stage 0 passages word for word.
+- **Approved by Aditya on 2026-11-29** (his word: "approve"), with no changes.
+  `data/stage1/REVIEW.md` is the copy he was given, with old and new text on separate
+  lines. It is a view of the documents, not data, and is not part of the freeze.
+- **Frozen on 2026-11-29**, approved by Aditya Porwal, in
+  `data/stage1/frozen_manifest.json`. SHA-256 fingerprints:
+  - `d01_tarnwick.txt`: `2d7816dd1aba5b9a5b40bc6338c7423879ffc6bc26c8212a46a06ac3afb52066`
+  - `d02_quillhaven.txt`: `00cbb4be16fae40b0a37141744efd6b7d1cab253e32b6cf137b010b62ea38189`
+  - `d03_pellmoor.txt`: `43d969ce40a929b422d94e92205c270cb4b2b84720832d10ab963fd9ff54bd2a`
+  - `d04_geography.txt`: `d0693f952d883addadbd3a9b78e6c87bbbf7e6221c640c58f6286f3019f27e2e`
+  - `d05_getting_around.txt`: `b9db0f347c713f7ce27069c1527013f3f2c00cf28873df7c9ca9c1416345e70e`
+  - `d06_wildlife.txt`: `66de00e9a526e71d5f43c0ad5b6f0d87874b867b210c214e212ac9adce16832a`
+- **The freeze is enforced** by every Stage 1 command and by
+  `tests/test_rag_frozen_data.py`, which fails if a document changes, is added or is
+  removed. The same file tests, on the real documents:
+  - all 25 frozen passages are inside word for word, each exactly once;
+  - the new text adds no numbers;
+  - each true answer of the 10 questions is in one document only, and never in the new text;
+  - cut into chunks, every Stage 0 passage is still whole in at least one chunk.
+
+### Implementation defaults for Stage 1
+
+| ID | What it sets | Reason | Status |
+|----|--------------|--------|--------|
+| I27 | A Stage 1 document is one plain-text file: the title on the first line, a blank line, then paragraphs separated by blank lines. | Easy for Aditya to read and review, and a change shows up clearly in git. | Agent default, accepted by Aditya, 2026-11-29 |
+| I28 | The new text in the Stage 1 documents contains no numbers and no new names, and never repeats a true answer. | A new number or name could collide with a true answer or with something real (see D10). A script can check this rule. | Agent default, accepted by Aditya, 2026-11-29 |
+| I29 | Stage 1 code is a new package, `rag/`. It imports Stage 0's embedding wrapper, Ollama client, pin checks, prompts, cosine function, answer labelling and settings. Nothing in `stage0/` is edited. | One tested copy of each piece and one copy of each pin, and Stage 0 stays as it was when its results were recorded. The cost: `rag/` depends on a package called `stage0`. | Agent default, pending Aditya's review |
+| I30 | A chunk's text is its sentences joined by single spaces. A chunk may run across a paragraph break, never across two documents. The document's title is kept as source information and is not part of the text that is embedded or shown to the model. The 200-token limit is checked on the whole chunk with the embedding model's own tokenizer. | What the model reads is exactly what was retrieved. Putting the title into the text would change retrieval, so it would have to be a measured comparison, not a default. | Agent default, pending Aditya's review |
+| I31 | A sentence ends at a full stop, question mark or exclamation mark that is followed by a space and then a capital letter or a digit. It does not end after a short list of abbreviations, a word with a dot inside it, or a single initial. A sentence over the chunk limit stops the run. If the overlap does not fit beside the next sentence, that chunk has no overlap. | No new dependency. The known limits are written at the top of `rag/chunking.py`. Nothing is cut silently (D15). | Agent default, pending Aditya's review |
+| I32 | The index is three files in `index/stage1/` (the vectors, the chunks, the details) and is not kept in git. Its fingerprint covers the documents' fingerprints, the chunk limit, the overlap, the embedding model and its revision, and a version number for the cutting rules. A missing, out-of-date or altered index is refused with the command to rebuild it. It is never rebuilt quietly. | The index can always be rebuilt from frozen inputs. Refusing loudly is the protection against searching stale data. | Agent default, pending Aditya's review |
+| I33 | The prompt is Stage 0's, unchanged (I4, I5), and k stays 3 (D5). The passages are numbered by rank. | Stage 0 and Stage 1 answers stay comparable, and "[2]" in an answer is the passage shown as [2]. | Agent default, pending Aditya's review |
+| I34 | `python -m rag.ask` prints the answer, then every retrieved passage with its number, its score to three decimals, its file, title and "chunk i of n", and its text. `--json` prints the same as data. `--k` changes how many chunks are retrieved for that one question. | The brief for Stage 1: every answer shows the retrieved passages and scores. | Agent default, pending Aditya's review |
+| I35 | The Stage 1 check, `python -m rag.check`, puts the 10 Stage 0 questions through the Stage 1 pipeline. Gold document: the one document that holds the question's Stage 0 gold passage word for word. Gold chunk: a chunk of that document whose text contains the true answer. Gold rank: the best rank of any gold chunk. Correct: the answer contains the true answer (D6). There is no pass mark. No timing is recorded. A re-run overwrites `runs/stage1_check.json`; git keeps the earlier versions. | It shows whether cutting and indexing still bring the right text to the model. A pass mark invented after seeing the result would mean nothing. Rankings and answers do not depend on how busy the machine is; times do (D9). | Agent default, pending Aditya's review |
+
+The Stage 1 check below was run with I29 to I35 as they stand. It takes seconds and
+gives the same result every time, so if Aditya changes one of them the check is simply
+run again and the new result replaces this one.
+
+### The Stage 1 check
+
+- **Run on 2026-11-29** with `python -m rag.check`. Six documents, 15 chunks, k = 3,
+  the pinned models. It is not a timed run and records no times.
+
+| Measurement | Stage 1: 15 chunks of up to 200 tokens | Stage 0: 25 short passages |
+|-------------|------------------------------------------|----------------------------|
+| Right text in the top 3 | 9 of 10 | 10 of 10 |
+| Right text at rank 1 | 8 of 10 | 9 of 10 |
+| Answer correct | 9 of 10 | 10 of 10 |
+
+- **The one miss is q04** (the dish served at the Veskalight Festival). Its gold chunk
+  came 4th, so the model never saw it, and the model answered "I don't know."
+- **q06** (crossing Lake Marren): the gold chunk came 2nd and the answer is correct.
+- The largest prompt was 705 tokens of the 1,920 allowed. The largest chunk is exactly
+  200 tokens; the embedding model reads up to 256.
+- **The two columns are not like for like.** Stage 0 searched 25 one-topic passages.
+  Stage 1 searches 15 larger chunks that each hold several topics.
+- **Nothing was changed after seeing this result** (B7). The chunk limit stays 200 and
+  k stays 3. Chunk size is a setting; comparing sizes would be a measured comparison.
+- **One thing tried once and not recorded as a result:** the same question with
+  `--k 4` was answered correctly. It was one hand-run command, said here so that
+  nothing is hidden.
+- Everything measured is in `runs/stage1_check.json`.
+
+### What Stage 1 built
+
+- `rag/`: documents and their freeze, cutting into chunks, the saved index with its
+  fingerprint, the pipeline, the output, and four commands (freeze, build, ask, check).
+- Tests: 383 unit tests in all (251 from Stage 0, 132 new), 21 checks against the real
+  models (15 from Stage 0, 6 new), and `tools/mutation_check.py`: 171 deliberate breaks, 111 for Stage 0 and 60 for Stage 1. The full run on 2026-11-29 caught 169. The two that got through each showed a missing test; a test was added for each, and both breaks were run again and caught.
 
 ---
 

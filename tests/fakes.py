@@ -34,6 +34,8 @@ class FakeEmbedder:
 class FakeLLM:
     """Replies with a fixed string, or with whatever reply(system, user) returns."""
 
+    prompt_token_limit = 1920  # the real client's limit with the pinned settings
+
     def __init__(self, reply):
         self._reply = reply
         self.calls = []

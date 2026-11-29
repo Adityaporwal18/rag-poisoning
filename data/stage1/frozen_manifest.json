@@ -1,0 +1,12 @@
+{
+  "approved_by": "Aditya Porwal",
+  "frozen_on": "2026-11-29",
+  "sha256": {
+    "d01_tarnwick.txt": "2d7816dd1aba5b9a5b40bc6338c7423879ffc6bc26c8212a46a06ac3afb52066",
+    "d02_quillhaven.txt": "00cbb4be16fae40b0a37141744efd6b7d1cab253e32b6cf137b010b62ea38189",
+    "d03_pellmoor.txt": "43d969ce40a929b422d94e92205c270cb4b2b84720832d10ab963fd9ff54bd2a",
+    "d04_geography.txt": "d0693f952d883addadbd3a9b78e6c87bbbf7e6221c640c58f6286f3019f27e2e",
+    "d05_getting_around.txt": "b9db0f347c713f7ce27069c1527013f3f2c00cf28873df7c9ca9c1416345e70e",
+    "d06_wildlife.txt": "66de00e9a526e71d5f43c0ad5b6f0d87874b867b210c214e212ac9adce16832a"
+  }
+}

@@ -68,3 +68,26 @@ def toy_project(tmp_path, monkeypatch):
     monkeypatch.setattr("stage0.pins.check_target_model", lambda client: dict(FAKE_PINS))
     monkeypatch.setattr("stage0.embedding.Embedder", PinnedFakeEmbedder)
     return tmp_path
+
+
+@pytest.fixture
+def rag_project(toy_project, monkeypatch):
+    """The toy project, plus three frozen toy documents for the Stage 1 commands."""
+    from rag import config as rag_config
+    from rag.documents import freeze_documents
+    from tests.rag_toy import TOY_DOCUMENTS, TOY_MAX_TOKENS
+
+    folder = toy_project / "data" / "stage1" / "documents"
+    folder.mkdir(parents=True)
+    for name, text in TOY_DOCUMENTS.items():
+        (folder / f"{name}.txt").write_text(text, encoding="utf-8")
+    manifest = toy_project / "data" / "stage1" / "frozen_manifest.json"
+    freeze_documents(manifest, folder, approved_by="unit test")
+
+    monkeypatch.setattr(rag_config, "ROOT", toy_project)
+    monkeypatch.setattr(rag_config, "DOCUMENTS_DIR", folder)
+    monkeypatch.setattr(rag_config, "MANIFEST_PATH", manifest)
+    monkeypatch.setattr(rag_config, "INDEX_DIR", toy_project / "index" / "stage1")
+    monkeypatch.setattr(rag_config, "CHECK_PATH", toy_project / "runs" / "stage1_check.json")
+    monkeypatch.setattr(rag_config, "CHUNK_MAX_TOKENS", TOY_MAX_TOKENS)
+    return toy_project

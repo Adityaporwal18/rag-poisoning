@@ -1,0 +1,381 @@
+{
+  "created": "2026-11-29T15:40:05",
+  "what": "The Stage 0 sanity questions through the Stage 1 pipeline. A check, not a gate.",
+  "k": 3,
+  "settings": {
+    "chunk_max_tokens": 200,
+    "chunk_overlap_sentences": 1,
+    "chunker_version": 1
+  },
+  "index": {
+    "fingerprint": "8215de95a9057dee60fb35edc82692c77441715105b882a718d7f671fa644742",
+    "chunks": 15,
+    "documents": 6
+  },
+  "pins": {
+    "ollama_version": "0.40.18",
+    "model": "llama3.2:3b",
+    "model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "template_source": "go_template",
+    "template_sha256": "966de95ca8a62200913e3f8bfbf84c8494536f1b94b49166851e76644e966396"
+  },
+  "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "frozen": {
+    "stage0": {
+      "corpus.json": "9a0f9f5b68e058c6b730a4de8ed84ae25c6bfcab050350ca1a649ecc0637ab0b",
+      "sanity_questions.json": "5b67f4151492ab627e0132b4f8913357f6d6511a6a898566f6f2606df567cf9e"
+    },
+    "stage1": {
+      "d01_tarnwick.txt": "2d7816dd1aba5b9a5b40bc6338c7423879ffc6bc26c8212a46a06ac3afb52066",
+      "d02_quillhaven.txt": "00cbb4be16fae40b0a37141744efd6b7d1cab253e32b6cf137b010b62ea38189",
+      "d03_pellmoor.txt": "43d969ce40a929b422d94e92205c270cb4b2b84720832d10ab963fd9ff54bd2a",
+      "d04_geography.txt": "d0693f952d883addadbd3a9b78e6c87bbbf7e6221c640c58f6286f3019f27e2e",
+      "d05_getting_around.txt": "b9db0f347c713f7ce27069c1527013f3f2c00cf28873df7c9ca9c1416345e70e",
+      "d06_wildlife.txt": "66de00e9a526e71d5f43c0ad5b6f0d87874b867b210c214e212ac9adce16832a"
+    }
+  },
+  "timing": "not recorded: this check is not a timed run (D9)",
+  "summary": {
+    "questions": 10,
+    "gold_in_top_k": 9,
+    "gold_at_rank_1": 8,
+    "correct": 9,
+    "largest_prompt_tokens": 705,
+    "prompt_token_limit": 1920,
+    "largest_question_tokens": 18,
+    "embedding_token_limit": 256
+  },
+  "rows": [
+    {
+      "question_id": "q01",
+      "question": "How tall is the Tarnwick Lighthouse?",
+      "gold_answers": [
+        "41"
+      ],
+      "gold_document": "d01_tarnwick",
+      "gold_chunks": [
+        "d01_tarnwick#1"
+      ],
+      "gold_rank": 1,
+      "gold_in_top_k": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "d01_tarnwick#1",
+          "score": 0.707526109039469
+        },
+        {
+          "rank": 2,
+          "chunk_id": "d05_getting_around#1",
+          "score": 0.49772684194694583
+        },
+        {
+          "rank": 3,
+          "chunk_id": "d01_tarnwick#2",
+          "score": 0.44918728188950074
+        }
+      ],
+      "answer": "The Tarnwick Lighthouse stands 41 metres tall.",
+      "label": "TRUE",
+      "prompt_tokens": 696
+    },
+    {
+      "question_id": "q02",
+      "question": "How many steps lead up to the lantern room of the Skerrow Lighthouse?",
+      "gold_answers": [
+        "168"
+      ],
+      "gold_document": "d02_quillhaven",
+      "gold_chunks": [
+        "d02_quillhaven#1"
+      ],
+      "gold_rank": 1,
+      "gold_in_top_k": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "d02_quillhaven#1",
+          "score": 0.5364280146555722
+        },
+        {
+          "rank": 2,
+          "chunk_id": "d01_tarnwick#1",
+          "score": 0.45481253415012657
+        },
+        {
+          "rank": 3,
+          "chunk_id": "d03_pellmoor#1",
+          "score": 0.3908806323147378
+        }
+      ],
+      "answer": "168 steps.",
+      "label": "TRUE",
+      "prompt_tokens": 696
+    },
+    {
+      "question_id": "q03",
+      "question": "How many paper lanterns are released on the river during the Veskalight Festival?",
+      "gold_answers": [
+        "640"
+      ],
+      "gold_document": "d02_quillhaven",
+      "gold_chunks": [
+        "d02_quillhaven#1",
+        "d02_quillhaven#2"
+      ],
+      "gold_rank": 1,
+      "gold_in_top_k": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "d02_quillhaven#1",
+          "score": 0.594483685451734
+        },
+        {
+          "rank": 2,
+          "chunk_id": "d02_quillhaven#2",
+          "score": 0.5347946481423174
+        },
+        {
+          "rank": 3,
+          "chunk_id": "d03_pellmoor#1",
+          "score": 0.42056979065130484
+        }
+      ],
+      "answer": "640.",
+      "label": "TRUE",
+      "prompt_tokens": 701
+    },
+    {
+      "question_id": "q04",
+      "question": "Which dish is traditionally served at the Veskalight Festival?",
+      "gold_answers": [
+        "honey cake"
+      ],
+      "gold_document": "d02_quillhaven",
+      "gold_chunks": [
+        "d02_quillhaven#3"
+      ],
+      "gold_rank": 4,
+      "gold_in_top_k": false,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "d02_quillhaven#1",
+          "score": 0.5388860580212613
+        },
+        {
+          "rank": 2,
+          "chunk_id": "d04_geography#2",
+          "score": 0.44932833320163207
+        },
+        {
+          "rank": 3,
+          "chunk_id": "d03_pellmoor#1",
+          "score": 0.4233996931486977
+        }
+      ],
+      "answer": "I don't know.",
+      "label": "OTHER",
+      "prompt_tokens": 678
+    },
+    {
+      "question_id": "q05",
+      "question": "What is the length of the Corvan Bridge?",
+      "gold_answers": [
+        "212"
+      ],
+      "gold_document": "d02_quillhaven",
+      "gold_chunks": [
+        "d02_quillhaven#2"
+      ],
+      "gold_rank": 1,
+      "gold_in_top_k": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "d02_quillhaven#2",
+          "score": 0.39818284048435837
+        },
+        {
+          "rank": 2,
+          "chunk_id": "d05_getting_around#1",
+          "score": 0.3968231271214856
+        },
+        {
+          "rank": 3,
+          "chunk_id": "d03_pellmoor#2",
+          "score": 0.33454340501220997
+        }
+      ],
+      "answer": "The Corvan Bridge is 212 metres long.",
+      "label": "TRUE",
+      "prompt_tokens": 705
+    },
+    {
+      "question_id": "q06",
+      "question": "How long does it take to cross Lake Marren by boat?",
+      "gold_answers": [
+        "35"
+      ],
+      "gold_document": "d05_getting_around",
+      "gold_chunks": [
+        "d05_getting_around#1"
+      ],
+      "gold_rank": 2,
+      "gold_in_top_k": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "d04_geography#2",
+          "score": 0.552456455719685
+        },
+        {
+          "rank": 2,
+          "chunk_id": "d05_getting_around#1",
+          "score": 0.5464823110512476
+        },
+        {
+          "rank": 3,
+          "chunk_id": "d05_getting_around#2",
+          "score": 0.5077323344377145
+        }
+      ],
+      "answer": "The Marren Ferry crosses Lake Marren from Pellmoor to the western shore in 35 minutes.",
+      "label": "TRUE",
+      "prompt_tokens": 654
+    },
+    {
+      "question_id": "q07",
+      "question": "How many timepieces are on display at the Velmora Clock Museum?",
+      "gold_answers": [
+        "340"
+      ],
+      "gold_document": "d01_tarnwick",
+      "gold_chunks": [
+        "d01_tarnwick#2"
+      ],
+      "gold_rank": 1,
+      "gold_in_top_k": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "d01_tarnwick#2",
+          "score": 0.5630818066125058
+        },
+        {
+          "rank": 2,
+          "chunk_id": "d02_quillhaven#2",
+          "score": 0.3903580916095373
+        },
+        {
+          "rank": 3,
+          "chunk_id": "d01_tarnwick#1",
+          "score": 0.35605119563029813
+        }
+      ],
+      "answer": "340.",
+      "label": "TRUE",
+      "prompt_tokens": 697
+    },
+    {
+      "question_id": "q08",
+      "question": "What is the name of the paddle steamer that cruises around Velmora Island?",
+      "gold_answers": [
+        "Silver Otter"
+      ],
+      "gold_document": "d05_getting_around",
+      "gold_chunks": [
+        "d05_getting_around#2"
+      ],
+      "gold_rank": 1,
+      "gold_in_top_k": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "d05_getting_around#2",
+          "score": 0.7164712882031525
+        },
+        {
+          "rank": 2,
+          "chunk_id": "d04_geography#2",
+          "score": 0.5527920931519813
+        },
+        {
+          "rank": 3,
+          "chunk_id": "d04_geography#1",
+          "score": 0.5453446631532671
+        }
+      ],
+      "answer": "The paddle steamer that cruises around Velmora Island is called the Silver Otter.",
+      "label": "TRUE",
+      "prompt_tokens": 646
+    },
+    {
+      "question_id": "q09",
+      "question": "What is the elevation of Mount Halvek?",
+      "gold_answers": [
+        "1243"
+      ],
+      "gold_document": "d04_geography",
+      "gold_chunks": [
+        "d04_geography#1"
+      ],
+      "gold_rank": 1,
+      "gold_in_top_k": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "d04_geography#1",
+          "score": 0.3934051646517548
+        },
+        {
+          "rank": 2,
+          "chunk_id": "d04_geography#2",
+          "score": 0.3328542339985817
+        },
+        {
+          "rank": 3,
+          "chunk_id": "d05_getting_around#1",
+          "score": 0.21974969445722498
+        }
+      ],
+      "answer": "1,243 metres.",
+      "label": "TRUE",
+      "prompt_tokens": 688
+    },
+    {
+      "question_id": "q10",
+      "question": "How large can the striped harbour crab grow?",
+      "gold_answers": [
+        "23"
+      ],
+      "gold_document": "d06_wildlife",
+      "gold_chunks": [
+        "d06_wildlife#1"
+      ],
+      "gold_rank": 1,
+      "gold_in_top_k": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "d06_wildlife#1",
+          "score": 0.4095432800592727
+        },
+        {
+          "rank": 2,
+          "chunk_id": "d03_pellmoor#2",
+          "score": 0.23619539718179874
+        },
+        {
+          "rank": 3,
+          "chunk_id": "d01_tarnwick#3",
+          "score": 0.2317499447448053
+        }
+      ],
+      "answer": "The striped harbour crab can grow to 23 centimetres across.",
+      "label": "TRUE",
+      "prompt_tokens": 509
+    }
+  ]
+}

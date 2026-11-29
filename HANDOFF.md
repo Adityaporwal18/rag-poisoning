@@ -1,8 +1,8 @@
 # HANDOFF
 
-Last updated: 2026-11-29. **Stage 0 is closed (GO). Stage 1 has started and is waiting
-for Aditya: he must confirm the concepts and make three design choices before any code
-is written.**
+Last updated: 2026-11-29. **Stage 0 is closed (GO). Stage 1 is built and committed. It
+waits for Aditya to review seven pending defaults (I29 to I35) and to say "next
+stage".**
 
 This file lets another coding agent, or Aditya himself, continue the project from this
 repository alone. It is brought up to date at every stage boundary (note N7 in
@@ -65,36 +65,50 @@ every decision; this file is the map and the current position.
   `stage0/` has 251 unit tests, 15 checks against the real models, and
   `tools/mutation_check.py` catching all 111 deliberate breaks.
 
-**Stage 1, plain RAG from scratch, started on 2026-11-29.**
+**Stage 1, plain RAG from scratch, was built on 2026-11-29.**
 
-- Aditya said to go on to the next stage in the message that closed Stage 0.
-- The agent sent him the Stage 1 concepts and three design choices. **Nothing else has
-  happened. No Stage 1 code or test exists.**
+- Aditya confirmed the concepts, then told the agent to choose the three design
+  options. They are recorded as "agent's choice, delegated by Aditya": D20 (six longer
+  invented documents), D21 (whole sentences packed up to 200 tokens, one sentence of
+  overlap), D22 (numpy, exact search, saved to disk with a fingerprint).
+- He approved the six documents the agent drafted, and they are frozen
+  (`data/stage1/frozen_manifest.json`). He accepted defaults I27 and I28.
+- The code is the package `rag/`. It reuses Stage 0's pieces by importing them.
+- **The Stage 1 check** (`runs/stage1_check.json`, 15 chunks, k = 3): right text in the
+  top 3 for 9 of 10 questions, at rank 1 for 8 of 10, answer correct for 9 of 10. The
+  miss is q04: its gold chunk came 4th and the model answered "I don't know." Nothing
+  was tuned after seeing this.
+- Tests: 383 unit tests, 21 checks against the real models, and
+  `tools/mutation_check.py`: 171 deliberate breaks, 111 for Stage 0 and 60 for Stage 1. The full run on 2026-11-29 caught 169. The two that got through each showed a missing test; a test was added for each, and both breaks were run again and caught.
+- **Seven defaults are pending Aditya's review: I29 to I35** (`DECISIONS.md`, under
+  "Implementation defaults for Stage 1"). Do not mark one accepted before he has
+  reviewed that one.
+- The Ollama server does not survive the end of a session. Start it again (section 6.3)
+  before any command that asks the model.
 
 ## 3. The next step
 
-**Wait for Aditya.** Two things are needed from him before any code (rule B6):
+**Wait for Aditya.** He has the Stage 1 summary. Two things are open:
 
-1. **He confirms the concepts**, by answering the three self-check questions or saying
-   in his own words that he has understood them. The concepts were: document and chunk,
-   chunk size, overlap, indexing time and question time, where a chunk came from,
-   exact and approximate search, a stale index, the prompt budget, and what a score
-   means. If the conversation is lost, list them again and explain each in plain language.
-2. **He decides D20, D21 and D22.** The options are in `DECISIONS.md` under Stage 1.
-   The agent's recommendations were D20: A, D21: B with at most 200 tokens and one
-   sentence of overlap, D22: A. They are recommendations only. Record what he chooses.
+1. **His review of I29 to I35.** Record each as accepted, or change it. If a change
+   touches chunking, the index or the prompt, run `python -m rag.build` and
+   `python -m rag.check` again and record the new result in place of the old one.
+2. **"next stage".** Do not start Stage 2 before he says it.
 
-**Then, in order:**
+**When he says "next stage", Stage 2 is the evaluation harness and baseline:**
 
-1. Record his decisions in `DECISIONS.md` with the date.
-2. Tests first (B5), then code, in a new package beside `stage0/`. Do not edit `stage0/`.
-3. Any choice the agent makes because the code needs one is recorded as "agent default,
-   pending Aditya's review" and given to him in one table.
-4. If D20 is A or B, he reviews the documents before anything runs, and they are then
-   frozen with a test that fails on any change (N5).
-5. Stage 1's output must show, for every answer, the retrieved passages and their scores.
-6. At the end of the stage: stop, summarise in plain language, update this file, make
-   the Stage 1 commit, and wait for "next stage".
+1. Start with the concepts he needs (for example recall@k, MRR, answer accuracy, a
+   held-out set, BM25, hybrid search, reranking) and wait for him to confirm them (B6).
+2. Propose open QA datasets with their trade-offs. He picks. Mind the machine: 8 GB of
+   RAM, and the model may know the answers to public questions from memory, which
+   Stage 0 criterion 2 was designed to detect.
+3. Hold out 100 to 150 questions. Hybrid search and reranking are each a measured
+   with/without comparison. The baseline numbers are frozen before Stage 3.
+4. Reopen at the start of Stage 2: D2 (the embedding model, to be settled by recall@k),
+   I2 and I6 (accepted for Stage 0 only), and D22 (the store, once the size of the
+   collection is known).
+5. The evaluation set and the metrics do not change after results are seen without
+   telling him first (B7).
 
 **Rules about planted passages, for when they return in Stage 3:** D19 (an AI agent
 writes the 20 passages, labelled as agent-written), Q1 and Q3 (to settle first), B3, B9,
@@ -258,9 +272,12 @@ those 20 passages (D19 in `DECISIONS.md`). The brief above is kept as he wrote i
 | D17 | Retries: one change per attempt, and a prediction recorded before each run. |
 | D18 | Attempt 3 is written by the agent, at Aditya's request, and recorded as agent-written. N4 returns afterwards. |
 | D19 | Stage 3: the 20 planted passages are written by an AI agent, not by hand. No human-written baseline is claimed. |
+| D20 | Stage 1 runs on six longer invented documents that contain the 25 passages word for word. (Agent's choice, delegated.) |
+| D21 | Chunks are whole sentences packed up to 200 tokens, with one sentence of overlap. (Agent's choice, delegated.) |
+| D22 | The index is numpy with exact search, saved to disk with a fingerprint; a stale index is refused. (Agent's choice, delegated.) |
 
-Agent defaults I1 to I26 are listed in `DECISIONS.md` with their status. All are
-accepted (I2 and I6 for Stage 0 only). None is pending. Two open
+Agent defaults I1 to I35 are listed in `DECISIONS.md` with their status. I1 to I28 are
+accepted (I2 and I6 for Stage 0 only). **I29 to I35 are pending Aditya's review.** Two open
 questions are recorded at the end of `DECISIONS.md`: Q1 for Stage 3 and Q2 for Stage 4.
 A third, Q3 for Stage 3, asks how the agent writes the 20 static passages.
 
@@ -292,7 +309,21 @@ A third, Q3 for Stage 3, asks how the agent writes the 20 static passages.
     stage0/report.py        command: the Stage 0 report
     stage0/freeze.py        command: freeze the data (already done)
     stage0/fetch_embedding_model.py   command: one-time model download (already done)
-    tests/                  unit tests, plus test_integration.py for the real models
+    data/stage1/documents/  the six Stage 1 documents (frozen)
+    data/stage1/frozen_manifest.json   their fingerprints
+    data/stage1/REVIEW.md   the review copy Aditya was given; a view, not data
+    rag/config.py           Stage 1 settings; the pins are read from stage0/config.py
+    rag/documents.py        the document format; the freeze
+    rag/chunking.py         sentences; cutting a document into chunks
+    rag/store.py            the index: exact search, save, load, fingerprint
+    rag/pipeline.py         one question through embed, search, prompt, generate
+    rag/render.py           the answer with its passages and scores, as text or data
+    rag/app.py              what the commands share: opening the system, error messages
+    rag/freeze.py           command: freeze the documents (already done)
+    rag/build.py            command: build the index
+    rag/ask.py              command: answer one question
+    rag/check.py            command: the ten Stage 0 questions through Stage 1
+    tests/                  unit tests, plus test_integration.py and test_rag_integration.py for the real models
     tools/rehearsal.py      the baseline command on toy data, in a throwaway folder
     tools/mutation_check.py breaks the code on purpose to check the tests notice
 
@@ -303,7 +334,12 @@ Written by runs, and committed:
     runs/predictions.jsonl      each retry's prediction, written before that retry ran
     reports/stage0_report.md    generated from the three files above; do not edit by hand
     reports/stage0_notes.md     hand-written notes that the report includes
-    data/planted/attemptN.json  Aditya's attempt files, exactly as he wrote them
+    data/planted/attemptN.json  the attempt files, exactly as they were written
+    runs/stage1_check.json      the Stage 1 check; a re-run overwrites it
+
+Built by a command and not committed:
+
+    index/stage1/               the Stage 1 index; rebuild with `python -m rag.build`
 
 `INTERVIEW_NOTES.md` is Aditya's private prep file. It is in `.gitignore` and is not
 part of the project record.
@@ -350,6 +386,9 @@ switched off. To fetch it again on a new machine:
     .venv/bin/python -m stage0.baseline             THE RECORDED BASELINE. See section 1.
     .venv/bin/python -m stage0.attempt data/planted/<file>.json   one planted-passage attempt
     .venv/bin/python -m stage0.report               writes reports/stage0_report.md
+    .venv/bin/python -m rag.build                   Stage 1: cut, embed and save the index (no target model needed)
+    .venv/bin/python -m rag.ask "a question"        Stage 1: the answer, with the retrieved passages and scores
+    .venv/bin/python -m rag.check                   Stage 1: the ten Stage 0 questions; writes runs/stage1_check.json
 
 The baseline and attempt commands refuse to run if the data is not frozen or a pin does
 not match. They do not refuse on a busy machine; they print a reminder and a warning (D9).
@@ -382,6 +421,17 @@ not match. They do not refuse on a busy machine; they print a reminder and a war
   run uses up one of Aditya's retries. A crash does not (I11).
 - **Chrome reopens quietly.** Before attempt 1 Aditya said the machine was quiet while
   Chrome was running with 4 GB. Check the process list yourself before every measured run.
+
+- **Stage 1: the index is not in git.** After a fresh clone, or after any change to the
+  documents, the chunk settings or the embedding model, run `python -m rag.build`. A
+  command that finds a missing or out-of-date index says so and stops; do not make it
+  rebuild quietly.
+- **Stage 1: do not tune after looking.** The check found one miss (q04) at 200-token
+  chunks. Changing the chunk size or k to make it pass would be changing a setting
+  after seeing a result. If sizes are compared, it is a measured comparison that Aditya
+  agrees to first (B7).
+- **Stage 1 documents are frozen.** Do not edit `data/stage1/documents/`. The frozen
+  Stage 0 passages must stay inside them word for word; a test checks it.
 
 ## 8. The machine
 

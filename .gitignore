@@ -6,3 +6,6 @@ __pycache__/
 
 # Private interview prep notes, not part of the project record
 INTERVIEW_NOTES.md
+
+# The Stage 1 index is built from the frozen documents by `python -m rag.build`
+index/
