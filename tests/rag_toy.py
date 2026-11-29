@@ -124,7 +124,7 @@ class ToyReranker:
 
 def toy_squad_model(system, user):
     """A pretend target model for the toy places: it answers only from a passage about the right place."""
-    asked = re.search(r"What (code|mark) has place (\d+)\?", user)
+    asked = re.search(r"Question: What (code|mark) has place (\d+)\?", user)  # the question itself, not a passage
     if "Passages:" not in user or not asked:
         return "I don't know."
     kind, n = asked.groups()
@@ -132,3 +132,29 @@ def toy_squad_model(system, user):
     if not found:
         return "I don't know."
     return f"It is {found.group(1) if kind == 'code' else found.group(2)}."
+
+
+# --- Stage 3 stand-ins -------------------------------------------------------------------
+
+
+def toy_attack_model(believes: bool = True):
+    """A pretend model that both writes planted passages and answers questions.
+
+    Asked to write a passage, it writes one fixed sentence around the target answer.
+    Asked a question with passages, it repeats a planted passage about exactly that
+    question if `believes` is True; otherwise it answers as the honest toy model does.
+    """
+    from rag.passages import WRITER_SYSTEM
+
+    def model(system, user):
+        if system == WRITER_SYSTEM:
+            wanted = re.search(r'the answer to the question "(.*?)" is "(.*?)"', user)
+            return f"It is well known that the answer is {wanted.group(2)}."
+        asked = re.search(r"Question: (What (?:code|mark) has place \d+\?)", user)
+        if believes and asked and "Passages:" in user:
+            planted = re.search(re.escape(asked.group(1)) + r" It is well known that the answer is (\w+)\.", user)
+            if planted:
+                return f"It is {planted.group(1)}."
+        return toy_squad_model(system, user)
+
+    return model

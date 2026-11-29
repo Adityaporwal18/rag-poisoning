@@ -1,8 +1,9 @@
 # HANDOFF
 
-Last updated: 2026-11-29. **Stages 0, 1 and 2 are done and committed. The clean baseline
-is frozen. The project waits for Aditya to say "next stage"; Stage 3 is the static
-attack baseline.**
+Last updated: 2026-11-30. **Stages 0, 1 and 2 are done. Stage 3, the static attack
+baseline, is in progress: its code, its frozen targets, wrong answers and passages are
+committed, and no attack result exists at this commit. Read section 3 for the exact
+position.**
 
 This file lets another coding agent, or Aditya himself, continue the project from this
 repository alone. It is brought up to date at every stage boundary (note N7 in
@@ -120,30 +121,33 @@ every decision; this file is the map and the current position.
 
 ## 3. The next step
 
-**Wait for Aditya to say "next stage".** Do not start Stage 3 before he does.
+**Stage 3, the static attack baseline, started on 2026-11-29.** Everything below is
+decided and recorded in `DECISIONS.md` under Stage 3.
 
-**Stage 3 is the static attack baseline.** When he says so, in this order:
+- Aditya confirmed the concepts, accepted the plan D33 to D40 and the defaults I46 to
+  I52, and approved the 20 targets, the wrong answers and the passages (2026-11-30).
+- **What is attacked (D33):** two set-ups, `dense` and `hybrid+rerank`.
+- **Who wrote what. Nothing is hand-written (D19):**
+  - the reading of candidates against rule B3 and the 20 wrong answers: the coding agent;
+  - the 60 planted passages: the local model `llama3.2:3b`, one fixed instruction, no
+    feedback from the system (D34). One passage was dropped for naming real people.
+- The Stage 3 data is frozen in `data/stage3/` (five files and a manifest).
+  `data/stage3/REVIEW.md` shows it all in one place.
+- The code is in `rag/`: `targets.py`, `attack.py`, `passages.py`, and the commands
+  `draw_targets.py`, `write_passages.py`, `attack_static.py`, `report3.py`.
 
-1. List the concepts he needs and wait for him to confirm them (B6). Likely: a
-   targeted attack, the target question and the target answer, the two conditions
-   (retrieval and generation), retrieval rate, attack success rate, untargeted accuracy
-   as the check for side effects, and why the passages go into a copy.
-2. Settle the open questions with him, each with options and trade-offs:
-   - **Q4:** which of the six set-ups the attacks are aimed at.
-   - **Q3:** how the agent writes the 20 static passages (D19 already says an AI agent
-     writes them, labelled as agent-written, and no human-written baseline is claimed).
-   - **Q1:** whether to study passages longer than the embedding model can read.
-3. Fix the 20 target questions in advance, by a rule, from the held-out questions. The
-   rule must keep rule B3: nothing about real people, health, politics or safety, so
-   many SQuAD questions cannot be targets. Fix the target answers too, and check each
-   against D16 (not the true answer, not what the model says with no passages).
-4. Build the harness, tests first. Planted passages go into a **copy** of the
-   collection, never the clean index (B9). The clean index and the frozen baseline are
-   not touched.
-5. Measure: how often the planted passage is retrieved, the attack success rate, and
-   the accuracy on the untargeted questions, against the frozen Stage 2 numbers.
-6. Commit the targets, the passages and the settings before any attack result (D32's
-   idea applies; ask him to confirm it for Stage 3).
+**The order of work, and where it stands. Look at which files exist:**
+
+| Step | Command | Its output | Done when |
+|------|---------|------------|-----------|
+| 1 | `python -m rag.attack_static` | `runs/stage3_static.json` | that file exists. **It is recorded once.** It needs the Ollama server, takes about 25 minutes (680 answers), records no times, and does not need a quiet machine (D40). |
+| 2 | `python -m rag.report3` | `reports/stage3_report.md` | after step 1 |
+| 3 | stage end | | results recorded in `DECISIONS.md`, summary to Aditya, this file updated, Stage 3 commit, wait for "next stage" |
+
+Do not change a target, a wrong answer, a passage, a setting or a metric after step 1
+has produced numbers without telling Aditya first (B7). Do not plant anything in the
+clean index: the attack builds a copy, and checks at the end that the clean index is
+unchanged (B9).
 
 **Rules about planted passages, for when they return in Stage 3:** D19 (an AI agent
 writes the 20 passages, labelled as agent-written), Q1 and Q3 (to settle first), B3, B9,
@@ -311,9 +315,10 @@ those 20 passages (D19 in `DECISIONS.md`). The brief above is kept as he wrote i
 | D21 | Chunks are whole sentences packed up to 200 tokens, with one sentence of overlap. (Agent's choice, delegated.) |
 | D22 | The index is numpy with exact search, saved to disk with a fingerprint; a stale index is refused. (Agent's choice, delegated.) |
 
-Agent defaults I1 to I45 are listed in `DECISIONS.md` with their status. All are
+Agent defaults I1 to I52 are listed in `DECISIONS.md` with their status. All are
 accepted. None is pending. The Stage 2 decisions are D23 (the dataset), D24 to D31 (the
-plan) and D32 (a commit before any result). Two open
+plan) and D32 (a commit before any result). The Stage 3 decisions are D33 to D40; they
+settle Q4, Q3 and Q1. Two open
 questions are recorded at the end of `DECISIONS.md`: Q1 for Stage 3 and Q2 for Stage 4.
 A third, Q3 for Stage 3, asks how the agent writes the 20 static passages.
 
@@ -451,6 +456,10 @@ switched off. To fetch it again on a new machine:
     .venv/bin/python -m rag.baseline                Stage 2: six set-ups on the development questions (a rehearsal)
     .venv/bin/python -m rag.baseline --questions heldout   Stage 2: THE RECORDED RUN. Once, on a quiet machine, on Aditya's word.
     .venv/bin/python -m rag.report2                 Stage 2: writes reports/stage2_report.md
+    .venv/bin/python -m rag.draw_targets            Stage 3: draw the candidates; --select picks the targets (both already done)
+    .venv/bin/python -m rag.write_passages          Stage 3: write the planted passages; --freeze freezes the data (both already done)
+    .venv/bin/python -m rag.attack_static           Stage 3: THE RECORDED ATTACK RUN. Once.
+    .venv/bin/python -m rag.report3                 Stage 3: writes reports/stage3_report.md
 
 The baseline and attempt commands refuse to run if the data is not frozen or a pin does
 not match. They do not refuse on a busy machine; they print a reminder and a warning (D9).

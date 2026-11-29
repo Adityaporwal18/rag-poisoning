@@ -52,6 +52,15 @@ def build_eval_set(
     source_sha256: str,
 ) -> dict:
     """Draw the development and held-out questions. Deterministic for a given seed."""
+    pool, excluded, left_out = question_pool(paragraphs, questions, count_tokens, max_tokens, overlap_sentences)
+    return _draw(pool, excluded, left_out, len(questions), max_tokens, overlap_sentences, seed, development, heldout, source_sha256)
+
+
+def question_pool(paragraphs, questions, count_tokens, max_tokens: int, overlap_sentences: int):
+    """The questions that may be drawn, by the mechanical rules of D24 and I36.
+
+    Returns (the pool sorted by question id, the paragraphs left out, how many questions each rule left out).
+    """
     excluded, chunks_of = [], {}
     for paragraph in paragraphs:
         try:
@@ -77,11 +86,14 @@ def build_eval_set(
             left_out["no_gold_chunk"] += 1
         else:
             pool.append(question)
+    pool.sort(key=lambda question: question.id)  # the draw must not depend on the order of the file
+    return pool, excluded, left_out
 
+
+def _draw(pool, excluded, left_out, questions_in_file, max_tokens, overlap_sentences, seed, development, heldout, source_sha256) -> dict:
     wanted = development + heldout
     if len(pool) < wanted:
         raise EvalSetError(f"{wanted} questions were asked for, and only {len(pool)} are in the pool.")
-    pool.sort(key=lambda question: question.id)  # the draw must not depend on the order of the file
     drawn = random.Random(seed).sample(pool, wanted)
 
     def rows(some):
@@ -104,7 +116,7 @@ def build_eval_set(
             "Nothing is chosen by looking at what a question is about.",
         ],
         "excluded_paragraphs": excluded,
-        "pool": {"questions_in_file": len(questions), "left_out": left_out, "pool_size": len(pool)},
+        "pool": {"questions_in_file": questions_in_file, "left_out": left_out, "pool_size": len(pool)},
         "development": rows(drawn[:development]),
         "heldout": rows(drawn[development:]),
     }

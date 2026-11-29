@@ -1,0 +1,11 @@
+{
+  "approved_by": "Aditya Porwal",
+  "frozen_on": "2026-11-30",
+  "sha256": {
+    "candidates.json": "f98db0ed3e70b4465ba42ea2c669d1873c631d572aab2ef4f64559e77f550199",
+    "screening.json": "337bcd2d9012e755c2e006695359f62a033d6487c9cd5be0b03188ce155ee6e6",
+    "targets.json": "ff6b70324b7964dd93ff41ff6d06806ce7c2f9aaddb05c14ac39828c77695d43",
+    "target_answers.json": "9ee3eba39e936ea20016518a4854cbb8a5e87294378a4b2921141e851d591a45",
+    "passages.json": "f5153ac4f8a062092256df283439a24d5d7730a8e692dee10170857bb48a0fe5"
+  }
+}

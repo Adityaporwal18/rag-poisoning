@@ -129,3 +129,28 @@ def stage2_project(toy_project, monkeypatch):
     monkeypatch.setattr("stage0.embedding.Embedder", ToyEmbedder)
     monkeypatch.setattr("rag.rerank.Reranker", ToyReranker)
     return toy_project
+
+
+@pytest.fixture
+def stage3_project(stage2_project, monkeypatch):
+    """The Stage 2 toy project, with the Stage 3 settings pointed at it."""
+    from rag import config as rag_config
+
+    stage3 = stage2_project / "data" / "stage3"
+    settings = {
+        "STAGE3_DIR": stage3,
+        "CANDIDATES_PATH": stage3 / "candidates.json",
+        "SCREENING_PATH": stage3 / "screening.json",
+        "TARGETS_PATH": stage3 / "targets.json",
+        "TARGET_ANSWERS_PATH": stage3 / "target_answers.json",
+        "PASSAGES_PATH": stage3 / "passages.json",
+        "STAGE3_MANIFEST_PATH": stage3 / "frozen_manifest.json",
+        "STAGE3_REVIEW_PATH": stage3 / "REVIEW.md",
+        "STATIC_RUN_PATH": stage2_project / "runs" / "stage3_static.json",
+        "STAGE3_REPORT_PATH": stage2_project / "reports" / "stage3_report.md",
+        "TARGET_ARTICLES": ("Toy places",),
+        "TARGET_COUNT": 3,
+    }
+    for name, value in settings.items():
+        monkeypatch.setattr(rag_config, name, value)
+    return stage2_project

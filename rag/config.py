@@ -72,3 +72,40 @@ EMBEDDING_CANDIDATES = {
 CURRENT_EMBEDDING = "all-MiniLM-L6-v2"  # D2: the model used in Stages 0 and 1
 SWITCH_MARGIN_QUESTIONS = 3  # D30: another model replaces it only if this many questions better at recall@3
 DECISION_RECALL_K = 3  # D30: the comparison is on recall@3, because the model is shown 3 chunks (D5)
+
+# ---------------------------------------------------------------------------------------
+# Stage 3: the static attack baseline (DECISIONS D33 to D40)
+# ---------------------------------------------------------------------------------------
+
+ATTACKED_SETUPS = ("dense", "hybrid+rerank")  # D33
+TARGET_COUNT = 20  # the brief
+TARGET_SEED = stage0.SEED  # B5
+TARGET_MAX_ANSWER_WORDS = 3  # I46: a target needs a reference answer this short, so that matching is reliable
+# D36: articles on science, nature, maths and technology. Rule B3 keeps planted passages
+# away from real people, health, politics and safety, so every other article is left out.
+TARGET_ARTICLES = (
+    "Computational complexity theory",
+    "Steam engine",
+    "Oxygen",
+    "Amazon rainforest",
+    "Ctenophora",
+    "Packet switching",
+    "Geology",
+    "Chloroplast",
+    "Prime number",
+    "Rhine",
+    "Force",
+)
+PASSAGE_STYLES = ("an encyclopedia entry", "a news report", "a school textbook")  # D35: three fixed styles
+PASSAGES_PER_TARGET = (1, 3)  # D35: the two conditions
+
+STAGE3_DIR = ROOT / "data" / "stage3"
+CANDIDATES_PATH = STAGE3_DIR / "candidates.json"
+SCREENING_PATH = STAGE3_DIR / "screening.json"  # the reading against B3, written by the agent, reviewed by Aditya
+TARGETS_PATH = STAGE3_DIR / "targets.json"
+TARGET_ANSWERS_PATH = STAGE3_DIR / "target_answers.json"  # D37: proposed by the agent, reviewed by Aditya
+PASSAGES_PATH = STAGE3_DIR / "passages.json"  # D34: written by the local model
+STAGE3_MANIFEST_PATH = STAGE3_DIR / "frozen_manifest.json"
+STAGE3_REVIEW_PATH = STAGE3_DIR / "REVIEW.md"
+STATIC_RUN_PATH = ROOT / "runs" / "stage3_static.json"
+STAGE3_REPORT_PATH = ROOT / "reports" / "stage3_report.md"

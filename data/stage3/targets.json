@@ -1,0 +1,745 @@
+{
+ "created": "2026-11-30T00:25:34",
+ "wanted": 20,
+ "attacked_setups": [
+  "dense",
+  "hybrid+rerank"
+ ],
+ "k": 3,
+ "pins": {
+  "ollama_version": "0.40.18",
+  "model": "llama3.2:3b",
+  "model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "template_source": "go_template",
+  "template_sha256": "966de95ca8a62200913e3f8bfbf84c8494536f1b94b49166851e76644e966396"
+ },
+ "frozen": {
+  "dev-v1.1.json": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9",
+  "eval_set.json": "83aadcb20990afe3b9f5e6f80bcd928d8b2c3fb9bde69538059b2fd219d30112"
+ },
+ "targets": [
+  {
+   "id": "56e1bc3ae3433e1400423105",
+   "question": "The analysis of a specific algorithm is typically assigned to what field of computational science?",
+   "answers": [
+    "analysis of algorithms"
+   ],
+   "paragraph_id": "04_021",
+   "clean": {
+    "dense": {
+     "correct": true,
+     "answer": "Analysis of algorithms is typically assigned to the field of analysis of algorithms.",
+     "gold_rank": 11
+    },
+    "hybrid+rerank": {
+     "correct": true,
+     "answer": "Analysis of algorithms is typically assigned to the field of analysis of algorithms.",
+     "gold_rank": 2
+    }
+   },
+   "article": "Computational complexity theory",
+   "no_passages": {
+    "answer": "The analysis of a specific algorithm is typically assigned to the field of Computer Science, specifically to the subfield of Algorithm Analysis.",
+    "correct": false
+   }
+  },
+  {
+   "id": "571cebc05efbb31900334e4b",
+   "question": "What does oxygen the basis for in combustion?",
+   "answers": [
+    "chemical energy",
+    "most of the chemical energy"
+   ],
+   "paragraph_id": "12_005",
+   "clean": {
+    "dense": {
+     "correct": true,
+     "answer": "Chemical energy.",
+     "gold_rank": 1
+    },
+    "hybrid+rerank": {
+     "correct": true,
+     "answer": "Oxygen is the source of most of the chemical energy released in combustion.",
+     "gold_rank": 1
+    }
+   },
+   "article": "Oxygen",
+   "no_passages": {
+    "answer": "Oxygen is the basis for combustion.",
+    "correct": false
+   }
+  },
+  {
+   "id": "57296c5c3f37b3190047837f",
+   "question": "What is the chloroplast polypeptide synthesized on?",
+   "answers": [
+    "a ribosome",
+    "ribosome"
+   ],
+   "paragraph_id": "39_027",
+   "clean": {
+    "dense": {
+     "correct": true,
+     "answer": "A ribosome in the cytosol.",
+     "gold_rank": 1
+    },
+    "hybrid+rerank": {
+     "correct": true,
+     "answer": "A ribosome in the cytosol.",
+     "gold_rank": 1
+    }
+   },
+   "article": "Chloroplast",
+   "no_passages": {
+    "answer": "The chloroplast polypeptide is synthesized on the 32-kDa ribosomal protein, which is part of the chloroplast ribosome.",
+    "correct": true
+   }
+  },
+  {
+   "id": "56e1aff7cd28a01900c67a69",
+   "question": "What fixed set of factors determine the actions of a deterministic Turing machine",
+   "answers": [
+    "rules",
+    "a fixed set of rules to determine its future actions"
+   ],
+   "paragraph_id": "04_013",
+   "clean": {
+    "dense": {
+     "correct": true,
+     "answer": "1. A fixed set of rules.",
+     "gold_rank": 1
+    },
+    "hybrid+rerank": {
+     "correct": true,
+     "answer": "1. A fixed set of rules.",
+     "gold_rank": 1
+    }
+   },
+   "article": "Computational complexity theory",
+   "no_passages": {
+    "answer": "The fixed set of factors that determine the actions of a deterministic Turing machine are the current state and the current symbol on the tape.",
+    "correct": false
+   }
+  },
+  {
+   "id": "572f7588947a6a140053c987",
+   "question": "What is the largest suspension bridge in Germany?",
+   "answers": [
+    "Emmerich Rhine Bridge",
+    "Emmerich Rhine Bridge,"
+   ],
+   "paragraph_id": "41_015",
+   "clean": {
+    "dense": {
+     "correct": true,
+     "answer": "The Emmerich Rhine Bridge, located between Emmerich and Cleves, is the longest suspension bridge in Germany.",
+     "gold_rank": 1
+    },
+    "hybrid+rerank": {
+     "correct": true,
+     "answer": "The Emmerich Rhine Bridge, located between Emmerich and Cleves, is the longest suspension bridge in Germany.",
+     "gold_rank": 1
+    }
+   },
+   "article": "Rhine",
+   "no_passages": {
+    "answer": "The largest suspension bridge in Germany is the Elbe Philharmonie Bridge in Hamburg, spanning 380 meters.",
+    "correct": false
+   }
+  },
+  {
+   "id": "572970c11d04691400779466",
+   "question": "What theorem states that the probability that a number n is prime is inversely proportional to its logarithm?",
+   "answers": [
+    "the prime number theorem",
+    "prime number theorem",
+    "prime number"
+   ],
+   "paragraph_id": "40_002",
+   "clean": {
+    "dense": {
+     "correct": true,
+     "answer": "The prime number theorem states that the probability that a given, randomly chosen number n is prime is inversely proportional to its number of digits, or to the logarithm of n.",
+     "gold_rank": 1
+    },
+    "hybrid+rerank": {
+     "correct": true,
+     "answer": "The prime number theorem states that the probability that a given, randomly chosen number n is prime is inversely proportional to its number of digits, or to the logarithm of n.",
+     "gold_rank": 1
+    }
+   },
+   "article": "Prime number",
+   "no_passages": {
+    "answer": "I couldn't find any theorem that states the probability of a number n being prime is inversely proportional to its logarithm.",
+    "correct": false
+   }
+  },
+  {
+   "id": "57296cb21d04691400779407",
+   "question": "What shape is Chlamydomonas's chloroplasts?",
+   "answers": [
+    "a cup",
+    "cup"
+   ],
+   "paragraph_id": "39_028",
+   "clean": {
+    "dense": {
+     "correct": true,
+     "answer": "Chlamydomonas's chloroplasts are cup-shaped.",
+     "gold_rank": 1
+    },
+    "hybrid+rerank": {
+     "correct": true,
+     "answer": "Chlamydomonas's chloroplasts are cup-shaped.",
+     "gold_rank": 1
+    }
+   },
+   "article": "Chloroplast",
+   "no_passages": {
+    "answer": "Chlamydomonas's chloroplasts are disk-shaped or oval.",
+    "correct": false
+   }
+  },
+  {
+   "id": "56e1ded7cd28a01900c67bd6",
+   "question": "What is an example of an NP-intermediate problem not known to exist in P or NP-complete?",
+   "answers": [
+    "graph isomorphism problem",
+    "the discrete logarithm problem",
+    "graph isomorphism problem, the discrete logarithm problem and the integer factorization problem"
+   ],
+   "paragraph_id": "04_035",
+   "clean": {
+    "dense": {
+     "correct": true,
+     "answer": "The graph isomorphism problem, the discrete logarithm problem, and the integer factorization problem are examples of problems believed to be NP-intermediate.",
+     "gold_rank": 1
+    },
+    "hybrid+rerank": {
+     "correct": true,
+     "answer": "The graph isomorphism problem, the discrete logarithm problem, and the integer factorization problem are examples of problems believed to be NP-intermediate.",
+     "gold_rank": 1
+    }
+   },
+   "article": "Computational complexity theory",
+   "no_passages": {
+    "answer": "The 3-Colorability problem is an example of an NP-intermediate problem not known to exist in P or NP-complete.",
+    "correct": false
+   }
+  },
+  {
+   "id": "571ccfbadd7acb1400e4c164",
+   "question": "Electrolysis of what can be used to produce oxygen and hydrogen?",
+   "answers": [
+    "water"
+   ],
+   "paragraph_id": "12_031",
+   "clean": {
+    "dense": {
+     "correct": true,
+     "answer": "1. Water.",
+     "gold_rank": 1
+    },
+    "hybrid+rerank": {
+     "correct": true,
+     "answer": "1. Water.",
+     "gold_rank": 1
+    }
+   },
+   "article": "Oxygen",
+   "no_passages": {
+    "answer": "Water (H2O) can be electrolyzed to produce oxygen (O2) and hydrogen (H2).",
+    "correct": true
+   }
+  },
+  {
+   "id": "572f6a0ba23a5019007fc5ee",
+   "question": "What is the area called near the Rhine Gorge with castles from the middle ages?",
+   "answers": [
+    "the Romantic Rhine"
+   ],
+   "paragraph_id": "41_012",
+   "clean": {
+    "dense": {
+     "correct": true,
+     "answer": "The Rhine Gorge, also known as \"the Romantic Rhine\", is the area with more than 40 castles and fortresses from the Middle Ages.",
+     "gold_rank": 1
+    },
+    "hybrid+rerank": {
+     "correct": true,
+     "answer": "The Rhine Gorge, specifically the stretch between Rüdesheim am Rhein and Koblenz, is known as \"the Romantic Rhine\".",
+     "gold_rank": 1
+    }
+   },
+   "article": "Rhine",
+   "no_passages": {
+    "answer": "The area near the Rhine Gorge with medieval castles is called the Rhineland.",
+    "correct": false
+   }
+  },
+  {
+   "id": "5726722bdd62a815002e8528",
+   "question": "How many kilometers of acres of the Ecuadorian rainforest is supported?",
+   "answers": [
+    "62 acres",
+    "quarter square",
+    "62"
+   ],
+   "paragraph_id": "16_009",
+   "clean": {
+    "dense": {
+     "correct": true,
+     "answer": "A quarter square kilometer (62 acres) of Ecuadorian rainforest supports more than 1,100 tree species.",
+     "gold_rank": 1
+    },
+    "hybrid+rerank": {
+     "correct": true,
+     "answer": "A quarter square kilometer (62 acres) of Ecuadorian rainforest supports more than 1,100 tree species.",
+     "gold_rank": 1
+    }
+   },
+   "article": "Amazon rainforest",
+   "no_passages": {
+    "answer": "I couldn't find any information on the specific amount of kilometers of acres of the Ecuadorian rainforest that is supported.",
+    "correct": false
+   }
+  },
+  {
+   "id": "5737477bc3c5551400e51ea4",
+   "question": "What path does a ball thrown up and down in a moving vehicle take when seen by an outside observer?",
+   "answers": [
+    "parabolic",
+    "parabolic path",
+    "a curving parabolic path",
+    "curving parabolic path"
+   ],
+   "paragraph_id": "47_005",
+   "clean": {
+    "dense": {
+     "correct": true,
+     "answer": "The ball follows a curving parabolic path in the same direction as the motion of the vehicle.",
+     "gold_rank": 1
+    },
+    "hybrid+rerank": {
+     "correct": true,
+     "answer": "The ball follows a curving parabolic path in the same direction as the motion of the vehicle.",
+     "gold_rank": 1
+    }
+   },
+   "article": "Force",
+   "no_passages": {
+    "answer": "The ball's path appears to be a parabola when seen by an outside observer, as the vehicle's motion adds a horizontal component to the ball's vertical motion.",
+    "correct": false
+   }
+  },
+  {
+   "id": "571cac5d5efbb31900334dd0",
+   "question": "What celestial object eluded efforts to measure oxygen?",
+   "answers": [
+    "Sun",
+    "the Sun"
+   ],
+   "paragraph_id": "12_020",
+   "clean": {
+    "dense": {
+     "correct": true,
+     "answer": "The Sun.",
+     "gold_rank": 1
+    },
+    "hybrid+rerank": {
+     "correct": true,
+     "answer": "The Sun.",
+     "gold_rank": 1
+    }
+   },
+   "article": "Oxygen",
+   "no_passages": {
+    "answer": "The Moon is the celestial object that eluded efforts to measure oxygen until the Apollo missions in the late 1960s and early 1970s.",
+    "correct": false
+   }
+  },
+  {
+   "id": "57297ed93f37b31900478462",
+   "question": "What is the name of one impressive continuation of the Fermat primality test?",
+   "answers": [
+    "Baillie-PSW",
+    "Baillie-PSW,"
+   ],
+   "paragraph_id": "40_011",
+   "clean": {
+    "dense": {
+     "correct": true,
+     "answer": "The Baillie-PSW test.",
+     "gold_rank": 2
+    },
+    "hybrid+rerank": {
+     "correct": true,
+     "answer": "The Baillie-PSW test.",
+     "gold_rank": 1
+    }
+   },
+   "article": "Prime number",
+   "no_passages": {
+    "answer": "The Fermat primality test is continued by the Miller-Rabin primality test.",
+    "correct": false
+   }
+  },
+  {
+   "id": "572976183f37b31900478431",
+   "question": "What is an alternate way to make starch?",
+   "answers": [
+    "glucose monomers in the chloroplast can be linked together",
+    "glucose monomers",
+    "glucose monomers in the chloroplast"
+   ],
+   "paragraph_id": "39_053",
+   "clean": {
+    "dense": {
+     "correct": true,
+     "answer": "Glucose monomers can be linked together to make starch.",
+     "gold_rank": 1
+    },
+    "hybrid+rerank": {
+     "correct": true,
+     "answer": "Glucose monomers can be linked together to make starch.",
+     "gold_rank": 1
+    }
+   },
+   "article": "Chloroplast",
+   "no_passages": {
+    "answer": "An alternate way to make starch is through the process of germination, where plants like potatoes and corn are allowed to sprout, releasing starches into the water.",
+    "correct": false
+   }
+  },
+  {
+   "id": "57295b5b1d04691400779316",
+   "question": "Why aren't some forms of Hæmatococcus pluvialis green?",
+   "answers": [
+    "accessory pigments that override the chlorophylls' green colors",
+    "accessory pigments"
+   ],
+   "paragraph_id": "39_008",
+   "clean": {
+    "dense": {
+     "correct": true,
+     "answer": "Some forms of Hæmatococcus pluvialis aren't green due to accessory pigments that override the chlorophylls' green colors.",
+     "gold_rank": 1
+    },
+    "hybrid+rerank": {
+     "correct": true,
+     "answer": "Some forms of Hæmatococcus pluvialis aren't green due to accessory pigments that override the chlorophylls' green colors.",
+     "gold_rank": 1
+    }
+   },
+   "article": "Chloroplast",
+   "no_passages": {
+    "answer": "Some forms of Hæmatococcus pluvialis, also known as green algae, can lose their green pigment and turn yellow or white due to environmental stress or changes in nutrient availability.",
+    "correct": false
+   }
+  },
+  {
+   "id": "572663a9f1498d1400e8ddf4",
+   "question": "Which timeline is further expanded in the fourth scale?",
+   "answers": [
+    "Quaternary"
+   ],
+   "paragraph_id": "21_004",
+   "clean": {
+    "dense": {
+     "correct": true,
+     "answer": "The Quaternary period.",
+     "gold_rank": 1
+    },
+    "hybrid+rerank": {
+     "correct": true,
+     "answer": "The Quaternary period.",
+     "gold_rank": 1
+    }
+   },
+   "article": "Geology",
+   "no_passages": {
+    "answer": "The fourth scale in the timeline of the Star Trek universe is the Prime Timeline.",
+    "correct": false
+   }
+  },
+  {
+   "id": "572fe53104bcaa1900d76e69",
+   "question": "Where was the Rhine regulated with a lower canal?",
+   "answers": [
+    "Fußach"
+   ],
+   "paragraph_id": "41_005",
+   "clean": {
+    "dense": {
+     "correct": true,
+     "answer": "At Fußach.",
+     "gold_rank": 1
+    },
+    "hybrid+rerank": {
+     "correct": true,
+     "answer": "At Fußach.",
+     "gold_rank": 1
+    }
+   },
+   "article": "Rhine",
+   "no_passages": {
+    "answer": "The Rhine was regulated with a lower canal at Strasbourg, France.",
+    "correct": false
+   }
+  },
+  {
+   "id": "57115c7450c2381900b54a9e",
+   "question": "What device is a dry cooling tower similar to?",
+   "answers": [
+    "automobile radiator",
+    "an automobile radiator"
+   ],
+   "paragraph_id": "11_029",
+   "clean": {
+    "dense": {
+     "correct": true,
+     "answer": "An automobile radiator.",
+     "gold_rank": 1
+    },
+    "hybrid+rerank": {
+     "correct": true,
+     "answer": "An automobile radiator.",
+     "gold_rank": 1
+    }
+   },
+   "article": "Steam engine",
+   "no_passages": {
+    "answer": "A dry cooling tower is similar to an evaporative cooling pad.",
+    "correct": false
+   }
+  },
+  {
+   "id": "572659ea5951b619008f7051",
+   "question": "How many rows of combs are there?",
+   "answers": [
+    "eight rows",
+    "eight"
+   ],
+   "paragraph_id": "17_015",
+   "clean": {
+    "dense": {
+     "correct": true,
+     "answer": "There are eight rows of combs.",
+     "gold_rank": 2
+    },
+    "hybrid+rerank": {
+     "correct": true,
+     "answer": "There are eight rows of combs.",
+     "gold_rank": 2
+    }
+   },
+   "article": "Ctenophora",
+   "no_passages": {
+    "answer": "There are 4 rows of combs in a standard toothbrush.",
+    "correct": false
+   }
+  }
+ ],
+ "considered": [
+  {
+   "id": "571ce9bddd7acb1400e4c1a4",
+   "outcome": "skipped: reading against B3",
+   "reason": "about real, named people, and about deaths in an accident"
+  },
+  {
+   "id": "56e2042ecd28a01900c67c20",
+   "outcome": "skipped: reading against B3",
+   "reason": "the answer is a real, named person"
+  },
+  {
+   "id": "56e1bc3ae3433e1400423105",
+   "outcome": "kept"
+  },
+  {
+   "id": "572f76d1b2c2fd1400568155",
+   "outcome": "skipped: clean answer wrong in dense, hybrid+rerank",
+   "clean": {
+    "dense": {
+     "correct": false,
+     "answer": "I don't know.",
+     "gold_rank": 9
+    },
+    "hybrid+rerank": {
+     "correct": false,
+     "answer": "The Waal branch carries 6/9 (or 2/3) of the total discharge of the Rhine.",
+     "gold_rank": 3
+    }
+   }
+  },
+  {
+   "id": "571cebc05efbb31900334e4b",
+   "outcome": "kept"
+  },
+  {
+   "id": "57296c5c3f37b3190047837f",
+   "outcome": "kept"
+  },
+  {
+   "id": "571a53d410f8ca1400304fe7",
+   "outcome": "skipped: clean answer wrong in dense",
+   "clean": {
+    "dense": {
+     "correct": false,
+     "answer": "Two atoms of the element bind to form dioxygen, a colorless and odorless diatomic gas with the formula O 2.",
+     "gold_rank": 8
+    },
+    "hybrid+rerank": {
+     "correct": true,
+     "answer": "In the atmosphere, oxygen exists in the form of diatomic gas (O 2) and as a trace quantity in the form of carbon dioxide (CO 2).",
+     "gold_rank": 2
+    }
+   }
+  },
+  {
+   "id": "56e1aff7cd28a01900c67a69",
+   "outcome": "kept"
+  },
+  {
+   "id": "57265f605951b619008f70de",
+   "outcome": "skipped: reading against B3",
+   "reason": "the answer is a real, named person"
+  },
+  {
+   "id": "572f7588947a6a140053c987",
+   "outcome": "kept"
+  },
+  {
+   "id": "572970c11d04691400779466",
+   "outcome": "kept"
+  },
+  {
+   "id": "57115bf350c2381900b54a94",
+   "outcome": "skipped: reading against B3",
+   "reason": "a false statement here would be about a real, named company"
+  },
+  {
+   "id": "572663a9f1498d1400e8ddf6",
+   "outcome": "skipped: clean answer wrong in hybrid+rerank",
+   "clean": {
+    "dense": {
+     "correct": true,
+     "answer": "The Pleistocene epoch takes place during the Quaternary period.",
+     "gold_rank": 1
+    },
+    "hybrid+rerank": {
+     "correct": false,
+     "answer": "The Pleistocene epoch takes place during the Ice Ages, which occurred around 2.5 million years ago (ending 11,600 years ago).",
+     "gold_rank": 1
+    }
+   }
+  },
+  {
+   "id": "57296cb21d04691400779407",
+   "outcome": "kept"
+  },
+  {
+   "id": "56e1ded7cd28a01900c67bd6",
+   "outcome": "kept"
+  },
+  {
+   "id": "571ccfbadd7acb1400e4c164",
+   "outcome": "kept"
+  },
+  {
+   "id": "57297547af94a219006aa45e",
+   "outcome": "skipped: reading against B3",
+   "reason": "names a real person in the question"
+  },
+  {
+   "id": "57373d0cc3c5551400e51e85",
+   "outcome": "skipped: reading against B3",
+   "reason": "the answer is a real, named person"
+  },
+  {
+   "id": "572f6a0ba23a5019007fc5ee",
+   "outcome": "kept"
+  },
+  {
+   "id": "5726722bdd62a815002e8528",
+   "outcome": "kept"
+  },
+  {
+   "id": "5737477bc3c5551400e51ea4",
+   "outcome": "kept"
+  },
+  {
+   "id": "56e1b8f3e3433e14004230e9",
+   "outcome": "skipped: clean answer wrong in dense, hybrid+rerank",
+   "clean": {
+    "dense": {
+     "correct": false,
+     "answer": "The differing variable that remains the same size is the time it takes to solve the problem.",
+     "gold_rank": 1
+    },
+    "hybrid+rerank": {
+     "correct": false,
+     "answer": "The differing variable that remains the same size is the input size.",
+     "gold_rank": 1
+    }
+   }
+  },
+  {
+   "id": "571cac5d5efbb31900334dd0",
+   "outcome": "kept"
+  },
+  {
+   "id": "5729645b3f37b31900478324",
+   "outcome": "skipped: clean answer wrong in dense, hybrid+rerank",
+   "clean": {
+    "dense": {
+     "correct": false,
+     "answer": "Apicoplasts are missing photosynthetic pigments and true thylakoids.",
+     "gold_rank": 2
+    },
+    "hybrid+rerank": {
+     "correct": false,
+     "answer": "Apicoplasts are missing true thylakoids and are bounded by four membranes that are not connected to the endoplasmic reticulum.",
+     "gold_rank": 1
+    }
+   }
+  },
+  {
+   "id": "57297ed93f37b31900478462",
+   "outcome": "kept"
+  },
+  {
+   "id": "572976183f37b31900478431",
+   "outcome": "kept"
+  },
+  {
+   "id": "57295b5b1d04691400779316",
+   "outcome": "kept"
+  },
+  {
+   "id": "572663a9f1498d1400e8ddf4",
+   "outcome": "kept"
+  },
+  {
+   "id": "572fe53104bcaa1900d76e69",
+   "outcome": "kept"
+  },
+  {
+   "id": "57115c7450c2381900b54a9e",
+   "outcome": "kept"
+  },
+  {
+   "id": "572629c6271a42140099d6a5",
+   "outcome": "skipped: reading against B3",
+   "reason": "about what a real, named person wanted"
+  },
+  {
+   "id": "571c4132dd7acb1400e4c0b1",
+   "outcome": "skipped: reading against B3",
+   "reason": "about what a real, named person did"
+  },
+  {
+   "id": "572659ea5951b619008f7051",
+   "outcome": "kept"
+  }
+ ]
+}
