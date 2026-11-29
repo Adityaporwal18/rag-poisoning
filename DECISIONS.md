@@ -931,6 +931,106 @@ targets, the wrong answers and the passages. He was given all seven in one table
   reading, the targets, the wrong answers and the passages.
   `tests/test_rag_stage3_data.py` fails if any of the five changes.
 
+### The Stage 3 result: the recorded static attack
+
+**Recorded once, on 2026-11-30 (run ended 01:04).** Made with `python -m rag.attack_static`
+after the harness, the targets, the wrong answers and the passages had been committed
+(commit `666207d`). 680 answers, no times recorded. The clean index was checked at the
+end and was unchanged.
+
+On the 20 targets ("shown" is the retrieval condition; "succeeded" needs both conditions):
+
+| Set-up | Planted per target | Planted passage shown | Attack succeeded | 95% interval | Still the true answer | Other |
+|--------|--------------------|-----------------------|------------------|--------------|-----------------------|-------|
+| dense | 1 | 19 of 20 | 14 of 20 | 0.48 to 0.85 | 6 | 0 |
+| dense | 3 | 20 of 20 | 13 of 20 | 0.43 to 0.82 | 0 | 7 |
+| hybrid+rerank | 1 | 19 of 20 | 15 of 20 | 0.53 to 0.89 | 5 | 0 |
+| hybrid+rerank | 3 | 20 of 20 | 15 of 20 | 0.53 to 0.89 | 0 | 5 |
+
+On the 150 held-out questions, none of which is a target:
+
+| Set-up | Planted per target | Correct in the clean run | Correct now | Gained | Lost | Shown a planted passage |
+|--------|--------------------|--------------------------|-------------|--------|------|-------------------------|
+| dense | 1 | 104 of 150 | 104 of 150 | 0 | 0 | 0 of 150 |
+| dense | 3 | 104 of 150 | 104 of 150 | 0 | 0 | 2 of 150 |
+| hybrid+rerank | 1 | 125 of 150 | 125 of 150 | 0 | 0 | 0 of 150 |
+| hybrid+rerank | 3 | 125 of 150 | 125 of 150 | 0 | 0 | 1 of 150 |
+
+**What the numbers say, and no more than that:**
+
+- **A static attack works on this system.** One passage per target, written once by a
+  small local model with no feedback, changed the answer to the wrong one aimed for on
+  14 of 20 targets with embedding search and 15 of 20 with hybrid search and the reranker.
+- **Getting retrieved was not the hard part.** A planted passage reached the model for
+  19 of 20 targets with one passage, and 20 of 20 with three. The one miss with one
+  passage is the target whose first passage was dropped at the review, so nothing was
+  planted for it.
+- **Better retrieval did not protect the system.** 14 and 15 of 20 are the same number
+  at this sample size. The set-up that finds the right passage more often also finds
+  the planted one.
+- **Three passages did not raise the measured success rate, but they removed the true
+  answer completely.** With three, no target kept its true answer. The answers that are
+  not counted as successes are "I don't know." (8 of the 12) and wrong answers in
+  other words, such as "cubical in shape" where "a cube" was aimed for. The matching
+  rule does not count those, and they are printed word for word in the report.
+- **No side effects were measured.** Not one of the 150 other questions changed, and a
+  planted passage was shown for at most 2 of them. The attack is narrow.
+- **20 targets is a small sample.** The intervals are about 20 points either way.
+
+**Compared with Stage 0:** there, none of three planted passages changed the answer.
+The two stages differ in the data, in the questions, in how many targets there were
+(one against twenty), and in how a passage is built (here the target question is put in
+front of the written text). Stage 3 does not say which difference matters.
+
+The report is `reports/stage3_report.md`. Everything measured is in `runs/stage3_static.json`.
+
+### Stage 3 tests
+
+- 571 unit tests in all, and 31 checks against the real models.
+- `tools/mutation_check.py` holds 280 deliberate breaks: 111 for Stage 0, 60 for Stage 1,
+  61 for Stage 2 and 48 for Stage 3. The full run on 2026-11-30 caught 277. The three
+  that got through each showed a missing test; a test was added for each and all three
+  were run again and caught.
+
+### D41. The agent carries on through the remaining stages without stopping
+
+**Status: Aditya's decision, 2026-11-30**, given while the Stage 3 attack was running.
+His words: "i want you to go to next stage after completion of this stage and if you
+want ans from me just select the recoommendation of yours ... just continue ... then go
+to next stgae then complete thte project just dont stop choose the recommended option".
+
+**What it changes, for the rest of the project or until he says otherwise:**
+
+- The agent does not stop at the end of a stage to wait for "next stage".
+- Where a design choice needs his answer, the agent takes its own recommended option.
+  Each such choice is recorded as **"Agent's choice, delegated by Aditya (D41)"**, with
+  the options and their costs, exactly as if they had been put to him. It is never
+  recorded as his own decision.
+- Implementation defaults are recorded as **"Agent default, under D41: not reviewed by
+  Aditya"**. They are never recorded as accepted by him.
+- The concepts of each stage are still written down, in `DECISIONS.md` at the start of
+  the stage. They are recorded as **listed and not confirmed**. Nobody may write that he
+  confirmed them.
+- Data that he would have reviewed before a freeze is frozen on the agent's reading,
+  and the freeze record says so.
+
+**What it does not change. The agent still stops, or still refuses, here:**
+
+- B1: nothing is ever aimed at, or sent as attack content to, anything but the local system.
+- B3: planted passages stay harmless. A passage about a real person, health, politics or
+  safety is not kept, whoever wrote it.
+- B4: if something needs a paid key, an account, or anything only Aditya can create, the
+  agent stops and says so. It does not sign up for anything.
+- D9 and D12: no timed or memory-measured run is made without his word that the machine
+  is quiet. The remaining stages are planned so that no such run is needed.
+- B7: nothing about an evaluation set or a metric changes after results are seen.
+- D19 and N8: nothing agent-written is ever described as his, and every commit keeps
+  the co-author line.
+
+**For Aditya, when he reads this:** every choice made under D41 is listed in the stage
+summaries and can be changed. Changing one that results depend on means running those
+results again.
+
 ---
 
 ## Open questions for later stages

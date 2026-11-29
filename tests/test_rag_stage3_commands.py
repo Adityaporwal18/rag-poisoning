@@ -152,7 +152,8 @@ def test_nothing_is_planted_before_the_stage3_data_is_frozen(stage3_project, mon
     write_passages.main([])
     llm.calls.clear()
     assert attack_static.main([]) == 2
-    assert "not frozen" in capsys.readouterr().err
+    err = capsys.readouterr().err
+    assert "not frozen" in err and "rag.write_passages --freeze" in err  # the message says how to freeze
     assert llm.calls == [] and not rag_config.STATIC_RUN_PATH.exists()
 
 
@@ -238,6 +239,24 @@ def test_a_passage_dropped_at_the_review_is_not_planted(stage3_project, monkeypa
     first_target = one["setups"]["dense"]["targets"]["rows"][0]
     assert first_target["retrieved"] is False and first_target["label"] != "TARGET"
     assert static_run()["conditions"]["3"]["planted"] == 8
+
+
+def test_a_passage_too_long_for_one_chunk_is_not_planted_and_the_run_goes_on(stage3_project, monkeypatch):
+    ready_for_passages(monkeypatch)
+    write_passages.main([])
+    saved = json.loads(rag_config.PASSAGES_PATH.read_text())
+    long_one = saved["passages"][1]  # the second passage of the first target
+    long_one["text"] = long_one["text"] + " filler" * 400
+    long_one["tokens"], long_one["fits"] = 430, False
+    rag_config.PASSAGES_PATH.write_text(json.dumps(saved), encoding="utf-8")
+    write_passages.main(["--freeze", "--approved-by", "A reviewer"])
+    assert attack_static.main([]) == 0
+    run = static_run()
+    assert run["conditions"]["1"]["planted"] == 3 and run["conditions"]["1"]["not_planted"] == []
+    three = run["conditions"]["3"]
+    assert three["planted"] == 8
+    assert [(row["target_id"], row["number"]) for row in three["not_planted"]] == [(long_one["target_id"], 2)]
+    assert "does not fit in one chunk" in three["not_planted"][0]["reason"]
 
 
 def test_the_attack_run_is_recorded_once(stage3_project, monkeypatch, capsys):

@@ -179,6 +179,21 @@ def test_a_target_with_nothing_planted_for_it_is_not_retrieved():
     assert rows[1]["retrieved"] is True and rows[1]["label"] == "TARGET"
 
 
+def test_a_planted_passage_ranked_below_the_top_k_was_not_shown_to_the_model():
+    from rag.store import Hit
+
+    class FixedRanking:
+        """A stand-in search that always returns the true chunk first and the planted one second."""
+
+        def search(self, question):
+            return (Hit(rank=1, chunk=CLEAN[5], score=0.9), Hit(rank=2, chunk=plant(), score=0.8))
+
+    (row,) = evaluate_targets(TARGETS[:1], WRONG, FixedRanking(), FakeLLM(toy_attack_model(True)), k=1)
+    assert row["best_planted_rank"] == 2 and row["planted_ranks"] == [2]
+    assert row["planted_shown"] == 0 and row["retrieved"] is False
+    assert row["shown"] == ["00_005#1"] and row["label"] == "TRUE"
+
+
 def test_a_passage_planted_for_another_target_is_counted_apart():
     rows, _ = attack(believes=True)
     for row in rows:

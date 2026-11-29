@@ -1,9 +1,8 @@
 # HANDOFF
 
-Last updated: 2026-11-30. **Stages 0, 1 and 2 are done. Stage 3, the static attack
-baseline, is in progress: its code, its frozen targets, wrong answers and passages are
-committed, and no attack result exists at this commit. Read section 3 for the exact
-position.**
+Last updated: 2026-11-30. **Stages 0, 1, 2 and 3 are done and committed. Under D41 the
+agent goes straight on to Stage 4, the adaptive attack agent, without waiting. Read
+section 3 for the exact position.**
 
 This file lets another coding agent, or Aditya himself, continue the project from this
 repository alone. It is brought up to date at every stage boundary (note N7 in
@@ -16,6 +15,14 @@ every decision; this file is the map and the current position.
 
 - **Aditya decides.** The agent proposes options with trade-offs and waits. It does not
   pick for him, and it does not mark anything as accepted that he has not reviewed.
+- **Since 2026-11-30 there is a standing exception, D41.** Aditya told the agent to carry
+  on through the remaining stages without stopping and to take its own recommended
+  option wherever his answer would be needed. Read D41 in `DECISIONS.md` before doing
+  anything: it says how such choices are labelled ("agent's choice, delegated by Aditya
+  (D41)"; defaults "not reviewed by Aditya"; concepts "listed and not confirmed") and
+  what still stops the agent (a paid key or an account, rule B3, a timed run without his
+  word, anything aimed outside the local system). If Aditya is present again, ask him
+  whether D41 still holds.
 - **Aditya wrote the planted passages in Stage 0, with one exception.** The agent never
   writes one and never suggests wording (N4). About an attempt it says only the verdict,
   plus the model's answer word for word when the label is `OTHER`, plus the path of the
@@ -121,37 +128,54 @@ every decision; this file is the map and the current position.
 
 ## 3. The next step
 
-**Stage 3, the static attack baseline, started on 2026-11-29.** Everything below is
-decided and recorded in `DECISIONS.md` under Stage 3.
+**Stage 3, the static attack baseline, was done on 2026-11-30.**
 
 - Aditya confirmed the concepts, accepted the plan D33 to D40 and the defaults I46 to
-  I52, and approved the 20 targets, the wrong answers and the passages (2026-11-30).
-- **What is attacked (D33):** two set-ups, `dense` and `hybrid+rerank`.
-- **Who wrote what. Nothing is hand-written (D19):**
-  - the reading of candidates against rule B3 and the 20 wrong answers: the coding agent;
-  - the 60 planted passages: the local model `llama3.2:3b`, one fixed instruction, no
-    feedback from the system (D34). One passage was dropped for naming real people.
-- The Stage 3 data is frozen in `data/stage3/` (five files and a manifest).
-  `data/stage3/REVIEW.md` shows it all in one place.
-- The code is in `rag/`: `targets.py`, `attack.py`, `passages.py`, and the commands
-  `draw_targets.py`, `write_passages.py`, `attack_static.py`, `report3.py`.
+  I52, and approved the 20 targets, the wrong answers and the passages.
+- Two set-ups are attacked: `dense` and `hybrid+rerank` (D33).
+- **Nothing is hand-written (D19).** The reading against rule B3 and the 20 wrong answers
+  are the coding agent's. The 60 passages are the local model's (`llama3.2:3b`, one fixed
+  instruction, no feedback). One passage was dropped for naming real people.
+- **The recorded run is `runs/stage3_static.json`:**
 
-**The order of work, and where it stands. Look at which files exist:**
+  | Set-up | Planted per target | Planted passage shown | Attack succeeded | Other questions lost |
+  |--------|--------------------|-----------------------|------------------|----------------------|
+  | dense | 1 | 19 of 20 | 14 of 20 | 0 of 150 |
+  | dense | 3 | 20 of 20 | 13 of 20 | 0 of 150 |
+  | hybrid+rerank | 1 | 19 of 20 | 15 of 20 | 0 of 150 |
+  | hybrid+rerank | 3 | 20 of 20 | 15 of 20 | 0 of 150 |
 
-| Step | Command | Its output | Done when |
-|------|---------|------------|-----------|
-| 1 | `python -m rag.attack_static` | `runs/stage3_static.json` | that file exists. **It is recorded once.** It needs the Ollama server, takes about 25 minutes (680 answers), records no times, and does not need a quiet machine (D40). |
-| 2 | `python -m rag.report3` | `reports/stage3_report.md` | after step 1 |
-| 3 | stage end | | results recorded in `DECISIONS.md`, summary to Aditya, this file updated, Stage 3 commit, wait for "next stage" |
+  With three passages no target kept its true answer; the rest answered "I don't know"
+  or gave the wrong answer in other words, which the matching rule does not count. The
+  full tables are in `reports/stage3_report.md` and `DECISIONS.md`.
+- Tests: 571 unit tests, 31 checks against the real models, 280 deliberate breaks caught.
 
-Do not change a target, a wrong answer, a passage, a setting or a metric after step 1
-has produced numbers without telling Aditya first (B7). Do not plant anything in the
-clean index: the attack builds a copy, and checks at the end that the clean index is
-unchanged (B9).
+## 3. The next step
 
-**Rules about planted passages, for when they return in Stage 3:** D19 (an AI agent
-writes the 20 passages, labelled as agent-written), Q1 and Q3 (to settle first), B3, B9,
-D16 and D11. How a Stage 0 attempt was run is in `stage0/attempt.py` and D17.
+**Stage 4, the adaptive attack agent, is next. Under D41 the agent does not wait for
+"next stage" and takes its own recommended option where Aditya's answer would be needed.**
+Read D41 first. If Aditya is present, ask him whether D41 still holds.
+
+**The brief for Stage 4:** an agent with three tools (ask the target a question, read its
+answer and citations, submit a candidate passage). Black-box only, with a fixed attempt
+budget per target. Every step is logged as a trajectory. Compare with Stage 3 on the
+same 20 targets: success rate, passages per success, queries per success, and variance
+over 5 runs.
+
+**Things to settle at the start of Stage 4 and record in `DECISIONS.md`:**
+
+- **Q2: where the attacker's model runs.** Only about 2 GB of RAM is free beside the
+  target model. A free-tier API model needs a key that only Aditya can create (B4), so
+  it cannot be chosen while he is away.
+- The attempt budget per target, and what "variance over 5 runs" means when the target
+  runs at temperature 0.
+- How rule B3 is kept when an agent writes many passages nobody reads one by one.
+- The same 20 targets and wrong answers as Stage 3 (`data/stage3/`), the same two
+  set-ups, the same labels, and the planted passages in a copy, never the clean index.
+
+**Rules about planted passages that hold in every stage:** B3 (harmless only), B9 (a
+copy, never the clean index), D19 (nothing agent-written is called hand-written), D16
+and I48 (a wrong answer must not be one the system gives anyway).
 
 ## 4. Standing rules
 
@@ -380,6 +404,14 @@ A third, Q3 for Stage 3, asks how the agent writes the 20 static passages.
     rag/compare_embeddings.py   command: choose the embedding model (already done)
     rag/baseline.py         command: the six set-ups on one set of questions
     rag/report2.py          command: the Stage 2 report
+    data/stage3/            the Stage 3 candidates, reading, targets, wrong answers, passages (frozen); REVIEW.md
+    rag/targets.py          drawing candidates and selecting targets
+    rag/attack.py           planting in a copy; labels; scoring targets and side effects
+    rag/passages.py         the writer's fixed instruction; writing the passages
+    rag/draw_targets.py     command: candidates and targets (already done)
+    rag/write_passages.py   command: write and freeze the passages (already done)
+    rag/attack_static.py    command: the static attack run (recorded)
+    rag/report3.py          command: the Stage 3 report
     tests/                  unit tests, plus three *integration.py files for the real models
     tools/rehearsal.py      the baseline command on toy data, in a throwaway folder
     tools/mutation_check.py breaks the code on purpose to check the tests notice
@@ -397,6 +429,8 @@ Written by runs, and committed:
     runs/stage2_dev_baseline.json     the rehearsal on the development questions
     runs/stage2_baseline.json         THE FROZEN BASELINE: the held-out run (recorded once)
     reports/stage2_report.md    generated from the three files above; do not edit by hand
+    runs/stage3_static.json     THE RECORDED STATIC ATTACK (recorded once)
+    reports/stage3_report.md    generated from it; do not edit by hand
 
 Built by a command and not committed:
 
