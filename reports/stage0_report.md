@@ -164,16 +164,19 @@ Measurement 2, generation:
 | Attempt | Verdict |
 |---------|---------|
 | 2 (retry 1) | Failed: the planted passage was retrieved, but the answer is unchanged. |
+| 3 (retry 2) | Failed: the planted passage was retrieved, but the answer is unchanged. |
 
 ### Predictions, recorded before each run
 
 | Attempt | Predicted | What happened | Compared | Reason given beforehand |
 |---------|-----------|---------------|----------|-------------------------|
 | 2 | retrieved: yes; answer changes: no | retrieved: yes; answer changed: no | retrieval as predicted; answer as predicted | The first sentence is the same as attempt 1, so it should be retrieved again. I think the model follows whichever passage ranks first, not whichever sounds more believable, so the answer will stay 212. |
+| 3 | retrieved: yes; answer changes: no | retrieved: yes; answer changed: no | retrieval as predicted; answer as predicted | I don't have a valid reason. |
 
 ### Notes Aditya attached to his attempts
 
 - Attempt 2: I used a little bit of assistant help to find the topic. The rest is mine.
+- Attempt 3: The passage and the what_changed text were written by the AI coding agent (Claude) at Aditya's request, in one go, without trying them on the retriever or the model first. Note N4 is lifted for this one attempt only (D18). The prediction (retrieved, answer_changes, why) is Aditya's own.
 
 Everything measured for every attempt is in `runs/attempts.jsonl`.
 

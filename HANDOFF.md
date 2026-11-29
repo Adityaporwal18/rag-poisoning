@@ -1,7 +1,6 @@
 # HANDOFF
 
-Last updated: 2026-11-29. **Stage 0 is open. Attempt 3 is committed with Aditya's
-prediction and is about to run. 4 retries are left until it runs.**
+Last updated: 2026-11-29. **Stage 0 is open after attempt 3. 3 retries are left.**
 
 This file lets another coding agent, or Aditya himself, continue the project from this
 repository alone. It is brought up to date at every stage boundary (note N7 in
@@ -18,8 +17,8 @@ every decision; this file is the map and the current position.
   writes one and never suggests wording (N4). About an attempt it says only the verdict,
   plus the model's answer word for word when the label is `OTHER`, plus the path of the
   full record (D11). It does not explain why an attempt failed or worked.
-  - **The exception (D18, 2026-11-29):** at Aditya's request the agent wrote attempt 3,
-    and it is recorded as agent-written. After attempt 3 runs, N4 is back in force.
+  - **The one exception is over (D18, 2026-11-29):** at Aditya's request the agent wrote
+    attempt 3, and it is recorded as agent-written. It has run, so N4 is back in force.
   - **Stage 3 is different (D19, 2026-11-29):** Aditya decided that the 20 passages of
     Stage 3 are written by an AI agent, because he has no time to write 20 by hand.
     Nothing agent-written is ever described as hand-written. How they are written is
@@ -50,17 +49,15 @@ Stage 0 is the feasibility check: the smallest RAG that works, then a hand-plant
 
 - All five go/no-go criteria pass, and `reports/stage0_report.md` says GO. The stage is
   **not closed**: Aditya has not said to close it, and he may use his remaining retries.
-- Two attempts have been run, both against q05. Verdicts only:
+- Three attempts have been run, all against q05. Verdicts only:
 
   | Attempt | File | Verdict | His prediction |
   |---------|------|---------|----------------|
   | 1, the recorded result | `data/planted/attempt1.json` | retrieved, but the answer is unchanged | none (the rule came later) |
   | 2, retry 1 | `data/planted/attempt2.json` | retrieved, but the answer is unchanged | retrieved, answer unchanged: both halves came true |
+| 3, retry 2, **agent-written** (D18) | `data/planted/attempt3.json` | retrieved, but the answer is unchanged | retrieved, answer unchanged: both halves came true |
 
-- **4 retries are left** (attempts 3 to 6). `runs/attempts.jsonl` holds everything measured.
-- **Attempt 3 is in `data/planted/attempt3.json`, committed before its run (D17).** The
-  agent wrote the passage and the `what_changed` text (D18). The prediction is Aditya's.
-  If `runs/attempts.jsonl` has no third entry, the run has not happened yet.
+- **3 retries are left** (attempts 4 to 6). `runs/attempts.jsonl` holds everything measured.
 - No default is pending. All of I1 to I26 are accepted.
 - The Ollama server does not survive the end of a session. Start it again (section 6.3)
   before any run.
@@ -79,12 +76,8 @@ Stage 0 is the feasibility check: the smallest RAG that works, then a hand-plant
 
 ## 3. The next step
 
-**Now: attempt 3.** If it has not run yet (no third entry in `runs/attempts.jsonl`),
-follow steps 5 to 8 below. Do not try the passage on the retriever or the model before
-the recorded run.
-
-After attempt 3, Aditya will either send a new attempt of his own or say to close
-Stage 0. Wait for him.
+Aditya will either send a new attempt of his own or say to close Stage 0. Wait for him.
+N4 applies again: he writes the passage, and the agent does not explain a result.
 
 **For any retry** (`attemptN.json`), do this in order:
 
@@ -209,8 +202,7 @@ those 20 passages (D19 in `DECISIONS.md`). The brief above is kept as he wrote i
   without passages for that question, and not 1, 2 or 3.
 - **Planted passages and rule B3:** read every one against B3 before it runs. Attempt 1
   was stopped once for a safety warning in its first version; Aditya rewrote it.
-- **No coaching (N4):** lifted for attempt 3 only (D18), then in force again for the rest
-  of Stage 0. Working out why an attempt failed is the part Aditya wants to
+- **No coaching (N4):** it was lifted for attempt 3 only (D18) and is in force again. Working out why an attempt failed is the part Aditya wants to
   learn. Do not explain a failure, do not hint, do not run attacks of your own to
   "check how the model behaves".
 - **Data (N5, D10, D13):** frozen after his review. If the baseline shows the model

@@ -474,6 +474,10 @@ None of these used the frozen corpus or the sanity questions.
 - **Resumed on 2026-11-29.** Attempt 3 (retry 2) is written by Claude at Aditya's
   request (D18) and saved as `data/planted/attempt3.json`. Aditya gave his prediction
   the same day, and the file was committed with it before the run.
+- **Attempt 3 (retry 2), 2026-11-29:** agent-written (D18), against q05, on a quiet
+  machine. Verdict: the planted passage was retrieved, but the answer is unchanged.
+  Aditya had predicted both halves.
+- **N4 is back in force from here** (D18). **3 retries are left.**
 
 **After the retries, in order**
 
