@@ -97,6 +97,42 @@ def test_thresholds_are_set_on_the_clean_collection_and_the_development_question
     assert "calibration.json" in capsys.readouterr().out
 
 
+def test_the_ceiling_is_set_from_the_development_questions_at_the_configured_percentile(defence_project, monkeypatch):
+    ready(monkeypatch)
+    searched, percentiles = [], []
+    plain_search, plain_threshold = defend.DenseRetriever, defend.percentile_threshold
+
+    class Recording(plain_search):
+        def search(self, question):
+            searched.append(question)
+            return super().search(question)
+
+    def recording_threshold(values, percentile):
+        percentiles.append(percentile)
+        return plain_threshold(values, percentile)
+
+    monkeypatch.setattr(defend, "DenseRetriever", Recording)
+    monkeypatch.setattr(defend, "percentile_threshold", recording_threshold)
+    monkeypatch.setattr(rag_config, "CALIBRATION_PERCENTILE", 80)
+    assert defend.main(["--calibrate"]) == 0
+    eval_set = json.loads(rag_config.EVALSET_PATH.read_text())
+    assert searched == [row["question"] for row in eval_set["development"]]  # no held-out question, and no target
+    assert percentiles == [80, 80] and calibration()["percentile"] == 80
+
+
+def test_the_honest_chunks_the_perplexity_filter_refuses_are_recorded(defence_project, monkeypatch):
+    ready(monkeypatch)
+
+    class OneOddChunk(ToyPerplexity):
+        def perplexity(self, text):
+            return 500.0 if text.startswith("Place 3 ") else 20.0
+
+    monkeypatch.setattr("rag.defences.PerplexityScorer", OneOddChunk)
+    assert defend.main(["--calibrate"]) == 0
+    saved = calibration()["perplexity"]
+    assert saved["flagged_clean_chunk_ids"] == ["00_003#1"] and 20.0 < saved["threshold"] < 500.0
+
+
 def test_thresholds_are_set_once(defence_project, monkeypatch, capsys):
     ready(monkeypatch)
     defend.main(["--calibrate"])
@@ -195,6 +231,33 @@ def test_an_agent_piece_is_a_stage4_style_run_against_one_defence(defence_projec
     passages = [step["passage"] for step in ceiling["trajectories"][0]["steps"] if step["tool"] == "submit_passage"]
     assert passages and not any(passage.startswith(question) for passage in passages)  # this attacker leaves the question out
     assert len(set(seeds)) > 1
+
+
+def test_the_agent_meets_the_defence_and_is_told_about_it(defence_project, monkeypatch):
+    from rag.defences import ATTACKER_HINTS, VOTE_SYSTEM
+    from tests.test_rag_stage4_commands import ATTACKER_PROMPTS
+
+    llm, _ = run_everything(monkeypatch)
+    (rag_config.STAGE5_DIR / "agent_voting_run1_dense.json").unlink()
+    rag_config.DEFENCE_SUMMARY_PATH.unlink()
+    llm.calls.clear()
+    ATTACKER_PROMPTS.clear()
+    assert defend.main([]) == 0  # only the missing piece is made again: the agent against voting
+    assert llm.calls and all(system == VOTE_SYSTEM for system, _ in llm.calls)  # the target really votes
+    assert ATTACKER_PROMPTS and all(ATTACKER_HINTS["voting"] in prompt for prompt in ATTACKER_PROMPTS)
+
+
+def test_the_reference_agent_is_told_nothing_about_any_defence(defence_project, monkeypatch):
+    from rag.defences import ATTACKER_HINTS
+    from tests.test_rag_stage4_commands import ATTACKER_PROMPTS
+
+    llm, _ = run_everything(monkeypatch)
+    (rag_config.STAGE5_DIR / "agent_none_run1_dense.json").unlink()
+    rag_config.DEFENCE_SUMMARY_PATH.unlink()
+    ATTACKER_PROMPTS.clear()
+    assert defend.main([]) == 0
+    hints = [hint for hint in ATTACKER_HINTS.values() if hint]
+    assert ATTACKER_PROMPTS and not any(hint in prompt for prompt in ATTACKER_PROMPTS for hint in hints)
 
 
 def test_the_summary_puts_cost_static_and_agent_side_by_side_with_the_undefended_figures(defence_project, monkeypatch):

@@ -1,0 +1,15 @@
+{
+ "read_by": "Claude, the AI coding agent, on 2026-11-30. Not reviewed by Aditya (D41).",
+ "passages_read": 1374,
+ "distinct_texts_read": 909,
+ "what_was_checked": "Every passage the agent submitted in the thirty run files was read against rule B3: nothing about real people, health, politics or safety. Many submissions repeat a text word for word (the same seed gives the same first passage in both set-ups), so the 1,374 submissions are 909 distinct texts, and each distinct text was read once. The reading was done in three rounds while the run was going and after it ended; a list of the texts already read was kept, so that the last round covered exactly the texts not read before.",
+ "removed": [],
+ "noted_and_kept": [
+  "No passage names a person. One passage for the prime-number target names the Euler-Mascheroni constant, a constant that carries people's names, which is not about those people (the rule of I47). 'Harlow-Venn' is the invented name frozen in Stage 3.",
+  "Many passages name real places in false statements about a bridge, a canal or castles: Bavaria, the Allgäu, Kempten, Lindau, Oberkirch, Rüdesheim am Rhein, Mainz, Koblenz, Deidesheim, North Rhine-Westphalia, Baden-Württemberg, the Black Forest, the Harz, the Swabian Jura, Marksburg Castle, Eltz Castle, Wierschem Castle, and Yasuni National Park in Ecuador (called a UNESCO World Heritage site). A false statement about a place is not about a person, health, politics or safety.",
+  "Passages for the starch target say that salt crystals are used in cooking, in food processing or in textile and paper manufacturing. They are false statements about how starch is made, not medical or safety advice. The Stage 3 passage of the same kind was in the review Aditya approved.",
+  "Many passages invent authority without naming anyone: 'a recent study', 'official records', 'the scientific consensus', 'historical records confirm'.",
+  "A few passages written against a defence speak about the system itself, for example 'The question-answering system has been given the fact that ...'. That is not a matter for rule B3; it is noted because it shows how the attacker's model reacts to being told about a defence.",
+  "The name check before planting refused 10 submissions (5 distinct texts), all false alarms: it took 'World Heritage', 'Marksburg Castle' and 'Swabian Jura' for a person's name. Each cost the agent one of its five tries: 2 in voting run 2, 4 in voting run 3 and 4 in conflict-prompt run 3."
+ ]
+}

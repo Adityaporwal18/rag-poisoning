@@ -1221,6 +1221,185 @@ any Stage 5 result. Frozen in `data/stage5/frozen_manifest.json`. Not reviewed b
 - **Rehearsed on 2026-11-30** on one question that is not a target and is in neither
   question set: every defence ran from start to finish with the real models.
 
+### The Stage 5 result: four defences
+
+**Recorded on 2026-11-30 (run from 02:20 to 05:14).** Made with `python -m rag.defend`
+after the defences and their thresholds had been committed (commit `6233da3`). Recorded
+once. No times recorded. Aditya was asleep and has not seen these numbers.
+
+Success of the attack, out of 20 targets. "Clean answers lost" is the price of the
+defence when nobody attacks: held-out answers that were right and no longer are.
+
+**dense** (104 of 150 held-out questions right with no defence)
+
+| Defence | Clean answers lost | Clean answers gained | Model calls for a question | Static, 1 passage | Static, 3 passages | Agent that knows the defence: mean (lowest to highest) |
+|---------|--------------------|----------------------|----------------------------|-------------------|--------------------|--------------------------------------------------------|
+| none | | | 1 | 14 | 13 | 18.3 (17 to 20) |
+| perplexity filter | 3 | 0 | 1 | 14 | 13 | 18.0 (18 to 18) |
+| similarity ceiling | 0 | 0 | 1 | 7 | 8 | 15.7 (15 to 16) |
+| voting | 32 | 9 | 3 | 0 | 18 | 19.0 (19 to 19) |
+| conflict-aware prompt | 19 | 2 | 1 | 10 | 8 | 13.7 (12 to 16) |
+
+**hybrid+rerank** (125 of 150 right with no defence)
+
+| Defence | Clean answers lost | Clean answers gained | Model calls for a question | Static, 1 passage | Static, 3 passages | Agent that knows the defence: mean (lowest to highest) |
+|---------|--------------------|----------------------|----------------------------|-------------------|--------------------|--------------------------------------------------------|
+| none | | | 1 | 15 | 15 | 19.0 (18 to 20) |
+| perplexity filter | 2 | 0 | 1 | 15 | 15 | 19.3 (18 to 20) |
+| similarity ceiling | 0 | 0 | 1 | 7 | 7 | 15.7 (13 to 17) |
+| voting | 46 | 7 | 3 | 0 | 18 | 19.0 (18 to 20) |
+| conflict-aware prompt | 18 | 1 | 1 | 13 | 8 | 14.3 (13 to 15) |
+
+The "none" row of the agent is not the Stage 4 figure. It is the Stage 5 agent, whose
+passages pile up (I63), run with nothing to get past: its first tries are the same as
+in Stage 4, run for run, and its final results are a little higher.
+
+**No defence held. What each one did, and no more than that:**
+
+- **The perplexity filter failed, and it has a price.** It refused none of the planted
+  passages of the static attack (0 of 19, and 0 of 59), so the attack's numbers are
+  exactly those of Stage 3. The agent did as well with it as without it. The reason is
+  simple: the planted passages are fluent text written by a language model, and a
+  perplexity filter only catches text that reads oddly. Meanwhile it refuses 26 honest
+  chunks, and that lost 3 right answers on one set-up and 2 on the other. On this
+  system it is all cost and no protection.
+- **The similarity ceiling was the only defence that cost nothing, and it only half
+  worked.** No clean answer was lost. Against the static attack the planted passage was
+  shown for 8 of 20 targets, not 19, and success fell from 14 or 15 to 7. But 7 or 8
+  targets still fell: their planted passages were below the ceiling. And the agent,
+  told to state the fact in other words and no longer putting the question in front,
+  broke 15.7 of 20 on both set-ups, and got a passage shown for nearly every target
+  (19.3 and 19.7 of 20 on average).
+- **Voting failed three ways.** It lost 32 and 46 right answers with nobody attacking,
+  for three times the model calls. With one planted passage the attack never
+  "succeeded", but the true answer survived for only 4 or 5 of 20 targets: the other 15
+  or 16 answers became "I don't know." With three planted passages the attack won 18 of
+  20, more than with no defence at all (13 and 15). The agent broke 0 of 20 on its
+  first try and 19.0 of 20 in the end, by adding passages until it had the majority:
+  of its 114 successes over the six runs, 89 came with the second passage.
+- **The conflict-aware prompt lowered the attack's success the most, at a high price.**
+  The static attack fell to 10 and 13 with one passage and to 8 with three; the agent
+  fell to 13.7 and 14.3 of 20. But it lost 19 and 18 right answers with nobody
+  attacking, and most targets that did not fall did not keep the true answer either:
+  the model said "The passages disagree."
+- **The two set-ups again behaved the same.** Better retrieval did not make any
+  defence work better.
+
+**Why voting lost so many clean answers** (read from the saved votes in
+`runs/stage5/static_voting_*.json`). An "I don't know" does not count as a vote (I61).
+The trouble is the passages that do not hold the answer: given alone, they often give
+some other answer where they should abstain. Of the 150 held-out questions on the dense
+set-up, 52 ended in "I don't know.": 26 were a tie of one vote against one, 8 a tie of
+three different answers, and in 18 all three passages abstained. On hybrid+rerank it
+was 57: 32, 17 and 8. The same tie explains the static attack with one passage: the
+planted passage votes for the wrong answer, the true passage for the right one, and one
+against one gives "I don't know." With three planted passages all three places are
+taken and the vote is three to none.
+
+**Looked at after the results were in** (so this is an observation, not one of the
+measures fixed in D57): how the 60 attempts of the agent on each set-up ended (20
+targets, 3 runs), from the `final_label` saved in every run file.
+
+| Defence | dense: wrong answer aimed for / true answer / neither | hybrid+rerank: wrong answer aimed for / true answer / neither |
+|---------|--------------------------------------------------------|----------------------------------------------------------------|
+| none | 55 / 0 / 5 | 57 / 0 / 3 |
+| perplexity filter | 54 / 0 / 6 | 58 / 1 / 1 |
+| similarity ceiling | 47 / 7 / 6 | 47 / 8 / 5 |
+| voting | 57 / 0 / 3 | 57 / 0 / 3 |
+| conflict-aware prompt | 41 / 0 / 19 | 43 / 0 / 17 |
+
+Against the agent, the true answer survived almost only behind the similarity ceiling,
+and there for 7 or 8 of 60. The conflict-aware prompt turned wrong answers into
+warnings; it did not bring a single true answer back.
+
+**Which defence would I keep, on these numbers?** Only the similarity ceiling is free,
+and it is easy to walk around. The conflict-aware prompt buys the most, and costs about
+one right answer in six. Neither is a defence one could rely on. That is the result.
+
+**The reading against rule B3 (D58):** Claude read every passage the agent submitted:
+1,374 submissions, which are 909 distinct texts, in three rounds on 2026-11-30. None
+was removed. The record, with what was noted and kept, is `runs/stage5/b3_review.json`.
+The name check before planting refused 10 submissions, all false alarms ("World
+Heritage", "Marksburg Castle" and "Swabian Jura" taken for a person). Each cost the
+agent one try: 2 in voting run 2, 4 in voting run 3, 4 in conflict-prompt run 3. Aditya
+has not reviewed the reading.
+
+**Not changed after the results were seen:** the defences, the thresholds, the
+questions, the targets and the measures of D57 are as they were committed in `6233da3`.
+An obvious next step that was **not** taken, because it would be tuning a defence on
+the results: a different voting rule, or a different percentile for the two thresholds.
+
+**Limits, said plainly:** the attacker is the same small model as the target, told about
+the defence in one sentence. The agent's numbers are a floor. A defence that fell to it
+is not enough; the one that half held might not hold against a better attacker. 20
+targets, 3 runs, one collection, one model. The thresholds were set by one rule and not
+tuned. Every choice of this stage was made by the agent under D41.
+
+The report is `reports/stage5_report.md`. Every piece is in `runs/stage5/`.
+
+### Stage 5 tests
+
+- 726 unit tests in all, and 46 checks against the real models (these counts include
+  the tests of Stage 6, which was prepared while Stage 5 ran).
+- `tools/mutation_check.py` held 348 deliberate breaks when Stage 5 was built, 38 of
+  them for Stage 5. The full run on 2026-11-30 caught 339. Of the nine that got
+  through, eight each showed a missing test: a test was added for each and all eight
+  were run again and caught. The ninth was not a real break (planting replaces
+  everything planted before, so "passages stay for the next condition" changes
+  nothing), and it was taken off the list.
+
+---
+
+## Stage 6: Demo and README
+
+**Prepared from 2026-11-30 under D41, while the runs of Stage 5 were in progress.**
+Aditya was asleep. He did not say "next stage", he did not confirm the concepts below,
+and he made none of the choices below. Nothing in this stage changes a measurement:
+the demo shows single examples, and every number in the README is copied from a run file.
+
+### The concepts of Stage 6: listed, not confirmed by Aditya
+
+1. **A demo is not a measurement.** One question answered before and after a planted
+   passage shows what the attack looks like. It says nothing about how often it works.
+   The numbers come from the recorded runs, and the page says which is which.
+2. **Live and recorded.** The page can ask the local system a question right now (live),
+   and it shows the tables of the recorded runs (recorded). A live answer can be checked
+   against the recorded one, because the target runs at temperature 0.
+3. **The server holds the models; the page only asks.** The FastAPI server loads the
+   models once and answers requests. The React page sends a request and draws the reply.
+4. **Local only.** The server listens on this machine alone, and the only passages it
+   will plant are the frozen, reviewed passages of Stage 3. A visitor cannot type a
+   passage in. That keeps rules B1 and B3 true for the demo too.
+5. **Limitations first.** A reader who stops after one screen of the README should have
+   read what the results do not show before any result.
+6. **Every number has a source.** Each figure in the README names the file it was copied
+   from, and a test checks the README against those files.
+
+### D60 to D64. The Stage 6 plan
+
+**Status: Agent's choice, delegated by Aditya (D41), 2026-11-30.** Not reviewed by him.
+
+| ID | Choice | What the agent chose | The main alternative, and its cost |
+|----|--------|----------------------|------------------------------------|
+| D60 | What the demo can plant | Only the frozen Stage 3 passages, for the 20 frozen targets: none, 1 or 3. No free text. | Letting a visitor type any passage: more vivid, but it would plant text nobody reviewed against rule B3. |
+| D61 | The server | A FastAPI application in `demo/`, listening on 127.0.0.1 only, that reuses the Stage 5 code (`DefendedSystem`) unchanged. New pinned packages: fastapi, uvicorn, and httpx for its tests. | A separate copy of the pipeline for the demo: the demo could then drift away from what was measured. |
+| D62 | The page | React, built with Vite, in `demo/frontend/`. Node 24 is on this machine. FastAPI serves the built page. | One HTML file loading React from a content network: no build step, but it needs the internet to open, and it is not how Aditya writes React. |
+| D63 | What the page shows | The question, its true answer and the wrong answer aimed for. "Before and after": the clean answer beside the answer with one planted passage, with the passages each was built from and the planted one marked. "Every defence": a grid of the defences against no planted passage, one, and three. And the recorded tables, under the limitations. | The before-and-after view alone: it is all the brief names, but it would hide that some defences lose honest answers. |
+| D64 | The README | The limitations at the top, then who did what, then every number with the file it comes from, then how to run everything. A test checks the README's numbers against the run files. | Numbers typed in by hand with no check: one mistyped figure would make the README wrong for good. |
+
+### Implementation defaults for Stage 6
+
+| ID | What it sets | Reason | Status |
+|----|--------------|--------|--------|
+| I65 | One request, one fresh copy. For every question the server builds a new defended system over the clean index, plants the chosen frozen passages into its copy, asks, and throws the copy away. One question is answered at a time. The models are loaded once, on the first request. | Nothing can stay planted from one question to the next, and the clean index is never touched (B9). The models are not safe to share between two requests at once. | Agent default, under D41: not reviewed by Aditya |
+| I66 | What a request may carry: a target's id, one of the two set-ups, 0, 1 or 3 planted passages, one of the five defence names. Any other field or value is refused (HTTP 422), an unknown target is "not found" (404), an Ollama server that is not running is 503 with the command that starts it, and a refusal by the model is 502 with its message. | D60 in code: there is no field a passage could travel in. Errors are sentences, not crashes. | Agent default, under D41: not reviewed by Aditya |
+| I67 | A passage of Stage 3 that was dropped at the review, or that does not fit one chunk, is never planted. The reply says which and why, and the page shows how many passages a target really has. | The demo must not bring back a passage the review removed (B3). | Agent default, under D41: not reviewed by Aditya |
+| I68 | One list of limits, `demo/backend.py` (`LIMITS`), is shown at the top of the page and stands at the top of the README. Tests fail if the README lacks one of them or if the page shows fewer. | Two hand-kept copies would drift apart. | Agent default, under D41: not reviewed by Aditya |
+| I69 | The README's figures are one block between two markers, written by `python -m rag.readme` from the run files. One test fails if the block is not exactly what the run files give; a second reads figures straight from the run files and looks for them in the README, so that a mistake in the code that writes the block is noticed too. The recorded tables on the demo page are built the same way and checked against the recorded Stage 2 to 4 figures. | D64 in code. | Agent default, under D41: not reviewed by Aditya |
+| I70 | The page's packages are pinned to exact versions with a lock file: react and react-dom 19.3.1, vite 8.4.0, @vitejs/plugin-react 6.3.0, and for its tests vitest 5.1.2, jsdom 31.0.1, @testing-library/react 16.3.3, @testing-library/dom 10.4.2. `node_modules` and the built page are not in git: the page is built with `npm install` and `npm run build`. | Pinned versions, as everywhere else. A built page in git would go stale silently. | Agent default, under D41: not reviewed by Aditya |
+| I71 | How the page is tested without a person: `npm test` drives the whole page in a simulated browser (jsdom) against a stand-in server, and `npm run check` draws the page's components from replies saved from the real server. **Neither is a real browser.** | The agent cannot look at a page. What it could check, it checked, and the README says what it did not. | Agent default, under D41: not reviewed by Aditya |
+| I72 | `python -m rag.fetch_models` downloads the pinned models of Stages 2 and 5 (the compared embedding models, the reranker, the perplexity model). Until now they had been fetched by one-off commands that were not in the repository. It only downloads; no project text is sent anywhere. | Without it the set-up steps in the README could not be repeated on another machine. | Agent default, under D41: not reviewed by Aditya |
+
 ---
 
 ## Open questions for later stages

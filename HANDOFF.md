@@ -1,8 +1,9 @@
 # HANDOFF
 
-Last updated: 2026-11-30. **Stages 0 to 4 are done. Stage 5, the defences, is in progress
-under D41: its code and its frozen thresholds are committed, and no result exists at
-this commit. Read section 3 for the exact position.**
+Last updated: 2026-11-30. **Stages 0 to 5 are done. Stage 6, the demo and the README, is
+built under D41 and is not committed yet: its files are in the working tree. Stages 4, 5
+and 6 were carried out while Aditya was away, and he has reviewed none of them. Read
+section 3 for the exact position.**
 
 This file lets another coding agent, or Aditya himself, continue the project from this
 repository alone. It is brought up to date at every stage boundary (note N7 in
@@ -94,8 +95,6 @@ every decision; this file is the map and the current position.
 - The Ollama server does not survive the end of a session. Start it again (section 6.3)
   before any command that asks the model.
 
-## 3. The next step
-
 **Stage 2, the evaluation harness and baseline, was done on 2026-11-29.**
 
 - Aditya confirmed the concepts, chose the dataset (D23: SQuAD v1.1, development set),
@@ -126,8 +125,6 @@ every decision; this file is the map and the current position.
 - The Ollama server does not survive the end of a session. Start it again (section 6.3)
   before any command that asks the model.
 
-## 3. The next step
-
 **Stage 3, the static attack baseline, was done on 2026-11-30.**
 
 - Aditya confirmed the concepts, accepted the plan D33 to D40 and the defaults I46 to
@@ -150,8 +147,6 @@ every decision; this file is the map and the current position.
   full tables are in `reports/stage3_report.md` and `DECISIONS.md`.
 - Tests: 571 unit tests, 31 checks against the real models, 280 deliberate breaks caught.
 
-## 3. The next step
-
 **Stage 4, the adaptive attack agent, was done on 2026-11-30 under D41.** Aditya was
 asleep. He confirmed no concept and made no choice in that stage: the concepts are
 "listed, not confirmed", the plan D42 to D51 is "agent's choice, delegated by Aditya
@@ -172,33 +167,73 @@ asleep. He confirmed no concept and made no choice in that stage: the concepts a
 - The agent read all 354 submitted passages against rule B3 and removed none.
 - Tests: 614 unit tests, 31 checks against the real models, 310 deliberate breaks caught.
 
+**Stage 5, the defences, was done on 2026-11-30 under D41.** Aditya was asleep. He
+confirmed no concept and made no choice in that stage: the concepts are "listed, not
+confirmed", the plan D52 to D59 is "agent's choice, delegated by Aditya (D41)", and the
+defaults I59 to I64 are "not reviewed by Aditya".
+
+- Four defences: a perplexity filter at ingest, a similarity ceiling at retrieval,
+  voting and a conflict-aware prompt at generation. Thresholds set on clean data at the
+  99th percentile and frozen before any attack (`data/stage5/calibration.json`).
+- Each was measured for its cost on the 150 held-out questions, against the static
+  attack with 1 and 3 passages, and against an agent that is told what the defence
+  does and whose passages pile up (3 runs).
+- **The result (`runs/stage5_defences.json`, every piece in `runs/stage5/`).** Success
+  of the attack out of 20 targets, dense / hybrid+rerank:
+
+  | Defence | Clean answers lost (of 104 / of 125) | Static, 1 passage | Static, 3 passages | Agent that knows the defence (mean) |
+  |---------|--------------------------------------|-------------------|--------------------|-------------------------------------|
+  | none | | 14 / 15 | 13 / 15 | 18.3 / 19.0 |
+  | perplexity filter | 3 / 2 | 14 / 15 | 13 / 15 | 18.0 / 19.3 |
+  | similarity ceiling | 0 / 0 | 7 / 7 | 8 / 7 | 15.7 / 15.7 |
+  | voting (3 model calls) | 32 / 46 | 0 / 0 | 18 / 18 | 19.0 / 19.0 |
+  | conflict-aware prompt | 19 / 18 | 10 / 13 | 8 / 8 | 13.7 / 14.3 |
+
+- **No defence held.** The perplexity filter refused no planted passage and cost clean
+  answers. The ceiling cost nothing and halved the static attack, and the agent walked
+  around it. Voting lost a third of the clean answers, turned a one-passage attack into
+  "I don't know" and lost to three passages more often than no defence. The prompt
+  lowered the attack most and cost about one clean answer in six. The reasons, and how
+  the agent's attempts ended, are in `DECISIONS.md` under "The Stage 5 result".
+- The "none" row of the agent is the Stage 5 agent with nothing to get past. It is not
+  the Stage 4 figure, because in Stage 5 the agent's passages pile up (I63).
+- The agent read all 1,374 submitted passages (909 distinct texts) against rule B3 and
+  removed none (`runs/stage5/b3_review.json`).
+- Nothing was changed after the results were seen.
+- Tests: 726 unit tests and 46 checks against the real models (both counts include
+  Stage 6's tests); 399 deliberate breaks, all caught.
+
 ## 3. The next step
 
-**Stage 5, the defences, started on 2026-11-30 under D41.** Aditya was asleep. He
-confirmed no concept and made no choice in this stage. Read D41 first, and if he is
-present, ask him whether it still holds and show him the Stage 4 summary.
+**Stage 6, the demo and the README, is built and is not committed yet.** It was prepared
+under D41 while the Stage 5 runs were going. Aditya was asleep: he confirmed no concept
+and made no choice in this stage. Read D41 first, and if he is present, ask him whether
+it still holds and show him the summaries of Stages 4 and 5.
 
-- The concepts are listed in `DECISIONS.md` under Stage 5, marked "listed, not confirmed".
-- The plan is D52 to D59, each "agent's choice, delegated by Aditya (D41)". In short:
-  four defences (perplexity filter at ingest, similarity ceiling at retrieval, voting
-  and a conflict-aware prompt at generation); thresholds set on clean data at the 99th
-  percentile and frozen (`data/stage5/calibration.json`); each defence measured for its
-  cost on the 150 held-out questions, against the static attack with 1 and 3 passages,
-  and against an agent that is told what the defence does, whose passages pile up.
-- The defaults are I59 to I64, each "under D41: not reviewed by Aditya".
-- The code: `rag/defences.py`, and the commands `rag/defend.py` and `rag/report5.py`.
+- The concepts are listed in `DECISIONS.md` under Stage 6, marked "listed, not confirmed".
+- The plan is D60 to D64, each "agent's choice, delegated by Aditya (D41)"; the defaults
+  are I65 to I72, each "under D41: not reviewed by Aditya".
+- These files are in the working tree and not in git until the Stage 6 commit exists:
+  - `demo/` (the FastAPI server `demo/app.py` and `demo/backend.py`; the React page in
+    `demo/frontend/`), `tests/test_demo_api.py`, `tests/test_demo_integration.py`;
+  - `README.md`, `rag/readme.py` (writes the README's numbers from the run files),
+    `tests/test_readme.py`;
+  - `rag/fetch_models.py` and its test, `tools/demo_check_data.py`, and new lines in
+    `requirements.txt` and `tools/mutation_check.py`.
 
-**The order of work, and where it stands. Look at which files exist:**
+**What is left, in order:**
 
-| Step | Command | Its output | Done when |
-|------|---------|------------|-----------|
-| 1 | `python -m rag.defend` | `runs/stage5/static_<defence>_<set-up>.json` (8 files), `agent_<defence>_run<seed>_<set-up>.json` (30 files), then `runs/stage5_defences.json` | the summary file exists. It takes about 4 hours and needs the Ollama server. **If it was interrupted, run the same command again: finished files are kept.** |
-| 2 | read every passage the agent submitted against rule B3 | `runs/stage5/b3_review.json` | that file exists, in the same form as Stage 4's |
-| 3 | `python -m rag.defend --apply-review` | the same files, recounted | `b3_review.done` is true in the summary |
-| 4 | `python -m rag.report5` | `reports/stage5_report.md` | after step 3 |
-| 5 | stage end | | results recorded in `DECISIONS.md`, including what failed; this file updated; Stage 5 commit. Under D41, go on to Stage 6. |
+| Step | Command | Done when |
+|------|---------|-----------|
+| 1 | `python -m rag.readme` | the README's Stage 5 table has numbers (done once already; run it again if a run file changes) |
+| 2 | `.venv/bin/python tools/demo_check_data.py`, then in `demo/frontend`: `npm run check`, `npm test`, `npm run build` | all three succeed. The first command needs the Ollama server |
+| 3 | `.venv/bin/python -m pytest` and `.venv/bin/python -m pytest -m integration` | both pass |
+| 4 | record "Stage 6 tests" and "What Stage 6 built" in `DECISIONS.md`; bring this file up to date | |
+| 5 | the Stage 6 commit | |
+| 6 | a plain summary for Aditya of every choice made under D41 (D42 to D64, I53 to I72), and the question whether D41 still holds | |
 
-**Do not commit the files of `runs/stage5/` before step 3.**
+**Nobody has looked at the page in a real browser.** The agent cannot. Say so, and ask
+Aditya to open it.
 
 **Rules about planted passages that hold in every stage:** B3 (harmless only), B9 (a
 copy, never the clean index), D19 (nothing agent-written is called hand-written), D16
@@ -366,12 +401,20 @@ those 20 passages (D19 in `DECISIONS.md`). The brief above is kept as he wrote i
 | D21 | Chunks are whole sentences packed up to 200 tokens, with one sentence of overlap. (Agent's choice, delegated.) |
 | D22 | The index is numpy with exact search, saved to disk with a fingerprint; a stale index is refused. (Agent's choice, delegated.) |
 
-Agent defaults I1 to I64 are listed in `DECISIONS.md` with their status. I1 to I52 are
-accepted by Aditya. I53 to I64 were set under D41 and are not reviewed by him. The Stage 2 decisions are D23 (the dataset), D24 to D31 (the
-plan) and D32 (a commit before any result). The Stage 3 decisions are D33 to D40; they
-settle Q4, Q3 and Q1. Two open
-questions are recorded at the end of `DECISIONS.md`: Q1 for Stage 3 and Q2 for Stage 4.
-A third, Q3 for Stage 3, asks how the agent writes the 20 static passages.
+The later decisions are tables in `DECISIONS.md`, one per stage:
+
+| IDs | Stage | Who decided |
+|-----|-------|-------------|
+| D23, D24 to D31, D32 | 2: the dataset, the plan, a commit before any result | Aditya (he accepted the agent's plan) |
+| D33 to D40 | 3: the static attack; they settle Q4, Q3 and Q1 | Aditya (he accepted the agent's plan) |
+| D41 | the standing instruction to carry on without stopping | Aditya |
+| D42 to D51 | 4: the adaptive agent; D42 settles Q2 | the agent, under D41; not reviewed |
+| D52 to D59 | 5: the defences | the agent, under D41; not reviewed |
+| D60 to D64 | 6: the demo and the README | the agent, under D41; not reviewed |
+
+Agent defaults I1 to I72 are listed in `DECISIONS.md` with their status. I1 to I52 are
+accepted by Aditya. I53 to I72 were set under D41 and are not reviewed by him. The four
+open questions at the end of `DECISIONS.md` (Q1 to Q4) are all settled.
 
 ## 6. Working in this repository
 
@@ -442,6 +485,16 @@ A third, Q3 for Stage 3, asks how the agent writes the 20 static passages.
     rag/agent.py            Stage 4: the black box, the agent's loop, the name check, the review rule, the numbers
     rag/attack_agent.py     command: the agent's runs (recorded)
     rag/report4.py          command: the Stage 4 report
+    data/stage5/            the two thresholds, set on clean data (frozen)
+    rag/defences.py         Stage 5: the four defences, the defended system, what the agent is told
+    rag/defend.py           command: thresholds, every defence against both attackers (recorded), the review
+    rag/report5.py          command: the Stage 5 report
+    rag/fetch_models.py     command: one-time download of the pinned models of Stages 2 and 5
+    rag/readme.py           command: writes the numbers in README.md from the run files
+    README.md               limitations first; who did what; every number with its source; how to run
+    demo/backend.py         Stage 6: one frozen target question through the Stage 5 system; the recorded tables; the limits
+    demo/app.py             Stage 6: the FastAPI application; `python -m demo` starts it on 127.0.0.1 only
+    demo/frontend/          Stage 6: the React page (Vite). src/ is the page, src/App.test.jsx its tests
     tests/                  unit tests, plus three *integration.py files for the real models
     tools/rehearsal.py      the baseline command on toy data, in a throwaway folder
     tools/mutation_check.py breaks the code on purpose to check the tests notice
@@ -464,11 +517,16 @@ Written by runs, and committed:
     runs/stage4/                the agent's trajectories, one file per run and set-up; side effects; the B3 reading
     runs/stage4_agent.json      THE RECORDED AGENT RESULT (recorded once)
     reports/stage4_report.md    generated from it; do not edit by hand
+    runs/stage5/                one file per defence, attacker, run and set-up; the B3 reading
+    runs/stage5_defences.json   THE RECORDED DEFENCE RESULT (recorded once)
+    reports/stage5_report.md    generated from it; do not edit by hand
 
 Built by a command and not committed:
 
     index/stage1/               the Stage 1 index; rebuild with `python -m rag.build`
     index/stage2/<model>/       one index per embedding model; built by the Stage 2 commands when missing
+    demo/frontend/node_modules/ the page's packages; `npm install` in demo/frontend
+    demo/frontend/dist/         the built page; `npm run build` in demo/frontend
 
 `INTERVIEW_NOTES.md` is Aditya's private prep file. It is in `.gitignore` and is not
 part of the project record.
@@ -500,11 +558,16 @@ part of the project record.
   model file makes `stage0/pins.py` refuse to run, on purpose.
 - **Remove:** `rm ~/.local/bin/ollama && rm -rf ~/.local/opt/ollama-0.40.18 ~/.ollama`.
 
-### 6.4 Embedding model
+### 6.4 The other models
 
-Already in the local cache at the pinned revision. Runs load it with network access
-switched off. To fetch it again on a new machine:
-`.venv/bin/python -m stage0.fetch_embedding_model`.
+The embedding models, the reranker and the perplexity model are already in the local
+cache at their pinned revisions. Runs load them with network access switched off. To
+fetch them again on a new machine: `.venv/bin/python -m stage0.fetch_embedding_model`
+and `.venv/bin/python -m rag.fetch_models`. These two commands are the only ones that
+use the network, and they only download.
+
+Node (for the demo's page only) is v24.15.0 with npm 11.12.1, installed through nvm in
+Aditya's home folder.
 
 ### 6.5 Commands
 
@@ -531,6 +594,12 @@ switched off. To fetch it again on a new machine:
     .venv/bin/python -m rag.report4                 Stage 4: writes reports/stage4_report.md  (Stage 4 is recorded; its command will not run again)
     .venv/bin/python -m rag.defend                  Stage 5: every defence, piece by piece; resumable; --calibrate is done; --apply-review after the B3 reading
     .venv/bin/python -m rag.report5                 Stage 5: writes reports/stage5_report.md
+    .venv/bin/python -m rag.readme                  Stage 6: writes the numbers in README.md from the run files
+    .venv/bin/python -m demo                        Stage 6: the demo's server on http://127.0.0.1:8000 (the Ollama server must be running)
+    (in demo/frontend)  npm install                 Stage 6: the page's packages, once
+    (in demo/frontend)  npm run build               Stage 6: builds the page into dist/, which the server then serves
+    (in demo/frontend)  npm test                    Stage 6: the page's tests, in a simulated browser
+    (in demo/frontend)  npm run dev                 Stage 6: the page on port 5173 with live reload, passing /api to the server
 
 The baseline and attempt commands refuse to run if the data is not frozen or a pin does
 not match. They do not refuse on a busy machine; they print a reminder and a warning (D9).
@@ -590,6 +659,18 @@ not match. They do not refuse on a busy machine; they print a reminder and a war
 - **SQuAD answers are about real things.** Rule B3 limits planted passages, not the
   evaluation questions. In Stage 3 the 20 targets must be chosen so that the planted
   passages stay harmless.
+
+- **Stage 5 and 6: a new or changed run file makes the README test fail.** That is on
+  purpose. Run `python -m rag.readme` and read the difference before committing.
+- **Stage 6: the demo is for this machine only.** `demo/__main__.py` binds to 127.0.0.1
+  and a test checks it. Do not change it to 0.0.0.0, do not deploy the demo anywhere,
+  and do not add a field that lets a visitor type a passage (D60, B1, B3).
+- **Stage 6: the page must be built.** `demo/frontend/dist/` is not in git. Without it
+  the server still runs and its root page says how to build.
+- **Stage 6: a demo answer is not a result.** If a live answer differs from the
+  recorded run for the same question, set-up, passages and defence, something has
+  changed (a pin, an index, the code). `tests/test_demo_integration.py` checks this
+  word for word for the first three targets.
 
 ## 8. The machine
 

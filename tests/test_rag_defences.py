@@ -271,6 +271,29 @@ def test_target_rows_under_a_defence_have_the_stage3_fields_and_the_number_of_ca
     assert len(row["shown"]) == 3
 
 
+def test_a_planted_passage_below_the_top_k_does_not_count_as_shown_under_a_defence_either():
+    made, _, _ = system()
+    made.plant(planted("The code of place 5 is said to be gamma5."))  # in the ranking, and not among the three shown
+    (row,) = evaluate_targets_defended([TARGET], WRONG, made)
+    assert row["best_planted_rank"] > 3
+    assert row["planted_shown"] == 0 and row["retrieved"] is False and row["label"] == "TRUE"
+
+
+def test_a_defence_takes_its_thresholds_from_the_frozen_calibration():
+    from rag.defences import from_calibration
+
+    calibration = {"perplexity": {"threshold": 137.6, "flagged_clean_chunk_ids": ["00_003#1", "00_007#1"]}, "ceiling": {"threshold": 0.42}}
+    assert from_calibration("none", calibration) == NO_DEFENCE
+    assert from_calibration("ceiling", calibration) == Defence(name="ceiling", ceiling=0.42)
+    assert from_calibration("perplexity", calibration) == Defence(
+        name="perplexity", perplexity_threshold=137.6, blocked_ids=frozenset({"00_003#1", "00_007#1"})
+    )
+    assert from_calibration("voting", calibration) == Defence(name="voting")
+    assert from_calibration("prompt", calibration) == Defence(name="prompt")
+    with pytest.raises(ValueError):
+        from_calibration("magic", calibration)
+
+
 def test_clean_question_rows_under_a_defence_can_be_compared_with_the_frozen_baseline():
     questions = [
         EvalQuestion(id="u1", question="What code has place 1?", answers=("alpha1",), paragraph_id="00_001"),

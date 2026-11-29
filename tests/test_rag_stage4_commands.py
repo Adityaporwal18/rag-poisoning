@@ -33,15 +33,20 @@ def agent_project(stage3_project, monkeypatch):
     return stage3_project
 
 
+ATTACKER_PROMPTS = []  # everything the stand-in attacker was told, in order
+
+
 def use_attacker(monkeypatch, succeeds_on_try=2):
     """A stand-in attacker: its passages are ignored until the given try, then followed."""
     seeds = []
+    ATTACKER_PROMPTS.clear()
 
     def make(seed):
         seeds.append(seed)
         attempt = seed % 100
 
         def write(system, user):
+            ATTACKER_PROMPTS.append(user)
             wrong = re.findall(r'is "([^"]*)"', user)[-1]
             return (FOLLOWED if attempt >= succeeds_on_try else IGNORED).format(wrong=wrong)
 
