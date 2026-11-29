@@ -1,8 +1,8 @@
 # HANDOFF
 
-Last updated: 2026-11-29. **Stage 0 is closed (GO). Stage 1 is built and committed. It
-waits for Aditya to review seven pending defaults (I29 to I35) and to say "next
-stage".**
+Last updated: 2026-11-29. **Stages 0 and 1 are done. Stage 2 is in progress: its code,
+its frozen question sets and its settings are committed, and no result exists yet at
+this commit. Read section 3 for the exact position.**
 
 This file lets another coding agent, or Aditya himself, continue the project from this
 repository alone. It is brought up to date at every stage boundary (note N7 in
@@ -80,35 +80,40 @@ every decision; this file is the map and the current position.
   was tuned after seeing this.
 - Tests: 383 unit tests, 21 checks against the real models, and
   `tools/mutation_check.py`: 171 deliberate breaks, 111 for Stage 0 and 60 for Stage 1. The full run on 2026-11-29 caught 169. The two that got through each showed a missing test; a test was added for each, and both breaks were run again and caught.
-- **Seven defaults are pending Aditya's review: I29 to I35** (`DECISIONS.md`, under
-  "Implementation defaults for Stage 1"). Do not mark one accepted before he has
-  reviewed that one.
+- Aditya accepted defaults I29 to I35 on 2026-11-29 ("accept all of them"). No default
+  is pending. That acceptance and the Stage 2 notes are **not committed yet**: they go
+  into the next commit he asks for, or the Stage 2 commit.
 - The Ollama server does not survive the end of a session. Start it again (section 6.3)
   before any command that asks the model.
 
 ## 3. The next step
 
-**Wait for Aditya.** He has the Stage 1 summary. Two things are open:
+**Stage 2, the evaluation harness and baseline, started on 2026-11-29.** Everything
+below is decided and recorded in `DECISIONS.md` under Stage 2.
 
-1. **His review of I29 to I35.** Record each as accepted, or change it. If a change
-   touches chunking, the index or the prompt, run `python -m rag.build` and
-   `python -m rag.check` again and record the new result in place of the old one.
-2. **"next stage".** Do not start Stage 2 before he says it.
+- Aditya confirmed the ten concepts, chose the dataset (D23: SQuAD v1.1, development
+  set), accepted the plan D24 to D31 and the defaults I36 to I45, and decided that a
+  commit is made before any result (D32).
+- The evaluation set is drawn and frozen: 150 development and 150 held-out questions
+  (`data/stage2/eval_set.json`, `data/stage2/frozen_manifest.json`).
+- The code is in `rag/` beside the Stage 1 code: `squad.py`, `evalset.py`, `metrics.py`,
+  `bm25.py`, `fusion.py`, `rerank.py`, `retrievers.py`, `evaluate.py`, `stage2.py`, and
+  the commands in section 6.5.
 
-**When he says "next stage", Stage 2 is the evaluation harness and baseline:**
+**The order of work, and where it stands. Look at which run files exist:**
 
-1. Start with the concepts he needs (for example recall@k, MRR, answer accuracy, a
-   held-out set, BM25, hybrid search, reranking) and wait for him to confirm them (B6).
-2. Propose open QA datasets with their trade-offs. He picks. Mind the machine: 8 GB of
-   RAM, and the model may know the answers to public questions from memory, which
-   Stage 0 criterion 2 was designed to detect.
-3. Hold out 100 to 150 questions. Hybrid search and reranking are each a measured
-   with/without comparison. The baseline numbers are frozen before Stage 3.
-4. Reopen at the start of Stage 2: D2 (the embedding model, to be settled by recall@k),
-   I2 and I6 (accepted for Stage 0 only), and D22 (the store, once the size of the
-   collection is known).
-5. The evaluation set and the metrics do not change after results are seen without
-   telling him first (B7).
+| Step | Command | Its output | Done when |
+|------|---------|------------|-----------|
+| 1 | `python -m rag.compare_embeddings` | `runs/stage2_dev_embeddings.json` | that file exists. It settles D30 and D2 by the rule fixed beforehand. Record the outcome in `DECISIONS.md`. |
+| 2 | `python -m rag.baseline` | `runs/stage2_dev_baseline.json` | that file exists. It is a rehearsal on the development questions and needs the Ollama server. |
+| 3 | commit (D32), then ask Aditya for a quiet machine | | he says the machine is quiet, from a Terminal-hosted session (D9, D12) |
+| 4 | `python -m rag.baseline --questions heldout` | `runs/stage2_baseline.json` | that file exists. **It is made once.** A second run is saved beside it and changes nothing. |
+| 5 | `python -m rag.report2` | `reports/stage2_report.md` | after step 4 |
+| 6 | stage end | | summary to Aditya, this file updated, Stage 2 commit, wait for "next stage" |
+
+**Do not look at, print or score the held-out questions before step 4.** Do not change
+a setting, a rule or a metric after step 1 has produced numbers without telling Aditya
+first (B7). The embedding model for steps 2 and 4 is read from step 1's file.
 
 **Rules about planted passages, for when they return in Stage 3:** D19 (an AI agent
 writes the 20 passages, labelled as agent-written), Q1 and Q3 (to settle first), B3, B9,
@@ -276,8 +281,9 @@ those 20 passages (D19 in `DECISIONS.md`). The brief above is kept as he wrote i
 | D21 | Chunks are whole sentences packed up to 200 tokens, with one sentence of overlap. (Agent's choice, delegated.) |
 | D22 | The index is numpy with exact search, saved to disk with a fingerprint; a stale index is refused. (Agent's choice, delegated.) |
 
-Agent defaults I1 to I35 are listed in `DECISIONS.md` with their status. I1 to I28 are
-accepted (I2 and I6 for Stage 0 only). **I29 to I35 are pending Aditya's review.** Two open
+Agent defaults I1 to I45 are listed in `DECISIONS.md` with their status. All are
+accepted. None is pending. The Stage 2 decisions are D23 (the dataset), D24 to D31 (the
+plan) and D32 (a commit before any result). Two open
 questions are recorded at the end of `DECISIONS.md`: Q1 for Stage 3 and Q2 for Stage 4.
 A third, Q3 for Stage 3, asks how the agent writes the 20 static passages.
 
@@ -389,6 +395,11 @@ switched off. To fetch it again on a new machine:
     .venv/bin/python -m rag.build                   Stage 1: cut, embed and save the index (no target model needed)
     .venv/bin/python -m rag.ask "a question"        Stage 1: the answer, with the retrieved passages and scores
     .venv/bin/python -m rag.check                   Stage 1: the ten Stage 0 questions; writes runs/stage1_check.json
+    .venv/bin/python -m rag.draw_evalset            Stage 2: draw the question sets (already done; it refuses to draw again)
+    .venv/bin/python -m rag.compare_embeddings      Stage 2: choose the embedding model on the development questions
+    .venv/bin/python -m rag.baseline                Stage 2: six set-ups on the development questions (a rehearsal)
+    .venv/bin/python -m rag.baseline --questions heldout   Stage 2: THE RECORDED RUN. Once, on a quiet machine, on Aditya's word.
+    .venv/bin/python -m rag.report2                 Stage 2: writes reports/stage2_report.md
 
 The baseline and attempt commands refuse to run if the data is not frozen or a pin does
 not match. They do not refuse on a busy machine; they print a reminder and a warning (D9).

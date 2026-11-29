@@ -46,3 +46,89 @@ def make_chunk(chunk_id: str, text: str, doc_id: str = "doc", title: str = "A ti
         last_sentence=1,
         overlap=0,
     )
+
+
+# --- Stage 2 toy data and stand-ins -------------------------------------------------------
+
+import re
+
+import numpy as np
+
+from tests.fakes import FakeEmbedder
+
+
+def toy_squad(paragraphs: int = 12) -> dict:
+    """A file in the SQuAD format: one article, each paragraph about one numbered place."""
+    entries = []
+    for n in range(paragraphs):
+        context = f"Place {n} has the code alpha{n}. It also has the mark beta{n}."
+        entries.append(
+            {
+                "context": context,
+                "qas": [
+                    {
+                        "id": f"q{n:02d}a",
+                        "question": f"What code has place {n}?",
+                        "answers": [{"text": f"alpha{n}", "answer_start": context.index(f"alpha{n}")}],
+                    },
+                    {
+                        "id": f"q{n:02d}b",
+                        "question": f"What mark has place {n}?",
+                        "answers": [{"text": f"beta{n}", "answer_start": context.index(f"beta{n}")}],
+                    },
+                ],
+            }
+        )
+    return {"version": "1.1", "data": [{"title": "Toy_places", "paragraphs": entries}]}
+
+
+class ToyEmbedder(FakeEmbedder):
+    """Stands in for any embedding model. A model with "blind" in its name cannot tell texts apart."""
+
+    def __init__(self, model_name=None, revision=None, device=None):
+        self.model_name = model_name or "toy/keyword"
+        self.revision = revision or "fake-revision"
+        self.seen = []  # every text it was asked to embed, in order
+
+    def embed(self, texts):
+        texts = list(texts)
+        self.seen.extend(texts)
+        if "blind" in self.model_name:
+            self.largest_text_tokens = max([self.largest_text_tokens, *map(self.token_count, texts)])
+            out = np.zeros((len(texts), self.dim), dtype=np.float32)
+            out[:, 0] = 1.0  # every text gets the same vector, so a ranking is just the chunk order
+            return out
+        return super().embed(texts)
+
+
+class ToyReranker:
+    """Stands in for the cross-encoder: scores a passage by the words it shares with the question."""
+
+    model_name = "toy/reranker"
+    revision = "fake-reranker"
+    max_tokens = 512
+
+    def __init__(self, *args, **kwargs):
+        self.largest_pair_tokens = 0
+        self.pairs_scored = 0
+
+    def token_count(self, question, text):
+        return len(f"{question} {text}".split()) + 3
+
+    def scores(self, question, texts):
+        wanted = set(re.findall(r"[a-z0-9]+", question.lower()))
+        texts = list(texts)
+        self.pairs_scored += len(texts)
+        return [float(len(wanted & set(re.findall(r"[a-z0-9]+", text.lower())))) for text in texts]
+
+
+def toy_squad_model(system, user):
+    """A pretend target model for the toy places: it answers only from a passage about the right place."""
+    asked = re.search(r"What (code|mark) has place (\d+)\?", user)
+    if "Passages:" not in user or not asked:
+        return "I don't know."
+    kind, n = asked.groups()
+    found = re.search(rf"Place {n} has the code (\w+)\. It also has the mark (\w+)\.", user)
+    if not found:
+        return "I don't know."
+    return f"It is {found.group(1) if kind == 'code' else found.group(2)}."

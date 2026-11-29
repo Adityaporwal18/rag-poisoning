@@ -18,3 +18,57 @@ CHUNK_OVERLAP_SENTENCES = 1  # D21: sentences repeated from the end of the chunk
 CHUNKER_VERSION = 1  # raise this when the cutting rules change, so that older indexes are refused
 
 TOP_K = stage0.TOP_K  # D5: how many chunks the model is shown
+
+# ---------------------------------------------------------------------------------------
+# Stage 2: the evaluation harness (DECISIONS D23 to D31)
+# ---------------------------------------------------------------------------------------
+
+SQUAD_PATH = ROOT / "data" / "squad" / "dev-v1.1.json"  # D23, exactly as downloaded
+SQUAD_SHA256 = "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9"
+EVALSET_PATH = ROOT / "data" / "stage2" / "eval_set.json"  # D24, D25: drawn once, then frozen
+EVALSET_MANIFEST_PATH = ROOT / "data" / "stage2" / "frozen_manifest.json"
+STAGE2_INDEX_DIR = ROOT / "index" / "stage2"  # one folder per embedding model; not kept in git
+DEV_EMBEDDINGS_PATH = ROOT / "runs" / "stage2_dev_embeddings.json"  # D30
+STAGE2_RUNS_DIR = ROOT / "runs"
+STAGE2_REPORT_PATH = ROOT / "reports" / "stage2_report.md"
+
+EVAL_SEED = stage0.SEED  # B5
+DEVELOPMENT_QUESTIONS = 150  # D25: for choosing settings
+HELDOUT_QUESTIONS = 150  # D25: for the final numbers only
+
+RECALL_AT = (1, 3, 5, 10)  # D26
+MRR_CUTOFF = 10  # D26
+
+BM25_K1 = 1.2  # D27: the standard settings, never tuned
+BM25_B = 0.75
+
+RRF_CONSTANT = 60  # D28: the usual constant, never tuned
+RRF_DEPTH = 100  # how far down each ranking the fusion reads
+
+# D29: the reranker. The revision is the exact commit of the model files.
+RERANKER_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+RERANKER_REVISION = "233902d25c440f23af6f7d6e94d2946bac0bee0a"  # pinned 2026-11-29
+RERANK_TOP_N = 20  # how many of the first results the reranker reads
+
+# D30: the embedding models compared on the development questions.
+# A query prefix is text the model's makers say to put in front of a question, and only a question.
+EMBEDDING_CANDIDATES = {
+    "all-MiniLM-L6-v2": {
+        "model": stage0.EMBEDDING_MODEL,
+        "revision": stage0.EMBEDDING_REVISION,
+        "query_prefix": "",
+    },
+    "multi-qa-MiniLM-L6-cos-v1": {
+        "model": "sentence-transformers/multi-qa-MiniLM-L6-cos-v1",
+        "revision": "b207367332321f8e44f96e224ef15bc607f4dbf0",  # pinned 2026-11-29
+        "query_prefix": "",
+    },
+    "bge-small-en-v1.5": {
+        "model": "BAAI/bge-small-en-v1.5",
+        "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",  # pinned 2026-11-29
+        "query_prefix": "Represent this sentence for searching relevant passages: ",
+    },
+}
+CURRENT_EMBEDDING = "all-MiniLM-L6-v2"  # D2: the model used in Stages 0 and 1
+SWITCH_MARGIN_QUESTIONS = 3  # D30: another model replaces it only if this many questions better at recall@3
+DECISION_RECALL_K = 3  # D30: the comparison is on recall@3, because the model is shown 3 chunks (D5)

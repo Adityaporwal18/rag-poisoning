@@ -1,0 +1,8 @@
+{
+  "approved_by": "Aditya Porwal",
+  "frozen_on": "2026-11-29",
+  "sha256": {
+    "dev-v1.1.json": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9",
+    "eval_set.json": "83aadcb20990afe3b9f5e6f80bcd928d8b2c3fb9bde69538059b2fd219d30112"
+  }
+}

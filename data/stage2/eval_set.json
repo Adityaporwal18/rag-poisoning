@@ -1,0 +1,2649 @@
+{
+ "source_sha256": "95aa6a52d5d6a735563366753ca50492a658031da74f301ac5238b03966972c9",
+ "seed": 0,
+ "chunk_max_tokens": 200,
+ "chunk_overlap_sentences": 1,
+ "rules": [
+  "The collection is every paragraph of the source file that can be cut into chunks of at most 200 tokens without splitting a sentence. A paragraph with a sentence over that limit is left out, together with its questions.",
+  "A question whose text appears more than once in the source file is left out, every time it appears.",
+  "A question is left out if no chunk of its paragraph contains one of its reference answers.",
+  "The questions that remain are sorted by id, and 300 are drawn with Python's random.Random(seed).sample, seed 0. The first 150 drawn are the development questions and the next 150 are the held-out questions.",
+  "Nothing is chosen by looking at what a question is about."
+ ],
+ "excluded_paragraphs": [
+  {
+   "id": "05_053",
+   "title": "Teacher",
+   "reason": "it has a sentence over the chunk limit of 200 tokens, which is never cut"
+  },
+  {
+   "id": "10_021",
+   "title": "Huguenot",
+   "reason": "it has a sentence over the chunk limit of 200 tokens, which is never cut"
+  },
+  {
+   "id": "23_050",
+   "title": "Victoria and Albert Museum",
+   "reason": "it has a sentence over the chunk limit of 200 tokens, which is never cut"
+  },
+  {
+   "id": "31_027",
+   "title": "Harvard University",
+   "reason": "it has a sentence over the chunk limit of 200 tokens, which is never cut"
+  },
+  {
+   "id": "31_028",
+   "title": "Harvard University",
+   "reason": "it has a sentence over the chunk limit of 200 tokens, which is never cut"
+  }
+ ],
+ "pool": {
+  "questions_in_file": 10570,
+  "left_out": {
+   "paragraph_left_out": 21,
+   "question_text_not_unique": 74,
+   "no_gold_chunk": 1
+  },
+  "pool_size": 10474
+ },
+ "development": [
+  {
+   "id": "5727c0402ca10214002d9565",
+   "question": "Agassiz's approach to science combined observation and what?",
+   "answers": [
+    "intuition"
+   ],
+   "paragraph_id": "31_006"
+  },
+  {
+   "id": "572835854b864d190016472f",
+   "question": "What series featured Doctors from the revised version of Doctor Who?",
+   "answers": [
+    "Destiny of the Doctor",
+    "The 2013 series"
+   ],
+   "paragraph_id": "34_055"
+  },
+  {
+   "id": "56d99c44dc89441400fdb5d8",
+   "question": "What Denver player caught the ball 76 times in the 2015 season?",
+   "answers": [
+    "Emmanuel Sanders",
+    "Sanders"
+   ],
+   "paragraph_id": "00_013"
+  },
+  {
+   "id": "57265285708984140094c25d",
+   "question": "Why  might the temperature affect the theory of plague spreading?",
+   "answers": [
+    "temperatures that are too cold in northern Europe for the survival of fleas",
+    "too cold in northern Europe for the survival of fleas"
+   ],
+   "paragraph_id": "20_015"
+  },
+  {
+   "id": "5729e1e36aef0514001550bb",
+   "question": "When the recovery between the widening gap between the richest citizens and rest of the nation slow?",
+   "answers": [
+    "2008-2009"
+   ],
+   "paragraph_id": "33_009"
+  },
+  {
+   "id": "572965e73f37b3190047832d",
+   "question": "How many membranes does the haptophyte chloroplast have?",
+   "answers": [
+    "four"
+   ],
+   "paragraph_id": "39_015"
+  },
+  {
+   "id": "572810ec2ca10214002d9d07",
+   "question": "Soon after gaining Florida, what did the English do?",
+   "answers": [
+    "constructed the King's Road"
+   ],
+   "paragraph_id": "32_005"
+  },
+  {
+   "id": "57269e8a5951b619008f77f7",
+   "question": "In which regions in particular did Genghis Khan's armies massacre civilians?",
+   "answers": [
+    "Khwarezmian and Xia controlled lands",
+    "Qara Khitai, Caucasus, Khwarezmid Empire, Western Xia and Jin dynasties"
+   ],
+   "paragraph_id": "25_000"
+  },
+  {
+   "id": "57293d6d1d046914007791bb",
+   "question": "Who do coordinating lead authors report to?",
+   "answers": [
+    "the Working Group chairs",
+    "Working Group chairs"
+   ],
+   "paragraph_id": "38_005"
+  },
+  {
+   "id": "57274633dd62a815002e9a4f",
+   "question": "What year did the Financial Interest and Syndication rules result in ABC's decision to split ABC Films into two companies?",
+   "answers": [
+    "1972"
+   ],
+   "paragraph_id": "24_045"
+  },
+  {
+   "id": "5730982f396df919000961e3",
+   "question": "What is the United Methodist Church?",
+   "answers": [
+    "mainline Protestant Methodist denomination",
+    "is a mainline Protestant Methodist denomination",
+    "a mainline Protestant Methodist denomination"
+   ],
+   "paragraph_id": "45_000"
+  },
+  {
+   "id": "5725c4c289a1e219009abe46",
+   "question": "Who was the Associate Administrator that Houbolt spoke with?",
+   "answers": [
+    "Robert Seamans",
+    "Robert Seamans;"
+   ],
+   "paragraph_id": "14_014"
+  },
+  {
+   "id": "57299021af94a219006aa50b",
+   "question": "When did Landau propose his four conjectural problems?",
+   "answers": [
+    "1912"
+   ],
+   "paragraph_id": "40_018"
+  },
+  {
+   "id": "56f8b7189e9bad19000a038d",
+   "question": "What did Sasse proclaim Luther to be?",
+   "answers": [
+    "greatest antisemite",
+    "greatest antisemite of his time",
+    "the greatest antisemite of his time,"
+   ],
+   "paragraph_id": "06_084"
+  },
+  {
+   "id": "572680865951b619008f74e8",
+   "question": "How many CDs does Newcastle's library have?",
+   "answers": [
+    "8000"
+   ],
+   "paragraph_id": "22_027"
+  },
+  {
+   "id": "56f8bbb09e9bad19000a03dd",
+   "question": "What did Paul Rose say Luther added to German thought?",
+   "answers": [
+    "hysterical and demonizing mentality",
+    "a \"hysterical and demonizing mentality\" about Jews"
+   ],
+   "paragraph_id": "06_086"
+  },
+  {
+   "id": "56e1e9dfe3433e14004231fd",
+   "question": "What class is most commonly not ascribed to the graph isomorphism problem in spite of definitive determination?",
+   "answers": [
+    "NP-complete"
+   ],
+   "paragraph_id": "04_036"
+  },
+  {
+   "id": "5733d5704776f4190066130e",
+   "question": "What was French population in North America?",
+   "answers": [
+    "about 75,000",
+    "75,000"
+   ],
+   "paragraph_id": "46_007"
+  },
+  {
+   "id": "57264845f1498d1400e8db0c",
+   "question": "What did the Mongol army throw in their catapults?",
+   "answers": [
+    "infected corpses"
+   ],
+   "paragraph_id": "20_002"
+  },
+  {
+   "id": "572a1046af94a219006aa791",
+   "question": "What has become the secret to economic growth?",
+   "answers": [
+    "widespread education"
+   ],
+   "paragraph_id": "33_030"
+  },
+  {
+   "id": "573166ede6313a140071cef6",
+   "question": "Where does Warsaw rank in terms of population in the EU?",
+   "answers": [
+    "9th"
+   ],
+   "paragraph_id": "01_048"
+  },
+  {
+   "id": "5705f36452bb891400689718",
+   "question": "Which organizations most commonly divide and promote the state?",
+   "answers": [
+    "regional tourism groups",
+    "AAA Auto Clubs"
+   ],
+   "paragraph_id": "07_013"
+  },
+  {
+   "id": "5726ab47f1498d1400e8e6a2",
+   "question": "What is an anda?",
+   "answers": [
+    "sworn brother or blood brother",
+    "sworn brother",
+    "sworn brother or blood brother)"
+   ],
+   "paragraph_id": "25_009"
+  },
+  {
+   "id": "56e74af500c9c71400d76f68",
+   "question": "Who would generally teach from a work like the Quran, Torah or Bible?",
+   "answers": [
+    "Religious and spiritual teachers",
+    "pastors"
+   ],
+   "paragraph_id": "05_003"
+  },
+  {
+   "id": "56e10043e3433e1400422a87",
+   "question": "What is another possible explanation for the source of the signals?",
+   "answers": [
+    "intercepted Marconi's European experiments",
+    "he may have intercepted Marconi's European experiments",
+    "he may have intercepted Marconi's European experiments in July 1899"
+   ],
+   "paragraph_id": "03_042"
+  },
+  {
+   "id": "5726e5c95951b619008f81cb",
+   "question": "What is one example of what a clinical pharmacist's duties entail?",
+   "answers": [
+    "creating a comprehensive drug therapy plan for patient-specific problems",
+    "identifying goals of therapy"
+   ],
+   "paragraph_id": "26_011"
+  },
+  {
+   "id": "572925a81d046914007790cf",
+   "question": "What was formed to introduce changes that would reflect the nation's sovereignty?",
+   "answers": [
+    "Ominde Commission"
+   ],
+   "paragraph_id": "37_043"
+  },
+  {
+   "id": "572ff626947a6a140053ce90",
+   "question": "What goal does Islamism have when it comes to society and government?",
+   "answers": [
+    "reordering",
+    "reordering of government and society in accordance with the Shari'a"
+   ],
+   "paragraph_id": "43_000"
+  },
+  {
+   "id": "56e7535037bdd419002c3e71",
+   "question": "What type of disability would a teacher help a student with?",
+   "answers": [
+    "learning"
+   ],
+   "paragraph_id": "05_010"
+  },
+  {
+   "id": "57273eecf1498d1400e8f51e",
+   "question": "To which trading route did Genghis Khan bring a stable political climate?",
+   "answers": [
+    "the Silk Road",
+    "Silk Road"
+   ],
+   "paragraph_id": "25_044"
+  },
+  {
+   "id": "572867543acd2414000df9a5",
+   "question": "How many fraternities form the University of Chicago Interfraternity Council?",
+   "answers": [
+    "ten"
+   ],
+   "paragraph_id": "35_025"
+  },
+  {
+   "id": "5726bc1add62a815002e8ea9",
+   "question": "In which case was a Dutch national not entitled to continue receiving benefits when he moved to Belgium?",
+   "answers": [
+    "Hendrix v Employee",
+    "Hendrix v Employee Insurance Institute"
+   ],
+   "paragraph_id": "15_035"
+  },
+  {
+   "id": "57338160d058e614000b5bfc",
+   "question": "What does the City Council divide itself into?",
+   "answers": [
+    "committees"
+   ],
+   "paragraph_id": "01_043"
+  },
+  {
+   "id": "571ccc00dd7acb1400e4c15b",
+   "question": "What type of process is the oxygen cycle?",
+   "answers": [
+    "biogeochemical",
+    "biogeochemical cycle"
+   ],
+   "paragraph_id": "12_029"
+  },
+  {
+   "id": "572fd8efb2c2fd14005684fa",
+   "question": "How many members can voters choose to represent the constituency?",
+   "answers": [
+    "one"
+   ],
+   "paragraph_id": "42_033"
+  },
+  {
+   "id": "57293e983f37b3190047818c",
+   "question": "How many organizations issued the joint statement on climate change?",
+   "answers": [
+    "16 national science academies",
+    "16"
+   ],
+   "paragraph_id": "38_007"
+  },
+  {
+   "id": "57287b322ca10214002da3c1",
+   "question": "In what sector are jobs beginning to decrease?",
+   "answers": [
+    "manufacturing"
+   ],
+   "paragraph_id": "33_016"
+  },
+  {
+   "id": "5729fd111d046914007796a9",
+   "question": "What is a mechanism that can help plants block virus replication?",
+   "answers": [
+    "RNA silencing mechanisms"
+   ],
+   "paragraph_id": "27_028"
+  },
+  {
+   "id": "572654e2708984140094c2b9",
+   "question": "How many French people were lost to plague between 1628-31?",
+   "answers": [
+    "almost a million people",
+    "a million"
+   ],
+   "paragraph_id": "20_018"
+  },
+  {
+   "id": "56e08aa0231d4119001ac29d",
+   "question": "When did Tesla stop serving as the vice president of American Institute of Electrical Engineers?",
+   "answers": [
+    "1894"
+   ],
+   "paragraph_id": "03_028"
+  },
+  {
+   "id": "572fc78d04bcaa1900d76d0b",
+   "question": "What session is the Scottish Parliament in?",
+   "answers": [
+    "fourth",
+    "the fourth Session"
+   ],
+   "paragraph_id": "42_019"
+  },
+  {
+   "id": "56bec6ac3aeaaa14008c9401",
+   "question": "Into what language did Marlee Matlin translate the national anthem?",
+   "answers": [
+    "American Sign Language"
+   ],
+   "paragraph_id": "00_043"
+  },
+  {
+   "id": "56e1cbe2cd28a01900c67bac",
+   "question": "What is the most frequently employed type of reduction?",
+   "answers": [
+    "polynomial-time reduction",
+    "polynomial-time"
+   ],
+   "paragraph_id": "04_030"
+  },
+  {
+   "id": "5727ff083acd2414000df1ab",
+   "question": "What types of programs help to redistribute wealth?",
+   "answers": [
+    "social welfare"
+   ],
+   "paragraph_id": "33_015"
+  },
+  {
+   "id": "5734025d4776f419006616c5",
+   "question": "Pitt's plan called for what attacks?",
+   "answers": [
+    "three major offensive actions involving large numbers of regular troops",
+    "three major offensive actions"
+   ],
+   "paragraph_id": "46_037"
+  },
+  {
+   "id": "56be53b8acb8001400a50316",
+   "question": "In what year did Roger Goodell call Super Bowl 50 'an important game for us as a league'?",
+   "answers": [
+    "2012"
+   ],
+   "paragraph_id": "00_004"
+  },
+  {
+   "id": "573383d0d058e614000b5c35",
+   "question": "When was the FSO Car Factory founded?",
+   "answers": [
+    "1951"
+   ],
+   "paragraph_id": "01_047"
+  },
+  {
+   "id": "57297103af94a219006aa424",
+   "question": "What do photosynthetic carotenoids do?",
+   "answers": [
+    "help transfer and dissipate excess energy",
+    "transfer and dissipate excess energy"
+   ],
+   "paragraph_id": "39_040"
+  },
+  {
+   "id": "5726ea985951b619008f8262",
+   "question": "Where do a majority of consultant pharmacists tend to work?",
+   "answers": [
+    "nursing homes"
+   ],
+   "paragraph_id": "26_013"
+  },
+  {
+   "id": "5726385e271a42140099d798",
+   "question": "How are the packets routed",
+   "answers": [
+    "individually, sometimes resulting in different paths and out-of-order delivery",
+    "individually"
+   ],
+   "paragraph_id": "19_005"
+  },
+  {
+   "id": "5726db5add62a815002e92d7",
+   "question": "What term resulted from Dioscorides' book?",
+   "answers": [
+    "materia medica"
+   ],
+   "paragraph_id": "26_003"
+  },
+  {
+   "id": "56e08f4a231d4119001ac2b8",
+   "question": "what did tesla attribute skin damage to?",
+   "answers": [
+    "damage to the skin was not caused by the Roentgen rays, but by the ozone generated in contact with the skin",
+    "ozone generated in contact with the skin",
+    "the ozone generated in contact with the skin, and to a lesser extent, by nitrous acid"
+   ],
+   "paragraph_id": "03_031"
+  },
+  {
+   "id": "57115ff82419e314009555c6",
+   "question": "What are stators attached to?",
+   "answers": [
+    "turbine casing",
+    "the turbine casing"
+   ],
+   "paragraph_id": "11_034"
+  },
+  {
+   "id": "5730040f947a6a140053cf4e",
+   "question": "Who was Al-Banna's assassination a retaliation for the prior assassination of?",
+   "answers": [
+    "Egypt's premier Mahmud Fami Naqrashi",
+    "Mahmud Fami Naqrashi"
+   ],
+   "paragraph_id": "43_014"
+  },
+  {
+   "id": "5725cb33271a42140099d1db",
+   "question": "Jellyfish ans sea anemones belong to what phylum?",
+   "answers": [
+    "cnidarians",
+    "Ctenophores"
+   ],
+   "paragraph_id": "17_005"
+  },
+  {
+   "id": "5725f46289a1e219009ac0fa",
+   "question": "When was the Sierra Sky Park Airport formed?",
+   "answers": [
+    "1946"
+   ],
+   "paragraph_id": "18_018"
+  },
+  {
+   "id": "56f8cc399e9bad19000a0514",
+   "question": "What kind of images of Luther were used to advertise Protestantism?",
+   "answers": [
+    "monumental",
+    "printed images of Luther that emphasized his monumental size",
+    "printed"
+   ],
+   "paragraph_id": "06_096"
+  },
+  {
+   "id": "572fac17947a6a140053cb58",
+   "question": "The Scottish Parliament may legislate as it pleases as long as the powers aren't already reserved by where?",
+   "answers": [
+    "Westminster"
+   ],
+   "paragraph_id": "42_000"
+  },
+  {
+   "id": "572883153acd2414000dfa73",
+   "question": "Where were Persians more successful compared to Chinese in the Yuan?",
+   "answers": [
+    "Ilkhanate",
+    "reaching the highest-post in the government"
+   ],
+   "paragraph_id": "36_040"
+  },
+  {
+   "id": "56e1bc3ae3433e1400423108",
+   "question": "What is the colloquial phrase used to convey the continuum of algorithms with unlimited availability irrespective of time?",
+   "answers": [
+    "all possible algorithms"
+   ],
+   "paragraph_id": "04_021"
+  },
+  {
+   "id": "56e11a16cd28a01900c675b6",
+   "question": "Before dinner what were Tesla's working hours?",
+   "answers": [
+    "9:00 a.m. until 6:00 p.m. or later",
+    "9:00 a.m. until 6:00 p.m"
+   ],
+   "paragraph_id": "03_069"
+  },
+  {
+   "id": "5726c4b5dd62a815002e8fdc",
+   "question": "Suzuki Chokichi's incense burner dated 1875 is made of what from material?",
+   "answers": [
+    "bronze"
+   ],
+   "paragraph_id": "23_023"
+  },
+  {
+   "id": "5729a26d6aef05140015505a",
+   "question": "What happens to the norm when a number is multiplied by p?",
+   "answers": [
+    "norm gets smaller",
+    "gets smaller"
+   ],
+   "paragraph_id": "40_029"
+  },
+  {
+   "id": "57296cb21d04691400779403",
+   "question": "How are chloroplasts in land plants usually shaped?",
+   "answers": [
+    "lens-shaped"
+   ],
+   "paragraph_id": "39_028"
+  },
+  {
+   "id": "56e76ea737bdd419002c3f9d",
+   "question": "What is the minimum required if you want to teach in Canada?",
+   "answers": [
+    "a post-secondary degree Bachelor's Degree",
+    "post-secondary degree Bachelor's Degree"
+   ],
+   "paragraph_id": "05_040"
+  },
+  {
+   "id": "57269c26f1498d1400e8e4ca",
+   "question": "Where was ITV Tyne Tees based for over 40 years?",
+   "answers": [
+    "City Road"
+   ],
+   "paragraph_id": "22_049"
+  },
+  {
+   "id": "572fd264b2c2fd14005684ad",
+   "question": "What does the template for bills passed by the Scottish Parliament include?",
+   "answers": [
+    "[Date]",
+    "\"The Bill for this Act of the Scottish Parliament was passed by the Parliament on [Date] and received royal assent on [Date]\"."
+   ],
+   "paragraph_id": "42_028"
+  },
+  {
+   "id": "57268a8fdd62a815002e88d0",
+   "question": "What type of tunnels are constructed through Newcastle's city center?",
+   "answers": [
+    "deep-level",
+    "deep-level tunnels"
+   ],
+   "paragraph_id": "22_039"
+  },
+  {
+   "id": "56f84a60aef2371900625fa1",
+   "question": "What type of people were being brought back to the way of truth?",
+   "answers": [
+    "misguided"
+   ],
+   "paragraph_id": "06_036"
+  },
+  {
+   "id": "572fc49d04bcaa1900d76ccf",
+   "question": "How long does it take to know the outcome of a division?",
+   "answers": [
+    "seconds"
+   ],
+   "paragraph_id": "42_015"
+  },
+  {
+   "id": "5726e9c65951b619008f824b",
+   "question": "Who funded the new jewelry gallery that opened in 2008?",
+   "answers": [
+    "William and Judith Bollinger"
+   ],
+   "paragraph_id": "23_041"
+  },
+  {
+   "id": "572f60f4947a6a140053c8ea",
+   "question": "What is the first major city in the stream of the Rhine?",
+   "answers": [
+    "Basel",
+    "Basel,"
+   ],
+   "paragraph_id": "41_009"
+  },
+  {
+   "id": "571cc5c45efbb31900334dda",
+   "question": "What do the reactive forms of oxygen produce in organisms?",
+   "answers": [
+    "dangerous by-products",
+    "the immune system",
+    "hypersensitive response of plants against pathogen attack",
+    "dangerous by-products of oxygen use in organisms"
+   ],
+   "paragraph_id": "12_025"
+  },
+  {
+   "id": "57332442d058e614000b5720",
+   "question": "What is Warsaw's name in the Polish language?",
+   "answers": [
+    "Warszawa"
+   ],
+   "paragraph_id": "01_021"
+  },
+  {
+   "id": "572fc49d04bcaa1900d76ccb",
+   "question": "What time do the MSPs normally decide on the motions and amendments from that day?",
+   "answers": [
+    "5 pm"
+   ],
+   "paragraph_id": "42_015"
+  },
+  {
+   "id": "5730a4d02461fd1900a9cf2d",
+   "question": "What religion did the French spread along with their imperialism?",
+   "answers": [
+    "Catholicism"
+   ],
+   "paragraph_id": "44_023"
+  },
+  {
+   "id": "57268692dd62a815002e882a",
+   "question": "What museum in Newcastle is dedicated to children's books?",
+   "answers": [
+    "Seven Stories"
+   ],
+   "paragraph_id": "22_033"
+  },
+  {
+   "id": "57287f6a3acd2414000dfa51",
+   "question": "What type of arts flourished in the Yuan?",
+   "answers": [
+    "painting, mathematics, calligraphy, poetry, and theater"
+   ],
+   "paragraph_id": "36_031"
+  },
+  {
+   "id": "56e1c0f6cd28a01900c67b2e",
+   "question": "Difficulty in establishing a framework for complexity classes can be caused by what variable?",
+   "answers": [
+    "complicated definitions",
+    "definitions"
+   ],
+   "paragraph_id": "04_023"
+  },
+  {
+   "id": "5730c059069b531400832307",
+   "question": "The Sunday Service of the Methodists in North America was a revised version of what book?",
+   "answers": [
+    "The Book of Common Prayer",
+    "Book of Common Prayer"
+   ],
+   "paragraph_id": "45_028"
+  },
+  {
+   "id": "5727b0892ca10214002d93ea",
+   "question": "Was the school officially associated with any denomination?",
+   "answers": [
+    "It was never affiliated with any particular denomination",
+    "never"
+   ],
+   "paragraph_id": "31_004"
+  },
+  {
+   "id": "5726bd655951b619008f7ca2",
+   "question": "Which young general did Genghis Khan send to conquer Qara Khitai?",
+   "answers": [
+    "Jebe"
+   ],
+   "paragraph_id": "25_018"
+  },
+  {
+   "id": "5730285a04bcaa1900d7726f",
+   "question": "When was the FIS founded?",
+   "answers": [
+    "1989"
+   ],
+   "paragraph_id": "43_029"
+  },
+  {
+   "id": "5726219489a1e219009ac2d0",
+   "question": "In cases of shared physical medium how are they delivered",
+   "answers": [
+    "the packets may be delivered according to a multiple access scheme",
+    "according to a multiple access scheme",
+    "multiple access scheme"
+   ],
+   "paragraph_id": "19_002"
+  },
+  {
+   "id": "572689385951b619008f761f",
+   "question": "What mainline station is to the east of the city center?",
+   "answers": [
+    "Manors"
+   ],
+   "paragraph_id": "22_037"
+  },
+  {
+   "id": "57113f83b654c5140001fc29",
+   "question": "What type of engines became widespread around the end of the 19th century?",
+   "answers": [
+    "compound",
+    "compound engines"
+   ],
+   "paragraph_id": "11_009"
+  },
+  {
+   "id": "57115bf350c2381900b54a97",
+   "question": "What percentage of a high pressure engine's efficiency has the Energiprojekt AB engine achieved?",
+   "answers": [
+    "27-30",
+    "27-30%"
+   ],
+   "paragraph_id": "11_028"
+  },
+  {
+   "id": "57114f0050c2381900b54a69",
+   "question": "What did the use of steam engines in farming lead to?",
+   "answers": [
+    "increase in the land available for cultivation",
+    "farm tractors",
+    "an increase in the land available for cultivation"
+   ],
+   "paragraph_id": "11_019"
+  },
+  {
+   "id": "56d71fc00d65d21400198386",
+   "question": "Who exclusively broadcast the game in Spanish after reaching an agreement with the NFL and CBS?",
+   "answers": [
+    "ESPN Deportes"
+   ],
+   "paragraph_id": "00_033"
+  },
+  {
+   "id": "57339902d058e614000b5e74",
+   "question": "How much area does the University Library garden cover?",
+   "answers": [
+    "10,000 m2",
+    "more than 10,000 m2"
+   ],
+   "paragraph_id": "01_005"
+  },
+  {
+   "id": "5726545f708984140094c2a5",
+   "question": "The legislative body, the Council, are made up of what type of individuals?",
+   "answers": [
+    "different ministers of the member states",
+    "ministers"
+   ],
+   "paragraph_id": "15_009"
+  },
+  {
+   "id": "57293d6d1d046914007791ba",
+   "question": "Who assembles the authors' contributions?",
+   "answers": [
+    "The coordinating lead authors",
+    "coordinating lead authors"
+   ],
+   "paragraph_id": "38_005"
+  },
+  {
+   "id": "56e0e518231d4119001ac445",
+   "question": "What ended up being used for the streetcars in the place of Tesla's system?",
+   "answers": [
+    "a DC traction motor",
+    "DC traction motor"
+   ],
+   "paragraph_id": "03_022"
+  },
+  {
+   "id": "56e1b355e3433e14004230b1",
+   "question": "What often affects or facilitates ease of analysis in computational problems?",
+   "answers": [
+    "unusual resources",
+    "more unusual resources"
+   ],
+   "paragraph_id": "04_016"
+  },
+  {
+   "id": "56f86d30a6d7ea1400e17608",
+   "question": "Why did he want to make the language accessible to people?",
+   "answers": [
+    "read it without hindrance",
+    "may read it without hindrance",
+    "removing impediments and difficulties so that other people may read it without hindrance"
+   ],
+   "paragraph_id": "06_054"
+  },
+  {
+   "id": "5706074552bb8914006897d4",
+   "question": "What is the name associated with the eight areas that make up a part of southern California?",
+   "answers": [
+    "Metropolitan Statistical Areas"
+   ],
+   "paragraph_id": "07_022"
+  },
+  {
+   "id": "56d98f0ddc89441400fdb559",
+   "question": "How many times prios has the Sun Life Stadium had Super Bowls?",
+   "answers": [
+    "10.",
+    "10",
+    "10 times"
+   ],
+   "paragraph_id": "00_006"
+  },
+  {
+   "id": "56e11996e3433e1400422bdf",
+   "question": "In how many countries did Tesla hold patents?",
+   "answers": [
+    "26"
+   ],
+   "paragraph_id": "03_068"
+  },
+  {
+   "id": "572f64ccb2c2fd14005680b7",
+   "question": "Which century was there a program to straighten the Rhine?",
+   "answers": [
+    "19th Century",
+    "19th"
+   ],
+   "paragraph_id": "41_010"
+  },
+  {
+   "id": "5727e8424b864d1900163fc3",
+   "question": "What did the richest 400 Americans have as children that helped them be successful adults?",
+   "answers": [
+    "grew up in substantial privilege",
+    "substantial privilege"
+   ],
+   "paragraph_id": "33_001"
+  },
+  {
+   "id": "572a04d51d046914007796cf",
+   "question": "Inflammation occurs during sleep times because of the presence of what molecule?",
+   "answers": [
+    "melatonin"
+   ],
+   "paragraph_id": "27_035"
+  },
+  {
+   "id": "57267640f1498d1400e8e074",
+   "question": "The Hawaiian Islands are made up almost entirely of what?",
+   "answers": [
+    "layered basaltic lava flows"
+   ],
+   "paragraph_id": "21_013"
+  },
+  {
+   "id": "5729fe5c3f37b31900478631",
+   "question": "Where are the specialized cells that eliminate cells that recognize self-antigens located?",
+   "answers": [
+    "thymus and bone marrow"
+   ],
+   "paragraph_id": "27_029"
+  },
+  {
+   "id": "5725ec7538643c19005ace90",
+   "question": "How many Saturn V rockets were produced by NASA during the Apollo project?",
+   "answers": [
+    "15",
+    "15 Saturn V rockets"
+   ],
+   "paragraph_id": "14_050"
+  },
+  {
+   "id": "5725be0f271a42140099d119",
+   "question": "During what time did the rainforest spanned a narrow band?",
+   "answers": [
+    "During the Oligocene, for example, the rainforest spanned a relatively narrow band.",
+    "Oligocene"
+   ],
+   "paragraph_id": "16_001"
+  },
+  {
+   "id": "5730ac782461fd1900a9cf76",
+   "question": "What was Germany's central interest?",
+   "answers": [
+    "Europe",
+    "Europe itself."
+   ],
+   "paragraph_id": "44_027"
+  },
+  {
+   "id": "572831512ca10214002da04c",
+   "question": "Who played the first incarnation of the Doctor in the special?",
+   "answers": [
+    "Rowan Atkinson",
+    "Richard E. Grant"
+   ],
+   "paragraph_id": "34_052"
+  },
+  {
+   "id": "573083dc2461fd1900a9ce6d",
+   "question": "Imperialism is confused with what other term?",
+   "answers": [
+    "colonialism"
+   ],
+   "paragraph_id": "44_004"
+  },
+  {
+   "id": "572673f5708984140094c69f",
+   "question": "What events are often associated with volcanism and igneous activity?",
+   "answers": [
+    "Deformational events",
+    "Deformational"
+   ],
+   "paragraph_id": "21_012"
+  },
+  {
+   "id": "5728d63c4b864d1900164f1c",
+   "question": "What was Ghandi's work called?",
+   "answers": [
+    "doctrine of Satyagraha",
+    "Satyagraha"
+   ],
+   "paragraph_id": "28_002"
+  },
+  {
+   "id": "5729703d3f37b319004783bb",
+   "question": "What does chlorophyll absorb?",
+   "answers": [
+    "light energy"
+   ],
+   "paragraph_id": "39_038"
+  },
+  {
+   "id": "5727448b5951b619008f87a4",
+   "question": "What kind of audience share did MNF allow ABC to attain according to Goldenson?",
+   "answers": [
+    "15%–16%"
+   ],
+   "paragraph_id": "24_044"
+  },
+  {
+   "id": "56e11e57e3433e1400422c2a",
+   "question": "When did Tesla admit to a reporter that maybe he'd sacrificed too much by not having a relationship?",
+   "answers": [
+    "toward the end of his life"
+   ],
+   "paragraph_id": "03_076"
+  },
+  {
+   "id": "5726d9935951b619008f7ff0",
+   "question": "What other role do many pharmacists play?",
+   "answers": [
+    "small-business proprietors"
+   ],
+   "paragraph_id": "26_001"
+  },
+  {
+   "id": "56f7e9caaef2371900625c5a",
+   "question": "In what year did Luther get his degree?",
+   "answers": [
+    "1505"
+   ],
+   "paragraph_id": "06_004"
+  },
+  {
+   "id": "572966ebaf94a219006aa393",
+   "question": "How many membranes does Durinskia's chloroplast have?",
+   "answers": [
+    "up to five",
+    "five"
+   ],
+   "paragraph_id": "39_017"
+  },
+  {
+   "id": "5730a40f396df91900096234",
+   "question": "When is the earliest Britain had an imperialist policy?",
+   "answers": [
+    "the sixteenth century",
+    "sixteenth century"
+   ],
+   "paragraph_id": "44_022"
+  },
+  {
+   "id": "573766251c45671900574473",
+   "question": "What offers a conceptual definition of force?",
+   "answers": [
+    "Newtonian mechanics"
+   ],
+   "paragraph_id": "47_010"
+  },
+  {
+   "id": "5726ee28708984140094d655",
+   "question": "Approximately how many silver and gold objects does the V&A have it its collection?",
+   "answers": [
+    "over 10,000"
+   ],
+   "paragraph_id": "23_042"
+  },
+  {
+   "id": "57115f0a50c2381900b54aa8",
+   "question": "What is another term for excessive compression?",
+   "answers": [
+    "kick back"
+   ],
+   "paragraph_id": "11_032"
+  },
+  {
+   "id": "572632ceec44d21400f3dc30",
+   "question": "What was the goal of the system",
+   "answers": [
+    "to provide a fault-tolerant, efficient routing method for telecommunication messages",
+    "provide a fault-tolerant, efficient routing method for telecommunication messages"
+   ],
+   "paragraph_id": "19_000"
+  },
+  {
+   "id": "56beca913aeaaa14008c946d",
+   "question": "On what yard line did Carolina begin with 4:51 left in the game?",
+   "answers": [
+    "24",
+    "their own 24"
+   ],
+   "paragraph_id": "00_051"
+  },
+  {
+   "id": "57266c015951b619008f7239",
+   "question": "It is now possible to convert old relative ages into what type of ages using isotopic dating?",
+   "answers": [
+    "absolute ages",
+    "rock units",
+    "new absolute"
+   ],
+   "paragraph_id": "21_008"
+  },
+  {
+   "id": "56f7fde8a6d7ea1400e1736b",
+   "question": "What is the Catholic doctrine of fides caritate formata?",
+   "answers": [
+    "charity and good works",
+    "benefits of good works could be obtained by donating money to the church",
+    "justification rather depends only on such faith as is active in charity and good works"
+   ],
+   "paragraph_id": "06_010"
+  },
+  {
+   "id": "5725c91e38643c19005accec",
+   "question": "Evidence indicates that Cydippids are not what?",
+   "answers": [
+    "monophyletic",
+    "\"cydippids\" are not monophyletic"
+   ],
+   "paragraph_id": "17_004"
+  },
+  {
+   "id": "57275650708984140094dc62",
+   "question": "What is the native format for the Walt Disney Company's US TV properties?",
+   "answers": [
+    "720p high definition",
+    "480i"
+   ],
+   "paragraph_id": "24_062"
+  },
+  {
+   "id": "57107c24a58dae1900cd69ea",
+   "question": "What coalition rose up to oppose Louis XIV's France?",
+   "answers": [
+    "League of Augsburg"
+   ],
+   "paragraph_id": "10_007"
+  },
+  {
+   "id": "5726e9c65951b619008f8248",
+   "question": "The earliest items in the jewelry collection come from which ancient civilization?",
+   "answers": [
+    "Ancient Egypt"
+   ],
+   "paragraph_id": "23_041"
+  },
+  {
+   "id": "5728455bff5b5019007da07c",
+   "question": "How much Saharan dust is blown and falls upon the Caribbean Sea each year?",
+   "answers": [
+    "43 million tons"
+   ],
+   "paragraph_id": "16_004"
+  },
+  {
+   "id": "56e08aa0231d4119001ac299",
+   "question": "What organization did Tesla serve as vice president of?",
+   "answers": [
+    "American Institute of Electrical Engineers",
+    "the American Institute of Electrical Engineers"
+   ],
+   "paragraph_id": "03_028"
+  },
+  {
+   "id": "56e7535037bdd419002c3e70",
+   "question": "Who would decide on the curricula that is consistent and standard?",
+   "answers": [
+    "the relevant authority",
+    "teacher"
+   ],
+   "paragraph_id": "05_010"
+  },
+  {
+   "id": "5705f09e75f01819005e77a4",
+   "question": "Other than land laws, what else were the Californios dissatisfied with?",
+   "answers": [
+    "inequitable taxes"
+   ],
+   "paragraph_id": "07_011"
+  },
+  {
+   "id": "5725c604271a42140099d185",
+   "question": "Who led the committee established by Seaman?",
+   "answers": [
+    "Nicholas E. Golovin"
+   ],
+   "paragraph_id": "14_015"
+  },
+  {
+   "id": "56d9c3a6dc89441400fdb7b8",
+   "question": "Which MVP honoree died in 2001?",
+   "answers": [
+    "Harvey Martin"
+   ],
+   "paragraph_id": "00_042"
+  },
+  {
+   "id": "5730126ba23a5019007fcd0c",
+   "question": "What sin were the leaders the extremists attacked guilty of?",
+   "answers": [
+    "promoted Western/foreign ideas and practices into Islamic societies",
+    "held secular leanings or who had introduced or promoted Western/foreign ideas and practices into Islamic societies",
+    "secular leanings"
+   ],
+   "paragraph_id": "43_023"
+  },
+  {
+   "id": "573786b51c4567190057448f",
+   "question": "What is gravitational acceleration proportional to?",
+   "answers": [
+    "mass",
+    "the mass of the attracting body"
+   ],
+   "paragraph_id": "47_024"
+  },
+  {
+   "id": "572a13841d0469140077973e",
+   "question": "What's Thomas Piketty's job?",
+   "answers": [
+    "Economist"
+   ],
+   "paragraph_id": "33_033"
+  },
+  {
+   "id": "5732b6b5328d981900602024",
+   "question": "How many residents does the greater metropolitan area have?",
+   "answers": [
+    "2.666 million"
+   ],
+   "paragraph_id": "01_048"
+  },
+  {
+   "id": "56e100b6cd28a01900c67405",
+   "question": "What did Tesla spend Astor's money on?",
+   "answers": [
+    "to fund his Colorado Springs experiments.",
+    "his Colorado Springs experiments",
+    "fund his Colorado Springs experiments"
+   ],
+   "paragraph_id": "03_043"
+  },
+  {
+   "id": "56d601e41c85041400946ed0",
+   "question": "Which Newton turnover resulted in seven points for Denver?",
+   "answers": [
+    "a fumble",
+    "fumble"
+   ],
+   "paragraph_id": "00_002"
+  },
+  {
+   "id": "56f848e0a6d7ea1400e17532",
+   "question": "What are the eight sermons called that Luther preached in March 1522?",
+   "answers": [
+    "Invocavit Sermons"
+   ],
+   "paragraph_id": "06_035"
+  },
+  {
+   "id": "57378b141c456719005744a1",
+   "question": "What is the derivative of an object's changing momentum called?",
+   "answers": [
+    "gravitational force"
+   ],
+   "paragraph_id": "47_027"
+  },
+  {
+   "id": "57115b2850c2381900b54a7f",
+   "question": "Who developed the first commercial steam powered device?",
+   "answers": [
+    "Thomas Savery",
+    "Thomas Savery."
+   ],
+   "paragraph_id": "11_026"
+  },
+  {
+   "id": "57335c20d058e614000b58fb",
+   "question": "What is the axis of Warsaw which divides it into two parts?",
+   "answers": [
+    "Vistula River"
+   ],
+   "paragraph_id": "01_031"
+  },
+  {
+   "id": "573028fa04bcaa1900d77289",
+   "question": "What did the civil war leave the state of Afghanistan's economy in?",
+   "answers": [
+    "one of the poorest countries on earth"
+   ],
+   "paragraph_id": "43_030"
+  },
+  {
+   "id": "56f80ccfaef2371900625d86",
+   "question": "Where did Luther explain his idea of justification?",
+   "answers": [
+    "Smalcald Articles",
+    "the Smalcald Articles"
+   ],
+   "paragraph_id": "06_019"
+  },
+  {
+   "id": "5727e8424b864d1900163fc2",
+   "question": "What is considered as a potential advantage for wealth for some Americans?",
+   "answers": [
+    "Inherited wealth"
+   ],
+   "paragraph_id": "33_001"
+  },
+  {
+   "id": "56e1c0f6cd28a01900c67b2c",
+   "question": "What has complicated definitions that prevent classification into a framework?",
+   "answers": [
+    "complexity classes",
+    "some complexity classes"
+   ],
+   "paragraph_id": "04_023"
+  },
+  {
+   "id": "572754cd5951b619008f8864",
+   "question": "Who halted the advance of Hulagu Khan across the Middle East?",
+   "answers": [
+    "the Mamluks of Egypt",
+    "Mamluks"
+   ],
+   "paragraph_id": "25_050"
+  },
+  {
+   "id": "56f7ef96aef2371900625c75",
+   "question": "How did Luther describe his time in the order?",
+   "answers": [
+    "deep spiritual despair"
+   ],
+   "paragraph_id": "06_007"
+  }
+ ],
+ "heldout": [
+  {
+   "id": "56d728a10d65d21400198413",
+   "question": "How many yards was the pass on the first drive?",
+   "answers": [
+    "18",
+    "22-yard"
+   ],
+   "paragraph_id": "00_045"
+  },
+  {
+   "id": "57332f81d058e614000b5779",
+   "question": "What building was a gift from the Soviet Union?",
+   "answers": [
+    "Palace of Culture and Science"
+   ],
+   "paragraph_id": "01_028"
+  },
+  {
+   "id": "56bf48cc3aeaaa14008c95ae",
+   "question": "What team did the Denver Broncos play in  Super Bowl XXXIII?",
+   "answers": [
+    "Atlanta Falcons",
+    "the Atlanta Falcons",
+    "Falcons"
+   ],
+   "paragraph_id": "00_022"
+  },
+  {
+   "id": "571a484210f8ca1400304fc1",
+   "question": "Roughly, how much oxygen makes up the Earth crust?",
+   "answers": [
+    "almost half",
+    "half"
+   ],
+   "paragraph_id": "12_000"
+  },
+  {
+   "id": "57114667a58dae1900cd6d84",
+   "question": "Where was the Charles Porter steam engine indicator shown?",
+   "answers": [
+    "London Exhibition"
+   ],
+   "paragraph_id": "11_012"
+  },
+  {
+   "id": "56f845dba6d7ea1400e1751d",
+   "question": "What did Luther identify the Papacy as?",
+   "answers": [
+    "antichrist",
+    "antichrist of 2 Thessalonians 2",
+    "The antichrist of 2 Thessalonians 2"
+   ],
+   "paragraph_id": "06_033"
+  },
+  {
+   "id": "572943ab1d0469140077921a",
+   "question": "Who was Chairman of the Subcommittee on Oversight and Investigations?",
+   "answers": [
+    "Ed Whitfield"
+   ],
+   "paragraph_id": "38_015"
+  },
+  {
+   "id": "5725b64d89a1e219009abd41",
+   "question": "What type of launch was happening during the Apollo 1 incident?",
+   "answers": [
+    "prelaunch test",
+    "prelaunch"
+   ],
+   "paragraph_id": "14_002"
+  },
+  {
+   "id": "56e07c86231d4119001ac1cd",
+   "question": "In 1893, who won the bid to light the World's Columbian Exposition?",
+   "answers": [
+    "George Westinghouse"
+   ],
+   "paragraph_id": "03_024"
+  },
+  {
+   "id": "56bf57043aeaaa14008c95d9",
+   "question": "As a norm, what day of the week is the traditional Media Day held prior to a Super Bowl?",
+   "answers": [
+    "Tuesday",
+    "Tuesday afternoon prior to the game"
+   ],
+   "paragraph_id": "00_028"
+  },
+  {
+   "id": "572faec7b2c2fd1400568333",
+   "question": "Where has the official home of the Scottish Parliament been since 2004?",
+   "answers": [
+    "Scottish Parliament Building",
+    "Edinburgh"
+   ],
+   "paragraph_id": "42_005"
+  },
+  {
+   "id": "57284456ff5b5019007da05d",
+   "question": "In what year was the university's 5th president granted his position?",
+   "answers": [
+    "1929"
+   ],
+   "paragraph_id": "35_005"
+  },
+  {
+   "id": "5733e8ae4776f419006614a7",
+   "question": "How many were in Langlades expedition?",
+   "answers": [
+    "300 men, including French-Canadians and warriors of the Ottawa",
+    "300",
+    "300 men"
+   ],
+   "paragraph_id": "46_017"
+  },
+  {
+   "id": "56e7560937bdd419002c3e8b",
+   "question": "What type of approaches for primary school are available that are different than the norm?",
+   "answers": [
+    "alternative",
+    "platoon\" system"
+   ],
+   "paragraph_id": "05_013"
+  },
+  {
+   "id": "5726542ff1498d1400e8dc2b",
+   "question": "How many people would die of plague in largely populated cities?",
+   "answers": [
+    "as much as 50%",
+    "50%"
+   ],
+   "paragraph_id": "20_017"
+  },
+  {
+   "id": "56e0ee12231d4119001ac459",
+   "question": "Who was the head of the company?",
+   "answers": [
+    "Richard Dean Adams"
+   ],
+   "paragraph_id": "03_025"
+  },
+  {
+   "id": "5725c948ec44d21400f3d57a",
+   "question": "In what year was the Lunar Module (LM) dropped because it wasn't seen as useful?",
+   "answers": [
+    "1964"
+   ],
+   "paragraph_id": "14_018"
+  },
+  {
+   "id": "56e0fb887aa994140058e869",
+   "question": "When did Tesla give a demonstration of his remote control boat?",
+   "answers": [
+    "1898",
+    "In 1898,"
+   ],
+   "paragraph_id": "03_036"
+  },
+  {
+   "id": "57269bb8708984140094cb98",
+   "question": "What are EU Regulations essentially the same as in the case mentioned?",
+   "answers": [
+    "Treaty provisions",
+    "EU Regulations are the same as Treaty provisions in this sense, because as TFEU article 288 states, they are ‘directly applicable in all Member States’",
+    "they are ‘directly applicable in all Member States’"
+   ],
+   "paragraph_id": "15_015"
+  },
+  {
+   "id": "57273a0d708984140094db0f",
+   "question": "What hit reality series debuted for ABC in 2002?",
+   "answers": [
+    "The Bachelor"
+   ],
+   "paragraph_id": "24_030"
+  },
+  {
+   "id": "57286bb84b864d19001649c8",
+   "question": "What kinds of growth did Kublai encourage?",
+   "answers": [
+    "commercial, scientific, and cultural"
+   ],
+   "paragraph_id": "36_010"
+  },
+  {
+   "id": "57111992b654c5140001fb43",
+   "question": "What early Huguenot Church was established in England?",
+   "answers": [
+    "The French Protestant Church of London"
+   ],
+   "paragraph_id": "10_041"
+  },
+  {
+   "id": "572985011d04691400779504",
+   "question": "How is the prime number p in Bertrand's postulate expressed mathematically?",
+   "answers": [
+    "n < p < 2n − 2",
+    "A or μ"
+   ],
+   "paragraph_id": "40_014"
+  },
+  {
+   "id": "572915621d04691400779031",
+   "question": "What kind of allegations were brought after the 2007 election?",
+   "answers": [
+    "human rights violations"
+   ],
+   "paragraph_id": "37_023"
+  },
+  {
+   "id": "56d9943fdc89441400fdb578",
+   "question": "What team had the best start ever in the NFL?",
+   "answers": [
+    "Carolina Panthers",
+    "the Panthers",
+    "Carolina"
+   ],
+   "paragraph_id": "00_009"
+  },
+  {
+   "id": "5730c52fb54a4f140068cc48",
+   "question": "Healing services involve the laying on of hands and what else?",
+   "answers": [
+    "anointing with oil",
+    "anointing with oil."
+   ],
+   "paragraph_id": "45_029"
+  },
+  {
+   "id": "56e7542f00c9c71400d76fbd",
+   "question": "In what areas does most of the learning take place?",
+   "answers": [
+    "self-study and problem solving",
+    "classroom",
+    "in self-study and problem solving"
+   ],
+   "paragraph_id": "05_011"
+  },
+  {
+   "id": "571c879bdd7acb1400e4c0ed",
+   "question": "How is the O2 molecule referred to in its ground state?",
+   "answers": [
+    "triplet oxygen",
+    "O"
+   ],
+   "paragraph_id": "12_012"
+  },
+  {
+   "id": "5726545f708984140094c2a7",
+   "question": "How are the votes weighted to ensure that smaller states aren't dominated by larger ones?",
+   "answers": [
+    "inversely",
+    "it is weighted inversely to member state size",
+    "weighted inversely to member state size"
+   ],
+   "paragraph_id": "15_009"
+  },
+  {
+   "id": "572746d3dd62a815002e9a68",
+   "question": "Who was ABC Great States sold to in 1974?",
+   "answers": [
+    "Henry Plitt"
+   ],
+   "paragraph_id": "24_046"
+  },
+  {
+   "id": "57292046af94a219006aa0bc",
+   "question": "What is Vision 2030?",
+   "answers": [
+    "an economic development programme it hopes will put the country in the same league as the Asian Economic Tigers by the year 2030",
+    "economic development programme",
+    "an economic development programme"
+   ],
+   "paragraph_id": "37_036"
+  },
+  {
+   "id": "57300888b2c2fd1400568776",
+   "question": "What did the number of legions in Roman times depend on?",
+   "answers": [
+    "threat of war",
+    "whether a state or threat of war existed"
+   ],
+   "paragraph_id": "41_037"
+  },
+  {
+   "id": "57106d2fb654c5140001f8f3",
+   "question": "When was this proclamation issued?",
+   "answers": [
+    "1629"
+   ],
+   "paragraph_id": "10_003"
+  },
+  {
+   "id": "571cc5c45efbb31900334ddd",
+   "question": "To what type of organisms is oxygen toxic?",
+   "answers": [
+    "anaerobic",
+    "obligately anaerobic organisms",
+    "obligately anaerobic"
+   ],
+   "paragraph_id": "12_025"
+  },
+  {
+   "id": "56dfac8e231d4119001abc5e",
+   "question": "How did Tesla attend the university?",
+   "answers": [
+    "as an auditor"
+   ],
+   "paragraph_id": "03_012"
+  },
+  {
+   "id": "57096c95200fba1400367fbb",
+   "question": "What are free-to-air encrypted broadcasts known as?",
+   "answers": [
+    "free-to-view",
+    "free-to-air"
+   ],
+   "paragraph_id": "08_014"
+  },
+  {
+   "id": "570d29c2b3d812140066d4be",
+   "question": "How many Victorians are Catholic?",
+   "answers": [
+    "26.7%"
+   ],
+   "paragraph_id": "09_004"
+  },
+  {
+   "id": "572703fdf1498d1400e8f23c",
+   "question": "Approximately how many items are in the V&A's textiles collection?",
+   "answers": [
+    "more than 53,000",
+    "53,000"
+   ],
+   "paragraph_id": "23_054"
+  },
+  {
+   "id": "572a0bebaf94a219006aa771",
+   "question": "How many areas were impacted by the the death of vegetation in the 2010 drought?",
+   "answers": [
+    "three epicenters",
+    "three"
+   ],
+   "paragraph_id": "16_020"
+  },
+  {
+   "id": "57264865dd62a815002e8062",
+   "question": "When was there an attempt to reform the law of the EU?",
+   "answers": [
+    "Following the Nice Treaty",
+    "2004"
+   ],
+   "paragraph_id": "15_005"
+  },
+  {
+   "id": "56f7ffadaef2371900625d5e",
+   "question": "When did Martin Luther protest the sale of indulgences to his bishop?",
+   "answers": [
+    "31 October 1517",
+    "1517"
+   ],
+   "paragraph_id": "06_011"
+  },
+  {
+   "id": "5730c737b54a4f140068cc53",
+   "question": "What is the highest level of the UMC?",
+   "answers": [
+    "General Conference",
+    "the General Conference"
+   ],
+   "paragraph_id": "45_031"
+  },
+  {
+   "id": "572879574b864d1900164a15",
+   "question": "Besides Confucianism, Buddhism, and Islam, what religions were tolerated during the Yuan?",
+   "answers": [
+    "Nestorianism and Roman Catholicism"
+   ],
+   "paragraph_id": "36_023"
+  },
+  {
+   "id": "571097baa58dae1900cd6a9c",
+   "question": "In what state is the largest Huguenot Society located?",
+   "answers": [
+    "Texas"
+   ],
+   "paragraph_id": "10_022"
+  },
+  {
+   "id": "56bec5233aeaaa14008c93d2",
+   "question": "In what city is WBT-FM located?",
+   "answers": [
+    "Chester, South Carolina",
+    "Chester"
+   ],
+   "paragraph_id": "00_040"
+  },
+  {
+   "id": "572924b53f37b3190047806a",
+   "question": "How many doctors were in Kenya in 2011?",
+   "answers": [
+    "7,000 doctors",
+    "7,000"
+   ],
+   "paragraph_id": "37_041"
+  },
+  {
+   "id": "57281a952ca10214002d9dea",
+   "question": "Who was the most frequent musical contributor to Doctor Who in the first 15 years of the show?",
+   "answers": [
+    "Dudley Simpson"
+   ],
+   "paragraph_id": "34_037"
+  },
+  {
+   "id": "5730069004bcaa1900d77031",
+   "question": "How many branches does the Rhine branch into?",
+   "answers": [
+    "three"
+   ],
+   "paragraph_id": "41_034"
+  },
+  {
+   "id": "5729d36b1d04691400779608",
+   "question": "What do the three richest people in the world posses more of than the lowest 48 nations together?",
+   "answers": [
+    "financial assets",
+    "possess more financial assets than the lowest 48 nations combined."
+   ],
+   "paragraph_id": "33_000"
+  },
+  {
+   "id": "5726af765951b619008f7a53",
+   "question": "Who escaped when Temüjin emerged victorious in his conflict with Toghrul?",
+   "answers": [
+    "Jamukha"
+   ],
+   "paragraph_id": "25_012"
+  },
+  {
+   "id": "572743fb708984140094db95",
+   "question": "What kind of data did ABC begin using in the 1970s to better target ads and programming for certain audiences?",
+   "answers": [
+    "behavioral and demographic data",
+    "behavioral and demographic"
+   ],
+   "paragraph_id": "24_043"
+  },
+  {
+   "id": "5727d4922ca10214002d977d",
+   "question": "How many courses must undergraduates maintain for full time status?",
+   "answers": [
+    "four-course rate average",
+    "four"
+   ],
+   "paragraph_id": "31_018"
+  },
+  {
+   "id": "57264865dd62a815002e8066",
+   "question": "Is the Lisbon Treaty one that would alter existing treaties or replace them?",
+   "answers": [
+    "altered the existing treaties",
+    "it significantly altered the existing treaties",
+    "significantly altered the existing treaties"
+   ],
+   "paragraph_id": "15_005"
+  },
+  {
+   "id": "5706149552bb891400689882",
+   "question": "Which year resulted in the suspension of one of the two soccer teams?",
+   "answers": [
+    "2014"
+   ],
+   "paragraph_id": "07_036"
+  },
+  {
+   "id": "572ff7ab04bcaa1900d76f53",
+   "question": "What is the largest main branch of the Rhine?",
+   "answers": [
+    "Waal"
+   ],
+   "paragraph_id": "41_020"
+  },
+  {
+   "id": "56bec38b3aeaaa14008c939a",
+   "question": "Besides Death Wish Coffee, how many other competitors participated in the contest?",
+   "answers": [
+    "nine"
+   ],
+   "paragraph_id": "00_037"
+  },
+  {
+   "id": "5728f6446aef0514001548e4",
+   "question": "What type of immune systems are found in all plants and animals?",
+   "answers": [
+    "Innate immune systems",
+    "Innate"
+   ],
+   "paragraph_id": "27_004"
+  },
+  {
+   "id": "56e110c3cd28a01900c67532",
+   "question": "What was the date of Tesla's death?",
+   "answers": [
+    "7 January 1943"
+   ],
+   "paragraph_id": "03_064"
+  },
+  {
+   "id": "5726ef73f1498d1400e8f05f",
+   "question": "What conditions must be met to prescribe a controlled substance?",
+   "answers": [
+    "it must be issued for a legitimate medical purpose by a licensed practitioner acting in the course of legitimate doctor-patient relationship"
+   ],
+   "paragraph_id": "26_016"
+  },
+  {
+   "id": "56d9c551dc89441400fdb7d3",
+   "question": "What other former halftime show performer joined Coldplay and Beyoncé for the Super Bowl 50 halftime show?",
+   "answers": [
+    "Bruno Mars",
+    "Bruno Mars,"
+   ],
+   "paragraph_id": "00_044"
+  },
+  {
+   "id": "572faec7b2c2fd1400568335",
+   "question": "What nationality is the architect Enric Miralles?",
+   "answers": [
+    "Spanish"
+   ],
+   "paragraph_id": "42_005"
+  },
+  {
+   "id": "57267f695951b619008f74bd",
+   "question": "What does Newcastle have a proud history of?",
+   "answers": [
+    "theatre",
+    "theatre."
+   ],
+   "paragraph_id": "22_025"
+  },
+  {
+   "id": "56f8907faef23719006261b2",
+   "question": "When was the Augsburg Confession signed?",
+   "answers": [
+    "1530"
+   ],
+   "paragraph_id": "06_070"
+  },
+  {
+   "id": "5725fabc89a1e219009ac128",
+   "question": "How many people lived in Fresno in 2000, according to the Census Bureau?",
+   "answers": [
+    "427,652"
+   ],
+   "paragraph_id": "18_023"
+  },
+  {
+   "id": "5729544c3f37b3190047825b",
+   "question": "How do plants get chloroplasts?",
+   "answers": [
+    "must be inherited by each daughter cell during cell division",
+    "inherited",
+    "inherited by each daughter cell during cell division"
+   ],
+   "paragraph_id": "39_001"
+  },
+  {
+   "id": "57273cca708984140094db37",
+   "question": "Zoning requirements, environmental impact, budgeting, and logistics are things who should consider?",
+   "answers": [
+    "Those involved with the design and execution of the infrastructure",
+    "Those involved with the design and execution of the infrastructure in question"
+   ],
+   "paragraph_id": "29_001"
+  },
+  {
+   "id": "57337f6ad058e614000b5bcf",
+   "question": "What are there no longer limitations on since 1990?",
+   "answers": [
+    "residency registration"
+   ],
+   "paragraph_id": "01_040"
+  },
+  {
+   "id": "572686ac5951b619008f75ac",
+   "question": "To whom did William Maclure submit the map?",
+   "answers": [
+    "the American Philosophical Society",
+    "American Philosophical Society"
+   ],
+   "paragraph_id": "21_023"
+  },
+  {
+   "id": "572747dd5951b619008f87a9",
+   "question": "When did Michael Eisner first join ABC?",
+   "answers": [
+    "1966"
+   ],
+   "paragraph_id": "24_047"
+  },
+  {
+   "id": "5730aef38ab72b1400f9c683",
+   "question": "Colonies were a sign of what amongst European countries?",
+   "answers": [
+    "prestige"
+   ],
+   "paragraph_id": "44_028"
+  },
+  {
+   "id": "573784fa1c45671900574483",
+   "question": "Who identified gravity as a force?",
+   "answers": [
+    "Isaac Newton"
+   ],
+   "paragraph_id": "47_023"
+  },
+  {
+   "id": "5733eb34d058e614000b65cc",
+   "question": "What was William Johnson's role in British military?",
+   "answers": [
+    "British Superintendent for Indian Affairs in the New York region and beyond",
+    "British Superintendent for Indian Affairs"
+   ],
+   "paragraph_id": "46_019"
+  },
+  {
+   "id": "56f879bdaef23719006260e1",
+   "question": "How many hymns did Luther write based on the Ten Commandments?",
+   "answers": [
+    "two hymns",
+    "two"
+   ],
+   "paragraph_id": "06_061"
+  },
+  {
+   "id": "5726ab47f1498d1400e8e6a4",
+   "question": "What tribe did Toghrul lead?",
+   "answers": [
+    "the Keraites",
+    "Keraites"
+   ],
+   "paragraph_id": "25_009"
+  },
+  {
+   "id": "5727d0f73acd2414000ded14",
+   "question": "What South African Vice Consul did Harvard students blockade the speech of?",
+   "answers": [
+    "South African Vice Consul Duke Kent-Brown.",
+    "Duke Kent-Brown"
+   ],
+   "paragraph_id": "31_015"
+  },
+  {
+   "id": "5728223cff5b5019007d9dc5",
+   "question": "When does rain typically fall in Jacksonville?",
+   "answers": [
+    "May through September",
+    "the warmest months from May through September"
+   ],
+   "paragraph_id": "32_016"
+  },
+  {
+   "id": "56e11a73e3433e1400422bf1",
+   "question": "Why did he walk?",
+   "answers": [
+    "exercise",
+    "For exercise"
+   ],
+   "paragraph_id": "03_070"
+  },
+  {
+   "id": "56be54bdacb8001400a50324",
+   "question": "What was the most recent Super Bowl hosted in the South Florida/Miami area?",
+   "answers": [
+    "Super Bowl XLIV",
+    "2010"
+   ],
+   "paragraph_id": "00_006"
+  },
+  {
+   "id": "5730b8ca8ab72b1400f9c708",
+   "question": "What was Isiah Bowman nick name, as known by the public.",
+   "answers": [
+    "Wilson's geographer",
+    "Wilson's geographer."
+   ],
+   "paragraph_id": "44_035"
+  },
+  {
+   "id": "5711628a2419e314009555dd",
+   "question": "What was the ultimate development of the horizontal engine?",
+   "answers": [
+    "Corliss steam engine",
+    "Corliss",
+    "the Corliss steam engine"
+   ],
+   "paragraph_id": "11_039"
+  },
+  {
+   "id": "5726ec6ff1498d1400e8eff4",
+   "question": "When was the agreement to acquire ABC approved by UPT's board?",
+   "answers": [
+    "June 6, 1951"
+   ],
+   "paragraph_id": "24_018"
+  },
+  {
+   "id": "57097c8fed30961900e841f2",
+   "question": "What did Alec Shelbrooke propose payments of benefits to be made on?",
+   "answers": [
+    "Welfare Cash Card"
+   ],
+   "paragraph_id": "08_020"
+  },
+  {
+   "id": "5725f6e138643c19005acf1c",
+   "question": "What is the most snow Fresno has ever had?",
+   "answers": [
+    "2.2 inches",
+    "2.2 inches (0.06 m)"
+   ],
+   "paragraph_id": "18_020"
+  },
+  {
+   "id": "5725cc38ec44d21400f3d5be",
+   "question": "In 1972, did Norway end up joining the European Union?",
+   "answers": [
+    "in 1972 (though Norway did not end up joining)",
+    "not"
+   ],
+   "paragraph_id": "15_004"
+  },
+  {
+   "id": "5737a25ac3c5551400e51f51",
+   "question": "What causes strain in structures?",
+   "answers": [
+    "stress tensor",
+    "deformations",
+    "The stress tensor"
+   ],
+   "paragraph_id": "47_037"
+  },
+  {
+   "id": "572883a33acd2414000dfa7b",
+   "question": "Where in Central Asia did the Han Chinese move?",
+   "answers": [
+    "Besh Baliq, Almaliq, and Samarqand",
+    "Bukhara"
+   ],
+   "paragraph_id": "36_041"
+  },
+  {
+   "id": "572768d9708984140094dd15",
+   "question": "When did Hulu begin offering ABC's programs for streaming?",
+   "answers": [
+    "July 6, 2009"
+   ],
+   "paragraph_id": "24_079"
+  },
+  {
+   "id": "573004bf947a6a140053cf59",
+   "question": "What percentage of seats did political parties identifying as Islamist win in the Egyptian parliamentary election of 2011-2012?",
+   "answers": [
+    "75% of the total seats",
+    "75%"
+   ],
+   "paragraph_id": "43_015"
+  },
+  {
+   "id": "56d70daa0d65d21400198333",
+   "question": "Rather than Roman numerals, what did the NFL decide to use?",
+   "answers": [
+    "Arabic numerals",
+    "Arabic"
+   ],
+   "paragraph_id": "00_024"
+  },
+  {
+   "id": "572809ab4b864d19001642b0",
+   "question": "What actor played the Valeyard?",
+   "answers": [
+    "Michael Jayston"
+   ],
+   "paragraph_id": "34_022"
+  },
+  {
+   "id": "5730040f947a6a140053cf4d",
+   "question": "When was Al-Banna assassinated?",
+   "answers": [
+    "1949"
+   ],
+   "paragraph_id": "43_014"
+  },
+  {
+   "id": "572829532ca10214002d9fa5",
+   "question": "What was the name of the story from the third Torchwood series?",
+   "answers": [
+    "Children of Earth"
+   ],
+   "paragraph_id": "34_049"
+  },
+  {
+   "id": "56d9c92bdc89441400fdb80f",
+   "question": "What yard line did the Broncos stop the Panthers on in their first offensive drive of Super Bowl 50?",
+   "answers": [
+    "26-yard line",
+    "26"
+   ],
+   "paragraph_id": "00_049"
+  },
+  {
+   "id": "570d4329fed7b91900d45dd9",
+   "question": "What did the finding of gold in Victoria cause?",
+   "answers": [
+    "gold rush",
+    "gold rushes"
+   ],
+   "paragraph_id": "09_016"
+  },
+  {
+   "id": "57287fec4b864d1900164a3d",
+   "question": "Which religion did Kublai prefer?",
+   "answers": [
+    "Buddhism, especially the Tibetan variants",
+    "Buddhism"
+   ],
+   "paragraph_id": "36_032"
+  },
+  {
+   "id": "56e0bab7231d4119001ac35e",
+   "question": "Where was his unfinished project called?",
+   "answers": [
+    "Wardenclyffe Tower project",
+    "Wardenclyffe Tower"
+   ],
+   "paragraph_id": "03_002"
+  },
+  {
+   "id": "5726534d708984140094c26f",
+   "question": "Which diseases do many scientists believe contributed to plague pandemic?",
+   "answers": [
+    "typhus, smallpox and respiratory infections"
+   ],
+   "paragraph_id": "20_016"
+  },
+  {
+   "id": "5709686c200fba1400367f78",
+   "question": "How many people were registered to receive the HD service prior to launch?",
+   "answers": [
+    "40,000"
+   ],
+   "paragraph_id": "08_012"
+  },
+  {
+   "id": "572881022ca10214002da419",
+   "question": "What department did Kublai create to train doctors?",
+   "answers": [
+    "Imperial Academy of Medicine"
+   ],
+   "paragraph_id": "36_035"
+  },
+  {
+   "id": "572a09abaf94a219006aa75b",
+   "question": "Classifying the stages of what is important to mapping aspects of the Amazon?",
+   "answers": [
+    "tree growth"
+   ],
+   "paragraph_id": "16_018"
+  },
+  {
+   "id": "572968cf1d046914007793cc",
+   "question": "What is a synonym for chloroplast DNA?",
+   "answers": [
+    "the plastome",
+    "cpDNA",
+    "plastome"
+   ],
+   "paragraph_id": "39_020"
+  },
+  {
+   "id": "572ff890a23a5019007fcbce",
+   "question": "What do closed rivers serve as after they close?",
+   "answers": [
+    "drainage channels"
+   ],
+   "paragraph_id": "41_022"
+  },
+  {
+   "id": "5733266d4776f41900660715",
+   "question": "Why did Warsaw become the capital of the Commonwealth?",
+   "answers": [
+    "Due to its central location",
+    "its central location",
+    "central location"
+   ],
+   "paragraph_id": "01_023"
+  },
+  {
+   "id": "56be4db0acb8001400a502ed",
+   "question": "Which NFL team represented the NFC at Super Bowl 50?",
+   "answers": [
+    "Carolina Panthers"
+   ],
+   "paragraph_id": "00_000"
+  },
+  {
+   "id": "56d98fbfdc89441400fdb562",
+   "question": "When was Levi's Stadium picked for Super bowl 50?",
+   "answers": [
+    "May 21, 2013"
+   ],
+   "paragraph_id": "00_007"
+  },
+  {
+   "id": "5729723c6aef051400154eeb",
+   "question": "What do chloroplasts in mesophyll cells store carbon dioxide in?",
+   "answers": [
+    "a four-carbon compound"
+   ],
+   "paragraph_id": "39_043"
+  },
+  {
+   "id": "5726dd71f1498d1400e8edd8",
+   "question": "Which three famous British potters are represented the the V&A ceramics collection?",
+   "answers": [
+    "Josiah Wedgwood, William De Morgan and Bernard Leach"
+   ],
+   "paragraph_id": "23_033"
+  },
+  {
+   "id": "5726b0985951b619008f7a94",
+   "question": "Which well-known general abandoned Jamukha's coalition against Temüjin?",
+   "answers": [
+    "Subutai"
+   ],
+   "paragraph_id": "25_013"
+  },
+  {
+   "id": "572914f46aef051400154a48",
+   "question": "Where did Kenyatta visit at the invitation of the President?",
+   "answers": [
+    "China"
+   ],
+   "paragraph_id": "37_022"
+  },
+  {
+   "id": "56de0f6a4396321400ee257f",
+   "question": "Who was the Normans' main enemy in Italy, the Byzantine Empire and Armenia?",
+   "answers": [
+    "Seljuk Turks",
+    "the Pechenegs, the Bulgars, and especially the Seljuk Turks",
+    "the Seljuk Turks"
+   ],
+   "paragraph_id": "02_011"
+  },
+  {
+   "id": "5728245b2ca10214002d9ed6",
+   "question": "Which Australian TV station has run Doctor Who since 1965?",
+   "answers": [
+    "Australian Broadcasting Corporation (ABC)",
+    "Australian Broadcasting Corporation",
+    "the Australian Broadcasting Corporation"
+   ],
+   "paragraph_id": "34_044"
+  },
+  {
+   "id": "571156152419e3140095559c",
+   "question": "Who invented the notion of a steam engine's duty?",
+   "answers": [
+    "Watt"
+   ],
+   "paragraph_id": "11_024"
+  },
+  {
+   "id": "572fc78d04bcaa1900d76d09",
+   "question": "Different committees have what set out in different ways?",
+   "answers": [
+    "functions",
+    "their functions"
+   ],
+   "paragraph_id": "42_019"
+  },
+  {
+   "id": "57377ec7c3c5551400e51f08",
+   "question": "What diagrams are used to simplify particle interactions on a fundamental level?",
+   "answers": [
+    "Feynman",
+    "Feynman diagrams"
+   ],
+   "paragraph_id": "47_020"
+  },
+  {
+   "id": "56e12110e3433e1400422c4b",
+   "question": "What was Tesla's attitude toward the idea that matter could be turned into energy?",
+   "answers": [
+    "antagonistic"
+   ],
+   "paragraph_id": "03_081"
+  },
+  {
+   "id": "56f86e91aef237190062606a",
+   "question": "What artist provided the woodcuts for Luther's Bible?",
+   "answers": [
+    "Lucas Cranach"
+   ],
+   "paragraph_id": "06_055"
+  },
+  {
+   "id": "56bec8243aeaaa14008c942b",
+   "question": "Which former referee served as an analyst for CBS?",
+   "answers": [
+    "Mike Carey",
+    "Carey"
+   ],
+   "paragraph_id": "00_046"
+  },
+  {
+   "id": "572808bf4b864d190016429a",
+   "question": "How many times can a Time Lord regenerate?",
+   "answers": [
+    "12"
+   ],
+   "paragraph_id": "34_021"
+  },
+  {
+   "id": "572828383acd2414000df5c4",
+   "question": "What was the name of the Doctor Who play from the 1980's?",
+   "answers": [
+    "Doctor Who – The Ultimate Adventure"
+   ],
+   "paragraph_id": "34_048"
+  },
+  {
+   "id": "56beae423aeaaa14008c91f7",
+   "question": "How many fumbles did Von Miller force?",
+   "answers": [
+    "two"
+   ],
+   "paragraph_id": "00_002"
+  },
+  {
+   "id": "5725bb34271a42140099d0ca",
+   "question": "Who was NASA's administrator?",
+   "answers": [
+    "James E. Webb"
+   ],
+   "paragraph_id": "14_006"
+  },
+  {
+   "id": "56bec7353aeaaa14008c9410",
+   "question": "What was the name of the single that Coldplay and Beyoncé collaborated on?",
+   "answers": [
+    "\"Hymn for the Weekend\"",
+    "Hymn for the Weekend"
+   ],
+   "paragraph_id": "00_044"
+  },
+  {
+   "id": "56bea9923aeaaa14008c91bb",
+   "question": "What day was the Super Bowl played on?",
+   "answers": [
+    "February 7, 2016",
+    "February 7"
+   ],
+   "paragraph_id": "00_000"
+  },
+  {
+   "id": "572a0a686aef0514001551ef",
+   "question": "What two scientists were proponents of the humoral theory of immunity?",
+   "answers": [
+    "Robert Koch and Emil von Behring",
+    "Robert Koch and Emil von Behring,"
+   ],
+   "paragraph_id": "27_040"
+  },
+  {
+   "id": "573383d0d058e614000b5c38",
+   "question": "Who bought the factory in 2005?",
+   "answers": [
+    "AvtoZAZ"
+   ],
+   "paragraph_id": "01_047"
+  },
+  {
+   "id": "56e7477700c9c71400d76f24",
+   "question": "What is another name to describe the science of teaching?",
+   "answers": [
+    "pedagogy",
+    "formal education"
+   ],
+   "paragraph_id": "05_000"
+  },
+  {
+   "id": "57115f0a50c2381900b54aa9",
+   "question": "What can the exhaust steam not fully do when the exhaust event is insufficiently long?",
+   "answers": [
+    "evacuate the cylinder"
+   ],
+   "paragraph_id": "11_032"
+  },
+  {
+   "id": "56f8094aa6d7ea1400e17391",
+   "question": "When did Luther's writings to spread to France, England and Italy?",
+   "answers": [
+    "1519"
+   ],
+   "paragraph_id": "06_017"
+  },
+  {
+   "id": "57336755d058e614000b5a3c",
+   "question": "What garden was formally only for royalty?",
+   "answers": [
+    "The Saxon Garden",
+    "Saxon Garden"
+   ],
+   "paragraph_id": "01_001"
+  },
+  {
+   "id": "571c8198dd7acb1400e4c0d0",
+   "question": "What distinct quality of combustion was  absent from philogiston theory?",
+   "answers": [
+    "Air",
+    "a substance like wood gains overall weight in burning"
+   ],
+   "paragraph_id": "12_009"
+  },
+  {
+   "id": "57269d745951b619008f77d9",
+   "question": "How long has Radio Tyneside been the voluntary hospital radio service?",
+   "answers": [
+    "since 1951",
+    "1951"
+   ],
+   "paragraph_id": "22_050"
+  },
+  {
+   "id": "57267de1f1498d1400e8e195",
+   "question": "What is \"The Gate\"?",
+   "answers": [
+    "indoor complex",
+    "a new indoor complex"
+   ],
+   "paragraph_id": "22_024"
+  },
+  {
+   "id": "571135b8a58dae1900cd6d0f",
+   "question": "What types of pumps are typically used in industrial boilers?",
+   "answers": [
+    "multi-stage centrifugal",
+    "multi-stage centrifugal pumps"
+   ],
+   "paragraph_id": "11_003"
+  },
+  {
+   "id": "56e7504437bdd419002c3e5e",
+   "question": "What is the role of teachers in education?",
+   "answers": [
+    "facilitate student learning"
+   ],
+   "paragraph_id": "05_008"
+  },
+  {
+   "id": "57293c246aef051400154bb9",
+   "question": "How many people attended the 2003 IPCC meeting?",
+   "answers": [
+    "350"
+   ],
+   "paragraph_id": "38_002"
+  },
+  {
+   "id": "5727f746ff5b5019007d9962",
+   "question": "What type of special Doctor Who shows have been shown each year since 2005?",
+   "answers": [
+    "Christmas Day specials"
+   ],
+   "paragraph_id": "34_008"
+  },
+  {
+   "id": "57373a9fc3c5551400e51e7d",
+   "question": "What is the strongest main interaction?",
+   "answers": [
+    "strong",
+    "strong,",
+    "strong, electromagnetic"
+   ],
+   "paragraph_id": "47_001"
+  },
+  {
+   "id": "56e11ba9cd28a01900c675db",
+   "question": "To what place did he bring the injured pigeons to take care of them?",
+   "answers": [
+    "hotel room",
+    "his hotel room"
+   ],
+   "paragraph_id": "03_072"
+  },
+  {
+   "id": "56bf49993aeaaa14008c95b6",
+   "question": "What was the name of the hotel the Panthers chose to stay in during Super Bowl 50?",
+   "answers": [
+    "Santa Clara Marriott",
+    "the San Jose Marriott",
+    "Marriott"
+   ],
+   "paragraph_id": "00_023"
+  },
+  {
+   "id": "57267383dd62a815002e8552",
+   "question": "What's the climate like in Newcastle?",
+   "answers": [
+    "oceanic",
+    "significantly milder than some other locations"
+   ],
+   "paragraph_id": "22_014"
+  },
+  {
+   "id": "5728de0e2ca10214002da9e0",
+   "question": "What is Kenya known for?",
+   "answers": [
+    "its safaris, diverse climate and geography, and expansive wildlife reserves and national parks",
+    "safaris, diverse climate and geography",
+    "safaris, diverse climate and geography, and expansive wildlife reserves"
+   ],
+   "paragraph_id": "37_001"
+  },
+  {
+   "id": "56f7eddca6d7ea1400e172d8",
+   "question": "When did the lightening event happen?",
+   "answers": [
+    "2 July 1505",
+    "1505"
+   ],
+   "paragraph_id": "06_006"
+  },
+  {
+   "id": "57264e66dd62a815002e811b",
+   "question": "Ciliary rosettes pump water into what to control buoyancy?",
+   "answers": [
+    "the mesoglea",
+    "mesoglea"
+   ],
+   "paragraph_id": "17_011"
+  },
+  {
+   "id": "56f8837aa6d7ea1400e176fd",
+   "question": "What did Luther believe that the soul does after death?",
+   "answers": [
+    "sleeps"
+   ],
+   "paragraph_id": "06_065"
+  },
+  {
+   "id": "5729fc3d1d0469140077969d",
+   "question": "What type of immune cells help to destroy abnormal cells in tumors?",
+   "answers": [
+    "killer T cells"
+   ],
+   "paragraph_id": "27_027"
+  },
+  {
+   "id": "572732f8f1498d1400e8f475",
+   "question": "Where is Genghis Khan's presumed to have been delivered?",
+   "answers": [
+    "Khentii Aimag"
+   ],
+   "paragraph_id": "25_034"
+  },
+  {
+   "id": "56f7e9caaef2371900625c56",
+   "question": "Where did Martin Luther go to school?",
+   "answers": [
+    "University of Erfurt"
+   ],
+   "paragraph_id": "06_004"
+  },
+  {
+   "id": "57094a79efce8f15003a7dc5",
+   "question": "How many of the six total packages available to broadcasters was Setanta awarded?",
+   "answers": [
+    "two"
+   ],
+   "paragraph_id": "08_001"
+  },
+  {
+   "id": "57267b65dd62a815002e86aa",
+   "question": "Would word means burn in the Anglo-Saxon language?",
+   "answers": [
+    "stream"
+   ],
+   "paragraph_id": "22_021"
+  },
+  {
+   "id": "56bf23363aeaaa14008c9532",
+   "question": "What year did a Super Bowl play in the bay area around San Francisco, prior to Super Bowl 50?",
+   "answers": [
+    "1985"
+   ],
+   "paragraph_id": "00_007"
+  }
+ ]
+}

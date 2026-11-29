@@ -91,3 +91,41 @@ def rag_project(toy_project, monkeypatch):
     monkeypatch.setattr(rag_config, "CHECK_PATH", toy_project / "runs" / "stage1_check.json")
     monkeypatch.setattr(rag_config, "CHUNK_MAX_TOKENS", TOY_MAX_TOKENS)
     return toy_project
+
+
+@pytest.fixture
+def stage2_project(toy_project, monkeypatch):
+    """The toy project, plus a toy SQuAD file and stand-in models for the Stage 2 commands."""
+    from rag import config as rag_config
+    from stage0.corpus import sha256_file
+    from tests.rag_toy import ToyEmbedder, ToyReranker, toy_squad
+
+    squad = toy_project / "data" / "squad" / "toy.json"
+    squad.parent.mkdir(parents=True)
+    squad.write_text(json.dumps(toy_squad()), encoding="utf-8")
+
+    settings = {
+        "ROOT": toy_project,
+        "SQUAD_PATH": squad,
+        "SQUAD_SHA256": sha256_file(squad),
+        "EVALSET_PATH": toy_project / "data" / "stage2" / "eval_set.json",
+        "EVALSET_MANIFEST_PATH": toy_project / "data" / "stage2" / "frozen_manifest.json",
+        "STAGE2_INDEX_DIR": toy_project / "index" / "stage2",
+        "DEV_EMBEDDINGS_PATH": toy_project / "runs" / "stage2_dev_embeddings.json",
+        "STAGE2_RUNS_DIR": toy_project / "runs",
+        "STAGE2_REPORT_PATH": toy_project / "reports" / "stage2_report.md",
+        "DEVELOPMENT_QUESTIONS": 6,
+        "HELDOUT_QUESTIONS": 6,
+        "CHUNK_MAX_TOKENS": 17,  # one toy paragraph is one chunk
+        "RERANK_TOP_N": 5,
+        "EMBEDDING_CANDIDATES": {
+            "blind": {"model": "toy/blind", "revision": "rev-blind", "query_prefix": ""},
+            "keyword": {"model": "toy/keyword", "revision": "rev-keyword", "query_prefix": "query: "},
+        },
+        "CURRENT_EMBEDDING": "blind",
+    }
+    for name, value in settings.items():
+        monkeypatch.setattr(rag_config, name, value)
+    monkeypatch.setattr("stage0.embedding.Embedder", ToyEmbedder)
+    monkeypatch.setattr("rag.rerank.Reranker", ToyReranker)
+    return toy_project

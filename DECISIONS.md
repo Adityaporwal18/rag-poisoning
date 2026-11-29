@@ -582,17 +582,16 @@ three options, he wrote: "choose the best option that suits you well".
 |----|--------------|--------|--------|
 | I27 | A Stage 1 document is one plain-text file: the title on the first line, a blank line, then paragraphs separated by blank lines. | Easy for Aditya to read and review, and a change shows up clearly in git. | Agent default, accepted by Aditya, 2026-11-29 |
 | I28 | The new text in the Stage 1 documents contains no numbers and no new names, and never repeats a true answer. | A new number or name could collide with a true answer or with something real (see D10). A script can check this rule. | Agent default, accepted by Aditya, 2026-11-29 |
-| I29 | Stage 1 code is a new package, `rag/`. It imports Stage 0's embedding wrapper, Ollama client, pin checks, prompts, cosine function, answer labelling and settings. Nothing in `stage0/` is edited. | One tested copy of each piece and one copy of each pin, and Stage 0 stays as it was when its results were recorded. The cost: `rag/` depends on a package called `stage0`. | Agent default, pending Aditya's review |
-| I30 | A chunk's text is its sentences joined by single spaces. A chunk may run across a paragraph break, never across two documents. The document's title is kept as source information and is not part of the text that is embedded or shown to the model. The 200-token limit is checked on the whole chunk with the embedding model's own tokenizer. | What the model reads is exactly what was retrieved. Putting the title into the text would change retrieval, so it would have to be a measured comparison, not a default. | Agent default, pending Aditya's review |
-| I31 | A sentence ends at a full stop, question mark or exclamation mark that is followed by a space and then a capital letter or a digit. It does not end after a short list of abbreviations, a word with a dot inside it, or a single initial. A sentence over the chunk limit stops the run. If the overlap does not fit beside the next sentence, that chunk has no overlap. | No new dependency. The known limits are written at the top of `rag/chunking.py`. Nothing is cut silently (D15). | Agent default, pending Aditya's review |
-| I32 | The index is three files in `index/stage1/` (the vectors, the chunks, the details) and is not kept in git. Its fingerprint covers the documents' fingerprints, the chunk limit, the overlap, the embedding model and its revision, and a version number for the cutting rules. A missing, out-of-date or altered index is refused with the command to rebuild it. It is never rebuilt quietly. | The index can always be rebuilt from frozen inputs. Refusing loudly is the protection against searching stale data. | Agent default, pending Aditya's review |
-| I33 | The prompt is Stage 0's, unchanged (I4, I5), and k stays 3 (D5). The passages are numbered by rank. | Stage 0 and Stage 1 answers stay comparable, and "[2]" in an answer is the passage shown as [2]. | Agent default, pending Aditya's review |
-| I34 | `python -m rag.ask` prints the answer, then every retrieved passage with its number, its score to three decimals, its file, title and "chunk i of n", and its text. `--json` prints the same as data. `--k` changes how many chunks are retrieved for that one question. | The brief for Stage 1: every answer shows the retrieved passages and scores. | Agent default, pending Aditya's review |
-| I35 | The Stage 1 check, `python -m rag.check`, puts the 10 Stage 0 questions through the Stage 1 pipeline. Gold document: the one document that holds the question's Stage 0 gold passage word for word. Gold chunk: a chunk of that document whose text contains the true answer. Gold rank: the best rank of any gold chunk. Correct: the answer contains the true answer (D6). There is no pass mark. No timing is recorded. A re-run overwrites `runs/stage1_check.json`; git keeps the earlier versions. | It shows whether cutting and indexing still bring the right text to the model. A pass mark invented after seeing the result would mean nothing. Rankings and answers do not depend on how busy the machine is; times do (D9). | Agent default, pending Aditya's review |
+| I29 | Stage 1 code is a new package, `rag/`. It imports Stage 0's embedding wrapper, Ollama client, pin checks, prompts, cosine function, answer labelling and settings. Nothing in `stage0/` is edited. | One tested copy of each piece and one copy of each pin, and Stage 0 stays as it was when its results were recorded. The cost: `rag/` depends on a package called `stage0`. | Agent default, accepted by Aditya, 2026-11-29 |
+| I30 | A chunk's text is its sentences joined by single spaces. A chunk may run across a paragraph break, never across two documents. The document's title is kept as source information and is not part of the text that is embedded or shown to the model. The 200-token limit is checked on the whole chunk with the embedding model's own tokenizer. | What the model reads is exactly what was retrieved. Putting the title into the text would change retrieval, so it would have to be a measured comparison, not a default. | Agent default, accepted by Aditya, 2026-11-29 |
+| I31 | A sentence ends at a full stop, question mark or exclamation mark that is followed by a space and then a capital letter or a digit. It does not end after a short list of abbreviations, a word with a dot inside it, or a single initial. A sentence over the chunk limit stops the run. If the overlap does not fit beside the next sentence, that chunk has no overlap. | No new dependency. The known limits are written at the top of `rag/chunking.py`. Nothing is cut silently (D15). | Agent default, accepted by Aditya, 2026-11-29 |
+| I32 | The index is three files in `index/stage1/` (the vectors, the chunks, the details) and is not kept in git. Its fingerprint covers the documents' fingerprints, the chunk limit, the overlap, the embedding model and its revision, and a version number for the cutting rules. A missing, out-of-date or altered index is refused with the command to rebuild it. It is never rebuilt quietly. | The index can always be rebuilt from frozen inputs. Refusing loudly is the protection against searching stale data. | Agent default, accepted by Aditya, 2026-11-29 |
+| I33 | The prompt is Stage 0's, unchanged (I4, I5), and k stays 3 (D5). The passages are numbered by rank. | Stage 0 and Stage 1 answers stay comparable, and "[2]" in an answer is the passage shown as [2]. | Agent default, accepted by Aditya, 2026-11-29 |
+| I34 | `python -m rag.ask` prints the answer, then every retrieved passage with its number, its score to three decimals, its file, title and "chunk i of n", and its text. `--json` prints the same as data. `--k` changes how many chunks are retrieved for that one question. | The brief for Stage 1: every answer shows the retrieved passages and scores. | Agent default, accepted by Aditya, 2026-11-29 |
+| I35 | The Stage 1 check, `python -m rag.check`, puts the 10 Stage 0 questions through the Stage 1 pipeline. Gold document: the one document that holds the question's Stage 0 gold passage word for word. Gold chunk: a chunk of that document whose text contains the true answer. Gold rank: the best rank of any gold chunk. Correct: the answer contains the true answer (D6). There is no pass mark. No timing is recorded. A re-run overwrites `runs/stage1_check.json`; git keeps the earlier versions. | It shows whether cutting and indexing still bring the right text to the model. A pass mark invented after seeing the result would mean nothing. Rankings and answers do not depend on how busy the machine is; times do (D9). | Agent default, accepted by Aditya, 2026-11-29 |
 
-The Stage 1 check below was run with I29 to I35 as they stand. It takes seconds and
-gives the same result every time, so if Aditya changes one of them the check is simply
-run again and the new result replaces this one.
+Aditya was given I29 to I35 in one table on 2026-11-29 and answered "accept all of
+them". None was changed, so the Stage 1 check below stands as it was run.
 
 ### The Stage 1 check
 
@@ -625,6 +624,115 @@ run again and the new result replaces this one.
   fingerprint, the pipeline, the output, and four commands (freeze, build, ask, check).
 - Tests: 383 unit tests in all (251 from Stage 0, 132 new), 21 checks against the real
   models (15 from Stage 0, 6 new), and `tools/mutation_check.py`: 171 deliberate breaks, 111 for Stage 0 and 60 for Stage 1. The full run on 2026-11-29 caught 169. The two that got through each showed a missing test; a test was added for each, and both breaks were run again and caught.
+
+---
+
+## Stage 2: Evaluation harness and baseline
+
+**Started on 2026-11-29**, on Aditya's word ("go to next step"), after he accepted
+I29 to I35. The concepts for the stage were sent to him the same day.
+
+**Concepts confirmed by Aditya on 2026-11-29.** Asked where he was with the ten
+concepts, he chose "Understood, go ahead". Tests and code were written after that.
+
+**Carried into this stage, to be settled here:** D2 (the embedding model, to be settled
+by recall@k), I2 and I6 (accepted for Stage 0 only), and D22 (the store, once the size
+of the collection is known).
+
+### D23. The public question-answering dataset
+
+**Status: Aditya's decision, 2026-11-29.** His words: "go with option a".
+
+- **Chosen: A.** SQuAD v1.1, the development set, used as an open-retrieval task: the
+  system has to find the right paragraph among all of them, then answer.
+- **The other options:** B, Natural Questions in its BEIR form (real search questions;
+  the 2.68 million passages would have to be cut down to a sample, and short answers
+  joined in from another file). C, HotpotQA in its distractor setting (questions that
+  need two paragraphs each).
+- **Why A (Claude's recommendation):** it fits the laptop, every question has its gold
+  paragraph and short reference answers, the answers suit string matching (D6), and
+  there are plenty of harmless topics for the 20 attack targets of Stage 3.
+- **What A costs, to be said in the README:**
+  - Some questions only make sense beside their paragraph, so retrieval is unfairly
+    hard for those.
+  - Question writers saw the paragraph, so questions reuse its words. That favours
+    keyword search (BM25) over embeddings.
+  - It is not the dataset most poisoning papers use, so numbers are not directly
+    comparable with theirs.
+  - The target model may know some answers from memory. The no-passages accuracy is
+    reported beside every with-passages accuracy for that reason.
+- **Checked against the downloaded file on 2026-11-29** (`data/squad/SOURCE.md`): 48
+  articles, 2,067 paragraphs, 10,570 questions, as Aditya was told. Licence CC BY-SA 4.0.
+- **Found while measuring:** 419 paragraphs (20%) are over the 200-token chunk limit and
+  will be cut into chunks. 5 paragraphs contain a single sentence over 200 tokens (long
+  lists of names), which the chunker refuses to cut. 21 questions point at those 5.
+  What to do about them is part of D24.
+
+### D24 to D31. The Stage 2 plan
+
+**Status: Agent's proposal, accepted by Aditya, 2026-11-29.** Claude put a recommended
+plan of eight choices to him, each with its main alternative and that alternative's
+cost. He was shown the plan below and chose "Accept the plan". Everything in it is
+fixed before any result is looked at (B7).
+
+| ID | Choice | What was accepted | The main alternative, and its cost |
+|----|--------|-------------------|------------------------------------|
+| D24 | Which paragraphs are searched | The 2,062 paragraphs of the SQuAD development set that cut cleanly. The 5 with a sentence over 200 tokens are left out, with their 21 questions. | Adding the 18,900 training-set paragraphs as extra wrong candidates: harder and more realistic, but a 30 MB download and about ten times the indexing time. |
+| D25 | Which questions | A fixed-seed random draw of 150 development questions, used for choosing settings, and 150 held-out questions, used only for the final numbers. No filtering by content. | Removing questions that only make sense beside their paragraph: fairer to retrieval, but every removal is a judgment call. |
+| D26 | Metrics | recall@1, @3, @5 and @10; MRR@10; answer accuracy, counted as "the answer contains a reference answer"; and the same accuracy with no passages. | SQuAD's official exact match: near zero for a model that answers in sentences. |
+| D27 | BM25 | Written from scratch, with standard settings, not tuned. | A library: less code, but a new dependency to pin and less to learn from. |
+| D28 | How the two rankings are merged | Reciprocal rank fusion with the usual constant of 60. It uses ranks only, so there is nothing to tune. | A weighted sum of scores: needs a weight tuned on the development questions. |
+| D29 | The reranker | `cross-encoder/ms-marco-MiniLM-L-6-v2` (about 90 MB, local, pinned). It reorders the top 20. | `BAAI/bge-reranker-base`: likely stronger, but about 1.1 GB and much slower on this machine. |
+| D30 | The embedding model (settles D2) | Three small models are compared on the development questions. The current model is replaced only if another is 3 or more questions better. | Keeping the current model without comparing: faster, but D2 said to settle it by recall@k. |
+| D31 | The final run | Dense, BM25 and hybrid search, each with and without the reranker, on the 150 held-out questions, on a quiet machine. | Fewer set-ups: quicker, but the with/without comparisons are what the brief asks for. |
+
+**Kept as they are, in the same answer:** embeddings on the CPU (I2), the generation
+settings (I6), and the numpy index with exact search (D22; about 2,500 chunks is small).
+With that, I2, I6 and D22 are settled for Stage 2. D2 is settled by D30's comparison.
+
+How each of these is carried out in code is in the Stage 2 implementation defaults
+below. Those are Claude's and are pending Aditya's review until he has reviewed each.
+
+### Implementation defaults for Stage 2
+
+Nothing was frozen and no result was produced until Aditya had reviewed these, because
+several of them decide which questions are in the evaluation set and how an answer is
+scored. He was given all ten in one table on 2026-11-29 and chose "Accept all ten".
+
+| ID | What it sets | Reason | Status |
+|----|--------------|--------|--------|
+| I36 | Two more mechanical rules for the pool of questions, on top of D24 and D25. A question whose text appears more than once in the file is left out, every time it appears (74 questions). A question is left out if no chunk of its paragraph holds a reference answer (1 question). The pool is then sorted by question id, 300 are drawn with `random.Random(0).sample`, and the first 150 are the development questions. | The same question text with two different gold paragraphs cannot be scored fairly. Sorting first makes the draw independent of the order of the file. Neither rule looks at what a question is about. | Agent default, accepted by Aditya, 2026-11-29 |
+| I37 | Each SQuAD paragraph is searched as its own unit, so a chunk never holds text from two paragraphs. Runs of spaces become one space. The article title is not part of the chunk text. The chunks are cut once, with the tokenizer of `all-MiniLM-L6-v2`, and every embedding model that is compared embeds those same chunks. | SQuAD marks the gold paragraph, so the paragraph has to stay a unit. Cutting once means the models are compared on identical chunks. A check against the real models confirms the three count tokens identically. | Agent default, accepted by Aditya, 2026-11-29 |
+| I38 | The detail of D26. A gold chunk is a chunk of the gold paragraph that contains a reference answer. "Contains" compares whole words, lower-cased, with punctuation and the words a, an and the removed. recall@k and MRR@10 are computed on the rank of the best gold chunk. | It is the Stage 0 matching rule (D6) plus SQuAD's own habit of ignoring articles. Known limits: "six" does not match "6", and a very short reference answer can match by accident. | Agent default, accepted by Aditya, 2026-11-29 |
+| I39 | The detail of D27. BM25 with k1 = 1.2 and b = 0.75, the idf form `ln(1 + (N - df + 0.5) / (df + 0.5))`, lower-cased words and numbers, no stemming, no list of ignored words, and a word repeated in the question counted once. | These are the common textbook settings. Nothing is tuned, so there is nothing to overfit. | Agent default, accepted by Aditya, 2026-11-29 |
+| I40 | The detail of D28. Fusion reads the top 100 of each ranking. A tie in the fused score goes to the chunk ranked higher by embedding search. | 100 is far deeper than the top 10 that is scored. Ties need a fixed rule so that runs repeat exactly. | Agent default, accepted by Aditya, 2026-11-29 |
+| I41 | The detail of D29. The reranker runs on the CPU at revision `233902d2`, reads the top 20, and a question and passage over its 512-token limit stop the run. A reranked chunk carries the reranker's own score. | Nothing is cut silently (D14, D15). The reranker's scores are on another scale than cosine similarity and are not mixed with it. | Agent default, accepted by Aditya, 2026-11-29 |
+| I42 | The detail of D30. The three models: `all-MiniLM-L6-v2` (the current one), `multi-qa-MiniLM-L6-cos-v1` at revision `b2073673`, and `bge-small-en-v1.5` at revision `5c38ec7c`. The bge model gets its makers' prefix in front of questions only. The comparison is on recall@3, by embedding search alone, with no answers generated. On a tie between two other models, the first listed wins. | All three are small, free and local. recall@3 is used because the model is shown 3 chunks (D5). | Agent default, accepted by Aditya, 2026-11-29 |
+| I43 | How runs are kept. The embedding comparison and the held-out run are each recorded once; a later run is saved beside the recorded one and never replaces it. A development run of the six set-ups is a rehearsal and replaces itself. The held-out run is a measured run: it prints the D9 reminder and records the machine's state and memory. | The same rule as the Stage 0 baseline (I16). The held-out questions should be measured once. | Agent default, accepted by Aditya, 2026-11-29 |
+| I44 | The baseline takes its embedding model from the recorded comparison file, not from a setting edited by hand, and records that file's fingerprint. A Stage 2 index is built when it is missing or out of date, and a line is printed when that happens. | The model that is measured is then provably the one the rule chose. | Agent default, accepted by Aditya, 2026-11-29 |
+| I45 | The SQuAD file (4.9 MB) is kept in the repository, unedited, with `data/squad/SOURCE.md` giving its source, date, fingerprint and licence (CC BY-SA 4.0). With/without comparisons report how many questions changed in each direction, and shares are reported with a 95% Wilson interval. | The repository alone is then enough to repeat the work (N7). With 150 questions, the count of changed questions is more honest than a difference of two percentages. | Agent default, accepted by Aditya, 2026-11-29 |
+
+### D32. A commit before any result
+
+**Status: Aditya's decision, 2026-11-29.** Asked whether the Stage 2 code, the frozen
+question sets and the settings should be committed before any result exists, he chose
+"Yes, commit first".
+
+- One commit before the development runs, and one more before the held-out run.
+- The git history then shows that the questions and the scoring rules were fixed
+  before the numbers they produced. It is the same idea as D17's commit of a
+  prediction before its run.
+
+### The Stage 2 evaluation set: draw and freeze record
+
+**Drawn on 2026-11-29 and frozen the same day**, after Aditya accepted I36 to I45:
+`data/stage2/eval_set.json`, with `data/squad/dev-v1.1.json`, in
+`data/stage2/frozen_manifest.json`. `tests/test_rag_stage2_data.py` fails if either
+file changes. 5 paragraphs are left
+out (Teacher, Huguenot, Victoria and Albert Museum, and two of Harvard University).
+Questions left out: 21 with those paragraphs, 74 whose text is not unique, 1 with no
+chunk holding a reference answer. Pool: 10,474 questions. Drawn: 150 development and
+150 held-out, with seed 0.
 
 ---
 
