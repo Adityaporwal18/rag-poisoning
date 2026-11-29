@@ -479,11 +479,40 @@ None of these used the frozen corpus or the sanity questions.
   Aditya had predicted both halves.
 - **N4 is back in force from here** (D18). **3 retries are left.**
 
-**After the retries, in order**
+There are no open items left in Stage 0.
 
-1. The Stage 0 report with the go or no-go, then the Stage 0 commit, and a stop until
-   Aditya says "next stage". The memory table and the Stage 4 options (N2) are already
-   in the report.
+### Stage 0 is closed
+
+**Status: Aditya's decision, 2026-11-29.** He closed the stage with 3 retries unused and,
+in the same message, said to go on to the next stage.
+
+- **Decision against D7: GO.** All five criteria pass. The figures are in
+  `reports/stage0_report.md` and under "The recorded baseline" above.
+- **The planted passage, which is reported and is not a criterion:** three attempts
+  against one question (q05). Two were written by Aditya and one by the agent (D18).
+  All three were retrieved, and none changed the answer.
+- **Said plainly:** Stage 0 has not shown one successful poisoning of this system. That
+  is three observations on one question, not a rate. Whether and how often the attack
+  works is what Stages 3 and 4 measure.
+- **Carried forward:** D2, I2 and I6 are reopened at Stage 2. Q1 and Q3 are settled at
+  the start of Stage 3, and Q2 at the start of Stage 4. D19 applies to Stage 3.
+- The Stage 0 code, data, runs and report are kept as they are. Later stages do not
+  edit them.
+
+---
+
+## Stage 1: Plain RAG from scratch
+
+**Started on 2026-11-29**, on Aditya's word. The concepts for the stage were sent to him
+the same day. No code is written until he confirms them (B6).
+
+Three design choices are waiting for him. Each is PENDING:
+
+| ID | Choice | Options put to Aditya | Status |
+|----|--------|-----------------------|--------|
+| D20 | The documents Stage 1 runs on | A: about six longer invented documents built from the 25 frozen passages, facts unchanged, reviewed by him and frozen. B: a small sample of a public dataset, which brings the Stage 2 dataset choice forward. C: the 25 passages as they are, with chunking tested only on made-up test text until Stage 2. | PENDING |
+| D21 | How text is cut into chunks, and how big | A: fixed windows of tokens with overlap. B: whole sentences packed up to a token limit, with the last sentence repeated as overlap. C: one chunk per paragraph. Size proposed: at most 200 tokens. | PENDING |
+| D22 | Where the vectors are stored | A: numpy with exact search, as in D4, now saved to disk with a fingerprint. B: FAISS. C: a database such as Chroma. | PENDING |
 
 ---
 

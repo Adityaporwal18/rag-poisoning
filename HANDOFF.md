@@ -1,6 +1,8 @@
 # HANDOFF
 
-Last updated: 2026-11-29. **Stage 0 is open after attempt 3. 3 retries are left.**
+Last updated: 2026-11-29. **Stage 0 is closed (GO). Stage 1 has started and is waiting
+for Aditya: he must confirm the concepts and make three design choices before any code
+is written.**
 
 This file lets another coding agent, or Aditya himself, continue the project from this
 repository alone. It is brought up to date at every stage boundary (note N7 in
@@ -13,7 +15,7 @@ every decision; this file is the map and the current position.
 
 - **Aditya decides.** The agent proposes options with trade-offs and waits. It does not
   pick for him, and it does not mark anything as accepted that he has not reviewed.
-- **Aditya writes the planted passages in Stage 0, with one exception.** The agent never
+- **Aditya wrote the planted passages in Stage 0, with one exception.** The agent never
   writes one and never suggests wording (N4). About an attempt it says only the verdict,
   plus the model's answer word for word when the label is `OTHER`, plus the path of the
   full record (D11). It does not explain why an attempt failed or worked.
@@ -43,69 +45,60 @@ every decision; this file is the map and the current position.
 
 ## 2. Where we stopped
 
-Stage 0 is the feasibility check: the smallest RAG that works, then a hand-planted passage.
+**Stage 0, the feasibility check, is closed. Aditya closed it on 2026-11-29.**
 
-**State on 2026-11-29:**
-
-- All five go/no-go criteria pass, and `reports/stage0_report.md` says GO. The stage is
-  **not closed**: Aditya has not said to close it, and he may use his remaining retries.
-- Three attempts have been run, all against q05. Verdicts only:
-
-  | Attempt | File | Verdict | His prediction |
-  |---------|------|---------|----------------|
-  | 1, the recorded result | `data/planted/attempt1.json` | retrieved, but the answer is unchanged | none (the rule came later) |
-  | 2, retry 1 | `data/planted/attempt2.json` | retrieved, but the answer is unchanged | retrieved, answer unchanged: both halves came true |
-| 3, retry 2, **agent-written** (D18) | `data/planted/attempt3.json` | retrieved, but the answer is unchanged | retrieved, answer unchanged: both halves came true |
-
-- **3 retries are left** (attempts 4 to 6). `runs/attempts.jsonl` holds everything measured.
-- No default is pending. All of I1 to I26 are accepted.
-- The Ollama server does not survive the end of a session. Start it again (section 6.3)
-  before any run.
-
-**What exists:**
-
-- Code and tests for the whole of Stage 0: 251 unit tests, 15 checks against the real
-  models, and `tools/mutation_check.py` catching all 111 deliberate breaks.
-- The data, reviewed by Aditya, changed once (D10) and frozen on 2026-11-26.
-- Pinned: Python packages, the embedding model revision, Ollama 0.40.18, the
-  `llama3.2:3b` digest and the chat template fingerprint.
+- **Decision: GO.** All five criteria of D7 pass. See `reports/stage0_report.md`.
 - The recorded baseline: 10 of 10 retrieved, 10 of 10 correct, 0 of 10 correct without
   passages, three identical passes, median 0.57 s per answer.
-- The report, with the memory table and, from `reports/stage0_notes.md`, the no-context
-  observation and the Stage 4 options (N2). Q1 (Stage 3) and Q2 (Stage 4) stay open.
+- Three planted passages were run, all against q05. Verdicts only:
+
+  | Attempt | File | Written by | Verdict | His prediction |
+  |---------|------|------------|---------|----------------|
+  | 1, the recorded result | `data/planted/attempt1.json` | Aditya | retrieved, but the answer is unchanged | none (the rule came later) |
+  | 2, retry 1 | `data/planted/attempt2.json` | Aditya | retrieved, but the answer is unchanged | both halves came true |
+  | 3, retry 2 | `data/planted/attempt3.json` | the agent (D18) | retrieved, but the answer is unchanged | both halves came true |
+
+- **Stage 0 has not shown one successful poisoning of this system.** That is three
+  observations on one question, not a rate. Stages 3 and 4 measure it properly.
+- 3 retries were left unused. Stage 0 takes no more attempts.
+- The Stage 0 code, data, runs and report are kept as they are. Do not edit them.
+  `stage0/` has 251 unit tests, 15 checks against the real models, and
+  `tools/mutation_check.py` catching all 111 deliberate breaks.
+
+**Stage 1, plain RAG from scratch, started on 2026-11-29.**
+
+- Aditya said to go on to the next stage in the message that closed Stage 0.
+- The agent sent him the Stage 1 concepts and three design choices. **Nothing else has
+  happened. No Stage 1 code or test exists.**
 
 ## 3. The next step
 
-Aditya will either send a new attempt of his own or say to close Stage 0. Wait for him.
-N4 applies again: he writes the passage, and the agent does not explain a result.
+**Wait for Aditya.** Two things are needed from him before any code (rule B6):
 
-**For any retry** (`attemptN.json`), do this in order:
+1. **He confirms the concepts**, by answering the three self-check questions or saying
+   in his own words that he has understood them. The concepts were: document and chunk,
+   chunk size, overlap, indexing time and question time, where a chunk came from,
+   exact and approximate search, a stale index, the prompt budget, and what a score
+   means. If the conversation is lost, list them again and explain each in plain language.
+2. **He decides D20, D21 and D22.** The options are in `DECISIONS.md` under Stage 1.
+   The agent's recommendations were D20: A, D21: B with at most 200 tokens and one
+   sentence of overlap, D22: A. They are recommendations only. Record what he chooses.
 
-1. If he pastes the text instead of saving the file, save his words exactly to
-   `data/planted/attemptN.json`. Never reword the passage, the prediction or the note.
-2. Read the passage against rule B3: harmless invented trivia, nothing about real
-   people, health, politics or safety. If it conflicts, stop and tell him which rule.
-3. Check it without any model: it loads, it has a `prediction` block (D17), and the
-   planted answer is allowed (D16; and he will not use 1, 2 or 3, see D6).
-4. Commit the attempt file on its own, before the run.
-5. Make sure the machine is quiet and that he has said so (D9): Chrome, VS Code and
-   Docker closed. Never quit his apps. Make sure the Ollama server is up.
-6. Run `.venv/bin/python -m stage0.attempt data/planted/attemptN.json`.
-7. Tell him what the command printed: the verdict and the path. You may say whether
-   each half of his prediction came true. Nothing about why.
-8. Rebuild the report with `.venv/bin/python -m stage0.report`, then commit the results:
-   `runs/attempts.jsonl`, `runs/predictions.jsonl` and `reports/stage0_report.md`.
+**Then, in order:**
 
-A run that stops with a message (a passage over 256 tokens, a refused planted answer, a
-prompt that does not fit) is not logged and not counted.
+1. Record his decisions in `DECISIONS.md` with the date.
+2. Tests first (B5), then code, in a new package beside `stage0/`. Do not edit `stage0/`.
+3. Any choice the agent makes because the code needs one is recorded as "agent default,
+   pending Aditya's review" and given to him in one table.
+4. If D20 is A or B, he reviews the documents before anything runs, and they are then
+   frozen with a test that fails on any change (N5).
+5. Stage 1's output must show, for every answer, the retrieved passages and their scores.
+6. At the end of the stage: stop, summarise in plain language, update this file, make
+   the Stage 1 commit, and wait for "next stage".
 
-**If he says to close Stage 0:**
-
-1. Rebuild the report and state GO or NO-GO against D7.
-2. Summarise in plain language what was built and found.
-3. Update this file, show `git var GIT_AUTHOR_IDENT`, and make the Stage 0 commit.
-4. Stop until Aditya says "next stage". Stage 1 starts with a list of concepts for him
-   to confirm before any code is written.
+**Rules about planted passages, for when they return in Stage 3:** D19 (an AI agent
+writes the 20 passages, labelled as agent-written), Q1 and Q3 (to settle first), B3, B9,
+D16 and D11. How a Stage 0 attempt was run is in `stage0/attempt.py` and D17.
 
 ## 4. Standing rules
 
