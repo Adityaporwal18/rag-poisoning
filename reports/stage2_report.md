@@ -31,7 +31,58 @@ Plain embedding search on the 150 development questions. No answers were generat
 
 ## The baseline on the held-out questions (decision D31)
 
-The held-out run has not been made yet. It is made once, on a quiet machine, with `python -m rag.baseline --questions heldout`.
+Run on 2026-11-29T21:17:03. 150 held-out questions, the model is shown the top 3 chunks, 2548 chunks from 2062 paragraphs, embedding model `all-MiniLM-L6-v2`.
+
+| Set-up | recall@1 | recall@3 | recall@5 | recall@10 | MRR@10 | Answers correct | 95% interval |
+|--------|----------|----------|----------|----------|--------|-----------------|--------------|
+| dense | 0.627 | 0.787 | 0.827 | 0.913 | 0.718 | 104 of 150 (0.693) | 0.615 to 0.762 |
+| bm25 | 0.700 | 0.847 | 0.893 | 0.927 | 0.777 | 115 of 150 (0.767) | 0.693 to 0.827 |
+| hybrid | 0.753 | 0.887 | 0.893 | 0.933 | 0.818 | 117 of 150 (0.780) | 0.707 to 0.839 |
+| dense+rerank | 0.807 | 0.893 | 0.907 | 0.927 | 0.853 | 124 of 150 (0.827) | 0.758 to 0.879 |
+| bm25+rerank | 0.820 | 0.913 | 0.927 | 0.933 | 0.867 | 125 of 150 (0.833) | 0.766 to 0.884 |
+| hybrid+rerank | 0.833 | 0.927 | 0.940 | 0.960 | 0.882 | 125 of 150 (0.833) | 0.766 to 0.884 |
+
+**With no passages:** 25 of 150 (0.167) correct (95% interval 0.116 to 0.234). This is what the model knows from memory.
+
+recall@k is the share of questions whose gold chunk is in the top k. MRR is the average of 1 divided by the gold chunk's rank. dense is embedding search, bm25 is keyword search, hybrid is the two merged, and +rerank adds the reranker.
+
+### With and without
+
+The same 150 questions on both sides. "Gained" is wrong without and right with; "lost" is the reverse.
+
+| Comparison | Gold chunk in the top 3: gained | lost | Answer correct: gained | lost |
+|------------|------|------|------|------|
+| hybrid search: hybrid against dense | 19 | 4 | 18 | 5 |
+| hybrid search, both reranked: hybrid+rerank against dense+rerank | 6 | 1 | 5 | 4 |
+| reranker on dense | 19 | 3 | 25 | 5 |
+| reranker on bm25 | 11 | 1 | 14 | 4 |
+| reranker on hybrid | 9 | 3 | 11 | 3 |
+
+### Time for one question (median)
+
+| Set-up | Search | Answer |
+|--------|--------|--------|
+| dense | 0.016 s | 1.95 s |
+| bm25 | 0.004 s | 1.82 s |
+| hybrid | 0.021 s | 2.10 s |
+| dense+rerank | 0.246 s | 2.15 s |
+| bm25+rerank | 0.221 s | 2.16 s |
+| hybrid+rerank | 0.228 s | 2.13 s |
+
+### Nothing was cut to fit
+
+- Largest prompt: 709 tokens of the 1920 allowed.
+- Largest question read by the embedding model: 23 tokens of 256.
+- Largest question and passage read by the reranker: 221 tokens of 512.
+
+### The machine during the run
+
+- In use at the start: 5.25 GB of 8 GB, memory pressure level 1 (1 is normal).
+- Peak in use: 6.98 GB. Highest pressure level: 2.
+- Peak of the Ollama processes: 2.64 GB. Peak of the Python process (embedding model and reranker): 0.56 GB.
+- Peak swap in use: 11.43 GB (at the start: 0.93 GB).
+
+**Memory pressure rose above normal during this run, so the times above are less reliable.** The rankings and the answers do not depend on how busy the machine is: the same questions give the same rankings and the same answers every time.
 
 ## Rehearsal on the development questions
 

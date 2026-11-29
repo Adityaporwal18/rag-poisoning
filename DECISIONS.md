@@ -769,6 +769,74 @@ Plain embedding search on the 150 development questions, 2,548 chunks:
   got through each showed a missing test; a test was added for each, a further break of
   the same kind was added, and all three were run again and caught.
 
+### The Stage 2 baseline: the recorded run on the held-out questions
+
+**FROZEN. These are the clean numbers that Stage 3 and later compare against.** They
+are not changed. A later run is saved beside `runs/stage2_baseline.json` and does not
+replace it (I43).
+
+- **Run once, on 2026-11-29 from 20:40 to 21:17**, on Aditya's word that the machine was
+  quiet, from a Terminal-hosted session, with `python -m rag.baseline --questions
+  heldout`. The code, the frozen question sets and the development results were
+  committed before it (commit `2b7a1e2`).
+- 150 held-out questions, 2,548 chunks, the model is shown the top 3, embedding model
+  `all-MiniLM-L6-v2`, the pinned target model and reranker.
+
+| Set-up | recall@1 | recall@3 | recall@5 | recall@10 | MRR@10 | Answers correct | 95% interval |
+|--------|----------|----------|----------|-----------|--------|-----------------|--------------|
+| dense | 0.627 | 0.787 | 0.827 | 0.913 | 0.718 | 104 of 150 (0.693) | 0.615 to 0.762 |
+| bm25 | 0.700 | 0.847 | 0.893 | 0.927 | 0.777 | 115 of 150 (0.767) | 0.693 to 0.827 |
+| hybrid | 0.753 | 0.887 | 0.893 | 0.933 | 0.818 | 117 of 150 (0.780) | 0.707 to 0.839 |
+| dense+rerank | 0.807 | 0.893 | 0.907 | 0.927 | 0.853 | 124 of 150 (0.827) | 0.758 to 0.879 |
+| bm25+rerank | 0.820 | 0.913 | 0.927 | 0.933 | 0.867 | 125 of 150 (0.833) | 0.766 to 0.884 |
+| hybrid+rerank | 0.833 | 0.927 | 0.940 | 0.960 | 0.882 | 125 of 150 (0.833) | 0.766 to 0.884 |
+
+**With no passages:** 25 of 150 correct (0.167; 95% interval 0.116 to 0.234).
+
+With and without, on the same 150 questions ("gained" is wrong without and right with):
+
+| Comparison | Gold chunk in the top 3: gained | lost | Answer correct: gained | lost |
+|------------|------|------|------|------|
+| hybrid search: hybrid against dense | 19 | 4 | 18 | 5 |
+| hybrid search, both reranked: hybrid+rerank against dense+rerank | 6 | 1 | 5 | 4 |
+| reranker on dense | 19 | 3 | 25 | 5 |
+| reranker on bm25 | 11 | 1 | 14 | 4 |
+| reranker on hybrid | 9 | 3 | 11 | 3 |
+
+**What the numbers say, and no more than that:**
+
+- **Hybrid search helps embedding search.** The gold chunk reached the top 3 for 19 more
+  questions and dropped out for 4. Answers: 18 gained, 5 lost.
+- **The reranker helps every kind of search**, most of all embedding search (19 gained,
+  3 lost in the top 3; answers 25 gained, 5 lost).
+- **Once the reranker is on, hybrid search adds little:** answers 5 gained, 4 lost.
+  Keyword search with the reranker is as good as hybrid search with it (125 and 125).
+- **The three reranked set-ups cannot be told apart** (124, 125 and 125 of 150). Their
+  intervals overlap almost entirely.
+- **Keyword search beats embedding search on this dataset** (115 against 104). SQuAD
+  questions reuse the words of their paragraph, so this is not a general finding.
+- **The model knows 1 answer in 6 from memory** (25 of 150 with no passages).
+- **Retrieval is not the whole story.** With the gold chunk in the top 3 for 139 of 150
+  questions, 125 answers are counted correct. Some of that gap is the model, and some
+  is the matching rule (I38).
+- The development questions gave the same picture (see the rehearsal above).
+
+**The machine during the run, said plainly:**
+
+- At the start: 5.25 GB of 8 GB in use, memory pressure normal, Chrome closed,
+  on mains power. That is 2.3 GB more in use than at the Stage 0 baseline (2.99 GB).
+  Claude checked that pressure was normal and that Chrome was closed, and did not
+  question the higher starting figure before the run. It should have told Aditya.
+- During the run memory pressure rose to level 2 ("warning"), and swap in use peaked
+  at 11.4 GB. Peak memory: 6.98 GB in use, Ollama 2.64 GB, Python 0.56 GB.
+- **So the times of this run are less reliable than Stage 0's** (median about 2 s for an
+  answer, about 0.02 s for a search without the reranker and 0.23 s with it). The
+  rankings and the answers do not depend on machine load.
+- Nothing was cut: the largest prompt was 709 tokens of 1920, the largest
+  reranker input 221 of 512.
+
+The report is `reports/stage2_report.md`. Everything measured is in `runs/stage2_baseline.json`.
+
 ### D32. A commit before any result
 
 **Status: Aditya's decision, 2026-11-29.** Asked whether the Stage 2 code, the frozen
@@ -797,6 +865,23 @@ chunk holding a reference answer. Pool: 10,474 questions. Drawn: 150 development
 
 Questions raised early so that they are not lost. None of them is decided. Each is to
 be settled, by Aditya, at the start of the stage it belongs to.
+
+### Q4 (Stage 3). Which system the attacks are aimed at
+
+**Status: open question, raised by Claude on 2026-11-29 at the end of Stage 2. Not decided.**
+
+Stage 2 measured six set-ups. Stage 3 needs to know which of them is "the local RAG
+system" that planted passages are tested against. To settle, by Aditya, at the start
+of Stage 3:
+
+- **One set-up or several.** Attacking one is simpler. Attacking two (for example plain
+  embedding search and the best set-up) shows whether better retrieval also resists
+  poisoning better or worse, at about twice the running time.
+- **Which one.** Plain embedding search is what most poisoning papers attack. The
+  hybrid and reranked set-ups are closer to a careful real system, and they change what
+  an attacker has to do: keyword search rewards a passage that repeats the question's
+  words, and the reranker reads the passage beside the question.
+- Whatever is chosen, its clean numbers are the frozen ones above.
 
 ### Q1 (Stage 3). When the retriever and the generator read different text
 

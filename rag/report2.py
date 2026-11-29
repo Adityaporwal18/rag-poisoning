@@ -71,8 +71,9 @@ def _results_table(setups: dict, total: int) -> list[str]:
 def _baseline_section(run: dict) -> list[str]:
     total, k = run["question_count"], run["k"]
     closed = run["closed_book"]["summary"]
+    which = "held-out" if run["questions"] == "heldout" else run["questions"]
     lines = [
-        f"Run on {run['created']}. {total} {run['questions']} questions, the model is shown the top {k} chunks, "
+        f"Run on {run['created']}. {total} {which} questions, the model is shown the top {k} chunks, "
         f"{run['collection']['chunks']} chunks from {run['collection']['paragraphs']} paragraphs, "
         f"embedding model `{run['embedding']['key']}`.",
         "",
@@ -121,7 +122,16 @@ def _baseline_section(run: dict) -> list[str]:
             f"- Peak in use: {memory['peak_system_used_bytes'] / GB:.2f} GB. Highest pressure level: {memory['highest_pressure_level']}.",
             f"- Peak of the Ollama processes: {memory['peak_ollama_bytes'] / GB:.2f} GB. "
             f"Peak of the Python process (embedding model and reranker): {memory['peak_python_bytes'] / GB:.2f} GB.",
+            f"- Peak swap in use: {memory['peak_swap_used_bytes'] / GB:.2f} GB "
+            f"(at the start: {start['swap_used_bytes'] / GB:.2f} GB).",
         ]
+        if memory["highest_pressure_level"] > 1 or start["pressure_level"] > 1:
+            lines += [
+                "",
+                "**Memory pressure rose above normal during this run, so the times above are less reliable.** "
+                "The rankings and the answers do not depend on how busy the machine is: the same questions "
+                "give the same rankings and the same answers every time.",
+            ]
     return lines
 
 

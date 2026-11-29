@@ -390,6 +390,25 @@ def test_the_report_after_the_held_out_run_has_every_set_up_and_the_control(stag
     assert "fake-reranker" in report and "rev-keyword" in report
 
 
+def test_the_report_says_so_when_the_machine_was_under_memory_pressure(stage2_project, monkeypatch, capsys):
+    ready_for_baseline(monkeypatch)
+    baseline.main(["--questions", "heldout"])
+    report2.main([])
+    calm = rag_config.STAGE2_REPORT_PATH.read_text()
+    assert "less reliable" not in calm
+    assert "held-out questions" in calm and "heldout questions" not in calm
+
+    path = rag_config.STAGE2_RUNS_DIR / "stage2_baseline.json"
+    run = json.loads(path.read_text())
+    run["memory"]["highest_pressure_level"] = 2
+    run["memory"]["peak_swap_used_bytes"] = 11 * 1024**3
+    path.write_text(json.dumps(run), encoding="utf-8")
+    report2.main([])
+    pressed = rag_config.STAGE2_REPORT_PATH.read_text()
+    assert "less reliable" in pressed
+    assert "Peak swap in use: 11.00 GB" in pressed
+
+
 def test_the_report_needs_the_embedding_comparison(stage2_project, capsys):
     assert report2.main([]) == 2
     assert "rag.compare_embeddings" in capsys.readouterr().err

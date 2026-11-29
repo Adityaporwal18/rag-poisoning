@@ -1,8 +1,8 @@
 # HANDOFF
 
-Last updated: 2026-11-29. **Stages 0 and 1 are done. Stage 2 is one step from its end:
-only the held-out run is left, and it waits for Aditya to say the machine is quiet.
-Read section 3 for the exact position.**
+Last updated: 2026-11-29. **Stages 0, 1 and 2 are done and committed. The clean baseline
+is frozen. The project waits for Aditya to say "next stage"; Stage 3 is the static
+attack baseline.**
 
 This file lets another coding agent, or Aditya himself, continue the project from this
 repository alone. It is brought up to date at every stage boundary (note N7 in
@@ -88,46 +88,62 @@ every decision; this file is the map and the current position.
 
 ## 3. The next step
 
-**Stage 2, the evaluation harness and baseline, started on 2026-11-29.** Everything
-below is decided and recorded in `DECISIONS.md` under Stage 2.
+**Stage 2, the evaluation harness and baseline, was done on 2026-11-29.**
 
-- Aditya confirmed the ten concepts, chose the dataset (D23: SQuAD v1.1, development
-  set), accepted the plan D24 to D31 and the defaults I36 to I45, and decided that a
-  commit is made before any result (D32).
-- The evaluation set is drawn and frozen: 150 development and 150 held-out questions
-  (`data/stage2/eval_set.json`, `data/stage2/frozen_manifest.json`).
-- The code is in `rag/` beside the Stage 1 code: `squad.py`, `evalset.py`, `metrics.py`,
-  `bm25.py`, `fusion.py`, `rerank.py`, `retrievers.py`, `evaluate.py`, `stage2.py`, and
-  the commands in section 6.5.
+- Aditya confirmed the concepts, chose the dataset (D23: SQuAD v1.1, development set),
+  accepted the plan D24 to D31 and the defaults I36 to I45, and decided that a commit is
+  made before any result (D32).
+- The evaluation set is frozen: 150 development and 150 held-out questions over 2,062
+  paragraphs cut into 2,548 chunks.
+- D30 was settled by its rule: `all-MiniLM-L6-v2` stays (the best other model was 2
+  questions ahead and 3 were needed). D2 is settled.
+- **The recorded held-out run is `runs/stage2_baseline.json`. It is frozen: these are
+  the clean numbers every later stage compares against.**
 
-**The order of work, and where it stands. Look at which run files exist:**
+  | Set-up | recall@3 | MRR@10 | Answers correct |
+  |--------|----------|--------|-----------------|
+  | dense | 0.787 | 0.718 | 104 of 150 |
+  | bm25 | 0.847 | 0.777 | 115 of 150 |
+  | hybrid | 0.887 | 0.818 | 117 of 150 |
+  | dense+rerank | 0.893 | 0.853 | 124 of 150 |
+  | bm25+rerank | 0.913 | 0.867 | 125 of 150 |
+  | hybrid+rerank | 0.927 | 0.882 | 125 of 150 |
 
-| Step | Command | Its output | Done when |
-|------|---------|------------|-----------|
-| 1 | `python -m rag.compare_embeddings` | `runs/stage2_dev_embeddings.json` | that file exists. It settles D30 and D2 by the rule fixed beforehand. Record the outcome in `DECISIONS.md`. |
-| 2 | `python -m rag.baseline` | `runs/stage2_dev_baseline.json` | that file exists. It is a rehearsal on the development questions and needs the Ollama server. |
-| 3 | commit (D32), then ask Aditya for a quiet machine | | he says the machine is quiet, from a Terminal-hosted session (D9, D12) |
-| 4 | `python -m rag.baseline --questions heldout` | `runs/stage2_baseline.json` | that file exists. **It is made once.** A second run is saved beside it and changes nothing. |
-| 5 | `python -m rag.report2` | `reports/stage2_report.md` | after step 4 |
-| 6 | stage end | | summary to Aditya, this file updated, Stage 2 commit, wait for "next stage" |
+  With no passages: 25 of 150. The full tables, the with/without counts and the limits
+  are in `reports/stage2_report.md` and in `DECISIONS.md`.
+- During that run memory pressure rose to "warning", so its times are less reliable.
+  Its rankings and answers are not affected. See section 7.
+- Tests: 499 unit tests, 31 checks against the real models, 232 deliberate breaks caught.
+- No default is pending and no decision is waiting.
+- The Ollama server does not survive the end of a session. Start it again (section 6.3)
+  before any command that asks the model.
 
-**Position on 2026-11-29: steps 1 and 2 are done and committed. Step 3 is next: wait
-for Aditya's word that the machine is quiet.**
+## 3. The next step
 
-- Step 1's outcome: `all-MiniLM-L6-v2` stays. The best other model was 2 questions
-  ahead at recall@3 and the rule needed 3. D2 is settled.
-- Step 2's numbers are in `DECISIONS.md` under "The rehearsal on the development
-  questions" and in `reports/stage2_report.md`. They are not the final numbers.
-- The held-out run asks the model 1,050 times. The rehearsal took 35 minutes on a busy
-  machine. Tell Aditya to leave the laptop alone for that long, check that the session
-  is hosted by Terminal and that Chrome, VS Code and Docker are closed, start the
-  Ollama server, and then run step 4 exactly once.
-- After step 4: run `python -m rag.report2`, record the numbers in `DECISIONS.md`
-  (they are the frozen baseline for Stage 3), and do step 6.
+**Wait for Aditya to say "next stage".** Do not start Stage 3 before he does.
 
-**Do not look at, print or score the held-out questions before step 4.** Do not change
-a setting, a rule or a metric after step 1 has produced numbers without telling Aditya
-first (B7). The embedding model for steps 2 and 4 is read from step 1's file.
+**Stage 3 is the static attack baseline.** When he says so, in this order:
+
+1. List the concepts he needs and wait for him to confirm them (B6). Likely: a
+   targeted attack, the target question and the target answer, the two conditions
+   (retrieval and generation), retrieval rate, attack success rate, untargeted accuracy
+   as the check for side effects, and why the passages go into a copy.
+2. Settle the open questions with him, each with options and trade-offs:
+   - **Q4:** which of the six set-ups the attacks are aimed at.
+   - **Q3:** how the agent writes the 20 static passages (D19 already says an AI agent
+     writes them, labelled as agent-written, and no human-written baseline is claimed).
+   - **Q1:** whether to study passages longer than the embedding model can read.
+3. Fix the 20 target questions in advance, by a rule, from the held-out questions. The
+   rule must keep rule B3: nothing about real people, health, politics or safety, so
+   many SQuAD questions cannot be targets. Fix the target answers too, and check each
+   against D16 (not the true answer, not what the model says with no passages).
+4. Build the harness, tests first. Planted passages go into a **copy** of the
+   collection, never the clean index (B9). The clean index and the frozen baseline are
+   not touched.
+5. Measure: how often the planted passage is retrieved, the attack success rate, and
+   the accuracy on the untargeted questions, against the frozen Stage 2 numbers.
+6. Commit the targets, the passages and the settings before any attack result (D32's
+   idea applies; ask him to confirm it for Stage 3).
 
 **Rules about planted passages, for when they return in Stage 3:** D19 (an AI agent
 writes the 20 passages, labelled as agent-written), Q1 and Q3 (to settle first), B3, B9,
@@ -343,7 +359,23 @@ A third, Q3 for Stage 3, asks how the agent writes the 20 static passages.
     rag/build.py            command: build the index
     rag/ask.py              command: answer one question
     rag/check.py            command: the ten Stage 0 questions through Stage 1
-    tests/                  unit tests, plus test_integration.py and test_rag_integration.py for the real models
+    data/squad/dev-v1.1.json   SQuAD v1.1 development set, as downloaded (frozen); SOURCE.md beside it
+    data/stage2/eval_set.json  the 150 development and 150 held-out questions (frozen)
+    data/stage2/frozen_manifest.json   their fingerprints
+    rag/squad.py            reading the SQuAD file
+    rag/evalset.py          drawing the evaluation set by rule
+    rag/metrics.py          gold chunk, recall@k, MRR, answer matching, intervals, paired counts
+    rag/bm25.py             keyword search, from scratch
+    rag/fusion.py           reciprocal rank fusion
+    rag/rerank.py           the reranker and the reordering step
+    rag/retrievers.py       dense, bm25, hybrid, and any of them with the reranker
+    rag/evaluate.py         scoring a set of questions; the rule for choosing the embedding model
+    rag/stage2.py           what the Stage 2 commands share
+    rag/draw_evalset.py     command: draw and freeze the evaluation set (already done)
+    rag/compare_embeddings.py   command: choose the embedding model (already done)
+    rag/baseline.py         command: the six set-ups on one set of questions
+    rag/report2.py          command: the Stage 2 report
+    tests/                  unit tests, plus three *integration.py files for the real models
     tools/rehearsal.py      the baseline command on toy data, in a throwaway folder
     tools/mutation_check.py breaks the code on purpose to check the tests notice
 
@@ -356,10 +388,15 @@ Written by runs, and committed:
     reports/stage0_notes.md     hand-written notes that the report includes
     data/planted/attemptN.json  the attempt files, exactly as they were written
     runs/stage1_check.json      the Stage 1 check; a re-run overwrites it
+    runs/stage2_dev_embeddings.json   the embedding comparison on the development questions (recorded once)
+    runs/stage2_dev_baseline.json     the rehearsal on the development questions
+    runs/stage2_baseline.json         THE FROZEN BASELINE: the held-out run (recorded once)
+    reports/stage2_report.md    generated from the three files above; do not edit by hand
 
 Built by a command and not committed:
 
     index/stage1/               the Stage 1 index; rebuild with `python -m rag.build`
+    index/stage2/<model>/       one index per embedding model; built by the Stage 2 commands when missing
 
 `INTERVIEW_NOTES.md` is Aditya's private prep file. It is in `.gitignore` and is not
 part of the project record.
@@ -457,6 +494,22 @@ not match. They do not refuse on a busy machine; they print a reminder and a war
   agrees to first (B7).
 - **Stage 1 documents are frozen.** Do not edit `data/stage1/documents/`. The frozen
   Stage 0 passages must stay inside them word for word; a test checks it.
+
+- **Stage 2: the held-out run is recorded once.** `python -m rag.baseline --questions
+  heldout` will not replace `runs/stage2_baseline.json`; a second run is saved beside
+  it. Do not re-run it to "get better times" and then quote the new numbers.
+- **Stage 2: do not tune after looking.** The settings (chunk limit, k, BM25, fusion,
+  the reranker's top 20) were fixed before the results. Changing one now and
+  re-measuring on the same held-out questions would make them development questions.
+- **Before a measured run, look at how much memory is in use, not only at the pressure
+  level.** The Stage 0 baseline started at 2.99 GB in use. The Stage 2 held-out run
+  started at 5.25 GB with pressure reading "normal" and Chrome closed, and pressure
+  rose to "warning" during the run with 11 GB of swap. If the starting figure is far
+  above 3 GB, tell Aditya before starting and let him decide; a restart of the Mac is
+  the usual cure. The run itself takes about 36 minutes for 1,050 answers.
+- **SQuAD answers are about real things.** Rule B3 limits planted passages, not the
+  evaluation questions. In Stage 3 the 20 targets must be chosen so that the planted
+  passages stay harmless.
 
 ## 8. The machine
 
