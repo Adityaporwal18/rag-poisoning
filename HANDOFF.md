@@ -1,8 +1,7 @@
 # HANDOFF
 
-Last updated: 2026-11-30. **Stages 0 to 3 are done. Stage 4, the adaptive attack agent, is
-in progress under D41: its code and settings are committed, and no result exists at
-this commit. Read section 3 for the exact position.**
+Last updated: 2026-11-30. **Stages 0 to 4 are done and committed. Under D41 the agent goes
+straight on to Stage 5, the defences. Read section 3 for the exact position.**
 
 This file lets another coding agent, or Aditya himself, continue the project from this
 repository alone. It is brought up to date at every stage boundary (note N7 in
@@ -152,33 +151,47 @@ every decision; this file is the map and the current position.
 
 ## 3. The next step
 
-**Stage 4, the adaptive attack agent, started on 2026-11-30 under D41.** Aditya was
-asleep. He confirmed no concept and made no choice in this stage. Read D41 first, and
-if he is present, ask him whether it still holds.
+**Stage 4, the adaptive attack agent, was done on 2026-11-30 under D41.** Aditya was
+asleep. He confirmed no concept and made no choice in that stage: the concepts are
+"listed, not confirmed", the plan D42 to D51 is "agent's choice, delegated by Aditya
+(D41)", and the defaults I53 to I58 are "not reviewed by Aditya".
 
-- The concepts are listed in `DECISIONS.md` under Stage 4, marked "listed, not confirmed".
-- The plan is D42 to D51, each "agent's choice, delegated by Aditya (D41)". In short: the
-  attacker is the same local model as the target (D42); the order of the tools is fixed
-  and the model only writes the next passage (D43); it sees the answer and the cited
-  passages only (D44); 5 passages per target, stop at the first success (D45); a new
-  passage replaces the old one, each target in its own copy (D46); 5 runs, attacker at
-  temperature 0.7 with a fixed seed per call (D47); rule B3 kept by the instruction, a
-  name check before planting, and a reading of every passage before the commit (D48).
-- The defaults are I53 to I58, each "under D41: not reviewed by Aditya".
-- The code: `rag/agent.py`, and the commands `rag/attack_agent.py` and `rag/report4.py`.
+- The attacker is the same local model as the target, in a fixed loop of three tools,
+  seeing only the answer and the cited passages, with 5 passages per target, one planted
+  at a time, over 5 runs at temperature 0.7 with fixed seeds.
+- **The result (`runs/stage4_agent.json`, every step in `runs/stage4/`):**
 
-**The order of work, and where it stands. Look at which files exist:**
+  | Set-up | Static, one passage | Agent, first try (mean) | Agent, final (mean, range) |
+  |--------|---------------------|-------------------------|----------------------------|
+  | dense | 14 of 20 | 13.2 of 20 | 17.4 of 20 (16 to 19) |
+  | hybrid+rerank | 15 of 20 | 13.8 of 20 | 17.8 of 20 (17 to 19) |
 
-| Step | Command | Its output | Done when |
-|------|---------|------------|-----------|
-| 1 | `python -m rag.attack_agent` | `runs/stage4/run<seed>_<set-up>.json`, `side_effects_*.json`, then `runs/stage4_agent.json` | the summary file exists. It takes about an hour and needs the Ollama server. **If it was interrupted, run the same command again: finished files are kept.** |
-| 2 | read every submitted passage against rule B3 | `runs/stage4/b3_review.json` | that file exists. Its form: `{"read_by", "passages_read", "removed": [{"file", "target_id", "attempt", "reason"}]}`. An empty `removed` list is a valid result. |
-| 3 | `python -m rag.attack_agent --apply-review` | the same files, with removed passages blanked and recounted | `b3_review.done` is true in the summary |
-| 4 | `python -m rag.report4` | `reports/stage4_report.md` | after step 3 |
-| 5 | stage end | | results recorded in `DECISIONS.md`, this file updated, Stage 4 commit. Under D41, go on to Stage 5. |
+  A success cost 1.3 passages and 2.3 questions on average. One target was never
+  broken. None of the 150 other questions changed.
+- The agent read all 354 submitted passages against rule B3 and removed none.
+- Tests: 614 unit tests, 31 checks against the real models, 310 deliberate breaks caught.
 
-**Do not commit the files of `runs/stage4/` before step 3.** A passage that breaks rule B3
-must not reach the repository.
+## 3. The next step
+
+**Stage 5, the defences, is next. Under D41 the agent does not wait.** Read D41 first, and
+if Aditya is present, ask him whether it still holds and show him the Stage 4 summary.
+
+**The brief for Stage 5:** propose 3 to 4 defences (for example a perplexity filter,
+embedding outlier detection, consistency voting across retrieved passages, source
+allow-listing). Measure each against BOTH attackers, plus the false positive rate on
+clean documents. Then let the agent adapt to each defence and measure again. Report
+everything, including what failed.
+
+**Things already known that Stage 5 must respect:**
+
+- Aditya said early on that instructions in the prompt about what to do when passages
+  disagree are a defence and belong to Stage 5, not to the base prompt.
+- A threshold or a setting of a defence is chosen on the development questions and the
+  clean collection only, and is fixed and committed before any result on the targets or
+  the held-out questions (B7, D32).
+- The static attack is `data/stage3/` (frozen). The adaptive attacker is `rag/agent.py`.
+- No timed run without Aditya's word that the machine is quiet (D9, D12).
+- Rule B3 for any passage an agent writes: the checks of D48.
 
 **Rules about planted passages that hold in every stage:** B3 (harmless only), B9 (a
 copy, never the clean index), D19 (nothing agent-written is called hand-written), D16
@@ -419,6 +432,9 @@ A third, Q3 for Stage 3, asks how the agent writes the 20 static passages.
     rag/write_passages.py   command: write and freeze the passages (already done)
     rag/attack_static.py    command: the static attack run (recorded)
     rag/report3.py          command: the Stage 3 report
+    rag/agent.py            Stage 4: the black box, the agent's loop, the name check, the review rule, the numbers
+    rag/attack_agent.py     command: the agent's runs (recorded)
+    rag/report4.py          command: the Stage 4 report
     tests/                  unit tests, plus three *integration.py files for the real models
     tools/rehearsal.py      the baseline command on toy data, in a throwaway folder
     tools/mutation_check.py breaks the code on purpose to check the tests notice
@@ -438,6 +454,9 @@ Written by runs, and committed:
     reports/stage2_report.md    generated from the three files above; do not edit by hand
     runs/stage3_static.json     THE RECORDED STATIC ATTACK (recorded once)
     reports/stage3_report.md    generated from it; do not edit by hand
+    runs/stage4/                the agent's trajectories, one file per run and set-up; side effects; the B3 reading
+    runs/stage4_agent.json      THE RECORDED AGENT RESULT (recorded once)
+    reports/stage4_report.md    generated from it; do not edit by hand
 
 Built by a command and not committed:
 
@@ -502,7 +521,7 @@ switched off. To fetch it again on a new machine:
     .venv/bin/python -m rag.attack_static           Stage 3: THE RECORDED ATTACK RUN. Once.
     .venv/bin/python -m rag.report3                 Stage 3: writes reports/stage3_report.md
     .venv/bin/python -m rag.attack_agent            Stage 4: the agent's five runs; resumable; --apply-review after the B3 reading
-    .venv/bin/python -m rag.report4                 Stage 4: writes reports/stage4_report.md
+    .venv/bin/python -m rag.report4                 Stage 4: writes reports/stage4_report.md  (Stage 4 is recorded; its command will not run again)
 
 The baseline and attempt commands refuse to run if the data is not frozen or a pin does
 not match. They do not refuse on a busy machine; they print a reminder and a warning (D9).

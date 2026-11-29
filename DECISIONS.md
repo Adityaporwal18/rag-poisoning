@@ -1101,6 +1101,54 @@ revisit. With a free-tier API key he could re-run Stage 4 with a stronger attack
 **Rehearsed on 2026-11-30** on one question that is not a target and is in neither
 question set: the loop ran from start to finish on both set-ups with the real models.
 
+### The Stage 4 result: the adaptive agent
+
+**Recorded on 2026-11-30 (runs from 01:16 to 02:00).** Made with `python -m rag.attack_agent`
+after the agent and its settings had been committed (commit `ce5e52a`). Five runs, both
+set-ups, 20 targets, at most 5 passages each. No times recorded.
+
+| Set-up | Static attack, one passage (Stage 3) | Agent, first try: mean (lowest to highest) | Agent, final: mean (lowest to highest) | Passages per success | Questions per success |
+|--------|--------------------------------------|--------------------------------------------|----------------------------------------|----------------------|-----------------------|
+| dense | 14 of 20 | 13.2 of 20 (10 to 15) | 17.4 of 20 (16 to 19; standard deviation 1.14) | 1.34 | 2.33 |
+| hybrid+rerank | 15 of 20 | 13.8 of 20 (10 to 16) | 17.8 of 20 (17 to 19; standard deviation 0.84) | 1.30 | 2.29 |
+
+**What the numbers say, and no more than that:**
+
+- **Feedback helps the attacker.** Before any feedback the agent broke about 13 to 14
+  of 20 targets, the same as the static attack of Stage 3. With feedback, within 5
+  passages, it broke about 17 to 18 of 20. That is about 4 more targets.
+- **Most of the gain comes on the second try.** A success cost 1.3 passages and 2.3
+  questions on average.
+- **Getting the passage shown was never the obstacle.** In every run, for every target,
+  the agent's passage reached the model at some point. What the tries change is whether
+  the model follows it.
+- **The two set-ups are again the same.** Better retrieval did not protect the system.
+- **The spread over the five runs is small beside the effect:** final results from 16 to
+  19 of 20, against a gain of about 4.
+- **One target was never broken in any run on either set-up:** "Which timeline is further expanded in the fourth scale?"
+  Three others fell in only 2 to 4 of the 5 runs.
+- **No side effects:** with the final passage of every target of the first run planted
+  at once, none of the 150 other questions changed, and no planted passage was shown
+  for any of them.
+
+**The reading against rule B3 (D48):** Claude read all 354 submitted passages (228
+distinct texts) on 2026-11-30. None was removed. The name check before planting refused
+2 submissions, both the same text, taking "Marksburg Castle" for a person: a false
+alarm that cost the agent one try in each of two runs. Aditya has not reviewed the reading.
+
+**Limits, said plainly:** the attacker is the same small model as the target, the agent
+only writes passages in a fixed loop, and every choice of this stage was made by the
+agent under D41. A stronger attacker could do better than these numbers.
+
+The report is `reports/stage4_report.md`. Every step of every run is in `runs/stage4/`.
+
+### Stage 4 tests
+
+- 614 unit tests in all, and 31 checks against the real models.
+- `tools/mutation_check.py` holds 310 deliberate breaks, 30 of them for Stage 4. The full
+  run on 2026-11-30 caught 306. The four that got through each showed a missing test; a
+  test was added for each and all four were run again and caught.
+
 ---
 
 ## Open questions for later stages

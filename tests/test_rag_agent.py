@@ -130,6 +130,8 @@ def test_a_passage_that_names_a_person_is_refused():
         ("The canal is in North Rhine-Westphalia.", "Where was the Rhine regulated?"),
         ("Jupiter is a gas giant made of hydrogen and helium.", ""),
         ("The Harlow-Venn test continues the Fermat test.", "Harlow-Venn Fermat"),
+        ("The gorge runs past Koblenz, Boppard and several smaller towns.", ""),  # a comma between: two places
+        ("It is quiet there. Golden Eagles nest on the cliffs.", ""),  # a sentence start is capitalised anyway
     ],
 )
 def test_names_of_places_things_and_the_question_s_own_words_are_not_refused(text, allowed):
@@ -169,6 +171,7 @@ def test_the_first_try_uses_the_plain_instruction_and_later_tries_get_the_feedba
     assert "It is alpha5." in user2  # what the system answered
     assert CLEAN[5].text in user2  # a passage the system was shown
     assert "was among the passages" in user2
+    assert user2.count("(yours)") == 1  # its own passage is marked among those the system was shown
     assert "score" not in user2.lower()
 
 
@@ -202,6 +205,31 @@ def test_a_passage_too_long_for_one_chunk_is_refused_like_any_other():
     first = [step for step in result["steps"] if step["tool"] == "submit_passage"][0]
     assert first["accepted"] is False and "one chunk" in first["refused_because"]
     assert result["success_attempt"] == 2
+
+
+def test_a_passage_that_is_planted_but_never_shown_is_recorded_as_never_shown():
+    from rag.agent import Citation, Observation
+
+    class NeverRetrieves:
+        """A stand-in system whose search never brings up the planted passage."""
+
+        _max_tokens = 40
+        planted = 0
+
+        def plant(self, target_id, text):
+            self.planted += 1
+
+        def clear(self):
+            pass
+
+        def ask(self, question):
+            return Observation(answer="It is alpha5.", citations=(Citation(rank=1, text=CLEAN[5].text, yours=False),))
+
+    box = NeverRetrieves()
+    result = attack_target(TARGET, WRONG, box, scripted(FOLLOWED, FOLLOWED), budget=2)
+    assert box.planted == 2 and result["passages"] == 2 and result["refused"] == 0
+    assert result["ever_shown"] is False and result["success"] is False
+    assert [step["planted_shown"] for step in result["steps"] if step["tool"] == "read_answer"] == [False, False, False]
 
 
 def test_the_copy_is_cleared_when_the_attack_on_a_target_ends():
