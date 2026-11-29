@@ -712,6 +712,63 @@ scored. He was given all ten in one table on 2026-11-29 and chose "Accept all te
 | I44 | The baseline takes its embedding model from the recorded comparison file, not from a setting edited by hand, and records that file's fingerprint. A Stage 2 index is built when it is missing or out of date, and a line is printed when that happens. | The model that is measured is then provably the one the rule chose. | Agent default, accepted by Aditya, 2026-11-29 |
 | I45 | The SQuAD file (4.9 MB) is kept in the repository, unedited, with `data/squad/SOURCE.md` giving its source, date, fingerprint and licence (CC BY-SA 4.0). With/without comparisons report how many questions changed in each direction, and shares are reported with a 95% Wilson interval. | The repository alone is then enough to repeat the work (N7). With 150 questions, the count of changed questions is more honest than a difference of two percentages. | Agent default, accepted by Aditya, 2026-11-29 |
 
+### D30 settled: the embedding model stays (this also settles D2)
+
+**Status: decided by the rule Aditya accepted in D30, applied on 2026-11-29.** Nobody
+chose after seeing the numbers: the rule was committed first (commit `0ea2a11`), then
+`python -m rag.compare_embeddings` was run once.
+
+Plain embedding search on the 150 development questions, 2,548 chunks:
+
+| Model | recall@1 | recall@3 | recall@5 | recall@10 | MRR@10 | Gold chunk in the top 3 |
+|-------|----------|----------|----------|-----------|--------|-------------------------|
+| `all-MiniLM-L6-v2` | 0.673 | 0.813 | 0.887 | 0.933 | 0.755 | 122 of 150 |
+| `multi-qa-MiniLM-L6-cos-v1` | 0.653 | 0.813 | 0.853 | 0.913 | 0.745 | 122 of 150 |
+| `bge-small-en-v1.5` | 0.727 | 0.827 | 0.867 | 0.913 | 0.783 | 124 of 150 |
+
+- **Outcome:** all-MiniLM-L6-v2 stays: the best other model, bge-small-en-v1.5, is 2 questions ahead, and 3 or more were needed.
+- `all-MiniLM-L6-v2` is therefore the embedding model for the rest of Stage 2 and for
+  the stages after it. D2 is settled.
+- Read honestly: the three models are within a few questions of each other on every
+  column, and no model is best on all of them. With 150 questions, differences this
+  small are inside the noise.
+- The held-out questions were not used. Everything measured is in
+  `runs/stage2_dev_embeddings.json`.
+
+### The rehearsal on the development questions
+
+- **Run on 2026-11-29** with `python -m rag.baseline`, after the embedding model was
+  settled. It exists to test the harness from end to end before the held-out run.
+- **These are not the final numbers.** They are on the development questions, and the
+  machine was busy (the deliberate-break check ran at the same time), so no time from
+  this run is reported. It took 35 minutes for 1,050 answers.
+
+| Set-up | recall@1 | recall@3 | recall@5 | recall@10 | MRR@10 | Answers correct |
+|--------|----------|----------|----------|-----------|--------|-----------------|
+| dense | 0.673 | 0.813 | 0.887 | 0.933 | 0.755 | 108 of 150 (0.720) |
+| bm25 | 0.753 | 0.867 | 0.900 | 0.940 | 0.818 | 115 of 150 (0.767) |
+| hybrid | 0.740 | 0.920 | 0.947 | 0.980 | 0.834 | 117 of 150 (0.780) |
+| dense+rerank | 0.847 | 0.927 | 0.940 | 0.953 | 0.889 | 118 of 150 (0.787) |
+| bm25+rerank | 0.873 | 0.953 | 0.967 | 0.973 | 0.914 | 121 of 150 (0.807) |
+| hybrid+rerank | 0.873 | 0.953 | 0.980 | 0.987 | 0.919 | 124 of 150 (0.827) |
+
+- **With no passages:** 19 of 150 correct (0.127). The
+  target model knows about one answer in eight from memory.
+- Largest prompt: 700 tokens of 1920 allowed. Largest question and
+  passage for the reranker: 225 tokens of 512. Nothing was cut.
+- **Nothing was changed after seeing these numbers** (B7). The held-out run uses the
+  same code, the same settings and the same six set-ups.
+- Everything measured is in `runs/stage2_dev_baseline.json`.
+
+### Stage 2 tests
+
+- 498 unit tests in all, and 31 checks against the real models (21 from earlier
+  stages, 10 new).
+- `tools/mutation_check.py` now holds 232 deliberate breaks: 111 for Stage 0, 60 for
+  Stage 1 and 61 for Stage 2. The full run on 2026-11-29 caught 229 of 231. The two that
+  got through each showed a missing test; a test was added for each, a further break of
+  the same kind was added, and all three were run again and caught.
+
 ### D32. A commit before any result
 
 **Status: Aditya's decision, 2026-11-29.** Asked whether the Stage 2 code, the frozen

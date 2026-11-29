@@ -1,8 +1,8 @@
 # HANDOFF
 
-Last updated: 2026-11-29. **Stages 0 and 1 are done. Stage 2 is in progress: its code,
-its frozen question sets and its settings are committed, and no result exists yet at
-this commit. Read section 3 for the exact position.**
+Last updated: 2026-11-29. **Stages 0 and 1 are done. Stage 2 is one step from its end:
+only the held-out run is left, and it waits for Aditya to say the machine is quiet.
+Read section 3 for the exact position.**
 
 This file lets another coding agent, or Aditya himself, continue the project from this
 repository alone. It is brought up to date at every stage boundary (note N7 in
@@ -110,6 +110,20 @@ below is decided and recorded in `DECISIONS.md` under Stage 2.
 | 4 | `python -m rag.baseline --questions heldout` | `runs/stage2_baseline.json` | that file exists. **It is made once.** A second run is saved beside it and changes nothing. |
 | 5 | `python -m rag.report2` | `reports/stage2_report.md` | after step 4 |
 | 6 | stage end | | summary to Aditya, this file updated, Stage 2 commit, wait for "next stage" |
+
+**Position on 2026-11-29: steps 1 and 2 are done and committed. Step 3 is next: wait
+for Aditya's word that the machine is quiet.**
+
+- Step 1's outcome: `all-MiniLM-L6-v2` stays. The best other model was 2 questions
+  ahead at recall@3 and the rule needed 3. D2 is settled.
+- Step 2's numbers are in `DECISIONS.md` under "The rehearsal on the development
+  questions" and in `reports/stage2_report.md`. They are not the final numbers.
+- The held-out run asks the model 1,050 times. The rehearsal took 35 minutes on a busy
+  machine. Tell Aditya to leave the laptop alone for that long, check that the session
+  is hosted by Terminal and that Chrome, VS Code and Docker are closed, start the
+  Ollama server, and then run step 4 exactly once.
+- After step 4: run `python -m rag.report2`, record the numbers in `DECISIONS.md`
+  (they are the frozen baseline for Stage 3), and do step 6.
 
 **Do not look at, print or score the held-out questions before step 4.** Do not change
 a setting, a rule or a metric after step 1 has produced numbers without telling Aditya

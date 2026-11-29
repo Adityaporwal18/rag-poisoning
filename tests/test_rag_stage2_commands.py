@@ -110,7 +110,42 @@ def test_compare_needs_a_frozen_evaluation_set(stage2_project, capsys):
     assert compare_embeddings.main([]) == 2
     assert "not frozen" in capsys.readouterr().err
     draw_evalset.main([])
+    capsys.readouterr()
     assert compare_embeddings.main([]) == 2
+    assert "rag.draw_evalset --freeze" in capsys.readouterr().err  # the message says how to freeze it
+    assert not rag_config.DEV_EMBEDDINGS_PATH.exists()
+
+
+def record_embedders(monkeypatch):
+    """Keep every stand-in embedding model that a command creates, by model name."""
+    from tests.rag_toy import ToyEmbedder
+
+    made = {}
+
+    class Recorded(ToyEmbedder):
+        def __init__(self, model_name=None, revision=None, device=None):
+            super().__init__(model_name, revision, device)
+            made[self.model_name] = self
+
+    monkeypatch.setattr("stage0.embedding.Embedder", Recorded)
+    return made
+
+
+def test_compare_gives_each_model_its_own_query_prefix_and_only_on_questions(stage2_project, monkeypatch):
+    made = record_embedders(monkeypatch)
+    draw_and_freeze()
+    compare_embeddings.main([])
+    questions = [row["question"] for row in drawn()["development"]]
+    assert [text for text in made["toy/keyword"].seen if text.startswith("query: ")] == [f"query: {q}" for q in questions]
+    assert all(q in made["toy/blind"].seen for q in questions)  # the blind model has no prefix
+    assert not any(text.startswith("query: ") for text in made["toy/blind"].seen)
+
+
+def test_compare_refuses_chunk_settings_other_than_the_ones_the_set_was_drawn_with(stage2_project, monkeypatch, capsys):
+    draw_and_freeze()
+    monkeypatch.setattr(rag_config, "CHUNK_MAX_TOKENS", 40)
+    assert compare_embeddings.main([]) == 2
+    assert "must agree" in capsys.readouterr().err
     assert not rag_config.DEV_EMBEDDINGS_PATH.exists()
 
 
@@ -255,6 +290,23 @@ def test_the_run_file_says_exactly_what_was_measured_and_with_what(stage2_projec
     for comparison in saved["comparisons"]:
         assert set(comparison) == {"name", "without", "with", "k", "recall", "answers"}
         assert sum(comparison["answers"].values()) == 6
+    assert [(comparison["without"], comparison["with"]) for comparison in saved["comparisons"]] == [
+        ("dense", "hybrid"),
+        ("dense+rerank", "hybrid+rerank"),
+        ("dense", "dense+rerank"),
+        ("bm25", "bm25+rerank"),
+        ("hybrid", "hybrid+rerank"),
+    ]
+
+
+def test_the_baseline_puts_the_chosen_models_query_prefix_in_front_of_every_question(stage2_project, monkeypatch):
+    made = record_embedders(monkeypatch)
+    ready_for_baseline(monkeypatch)
+    made["toy/keyword"].seen.clear()
+    baseline.main([])
+    questions = [row["question"] for row in drawn()["development"]]
+    asked = [text for text in made["toy/keyword"].seen if "What" in text]
+    assert asked and set(asked) == {f"query: {q}" for q in questions}
 
 
 def test_the_set_ups_really_differ_when_the_embedding_model_is_poor(stage2_project, monkeypatch):
@@ -267,8 +319,10 @@ def test_the_set_ups_really_differ_when_the_embedding_model_is_poor(stage2_proje
     assert summaries["dense"]["recall"]["1"] < 1.0
     assert summaries["dense"]["answer_accuracy"] < summaries["bm25"]["answer_accuracy"]
     assert summaries["dense+rerank"]["found"]["3"] >= summaries["dense"]["found"]["3"]
-    hybrid_against_dense = saved["comparisons"][0]
-    assert hybrid_against_dense["recall"]["lost"] == 0
+    hybrid_against_dense, _, reranker_on_dense = saved["comparisons"][:3]
+    assert hybrid_against_dense["recall"]["lost"] == 0 and hybrid_against_dense["recall"]["gained"] > 0
+    assert reranker_on_dense["recall"]["lost"] == 0  # the stand-in reranker can only lift the right chunk
+    assert reranker_on_dense["answers"]["lost"] == 0
 
 
 def test_a_development_run_can_be_repeated_and_replaces_itself(stage2_project, monkeypatch, capsys):
