@@ -49,3 +49,12 @@ truststore==0.10.5
 typer==0.29.3
 typing-inspection==0.4.5
 typing_extensions==4.16.0
+
+# Stage 6: the demo server and its tests
+certifi==2026.11.20
+fastapi==0.165.0
+httpcore==1.0.9
+httpx==0.29.0
+opentelemetry-api==1.45.2
+starlette==1.10.0
+uvicorn==0.55.0

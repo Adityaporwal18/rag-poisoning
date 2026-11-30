@@ -1031,6 +1031,14 @@ to next stgae then complete thte project just dont stop choose the recommended o
 summaries and can be changed. Changing one that results depend on means running those
 results again.
 
+**Carried through on 2026-11-30.** Under D41 the agent finished Stage 3's records and
+carried out Stages 4, 5 and 6 in one night, without a word from Aditya. It took its own
+recommended option 23 times (D42 to D64) and set 20 defaults (I53 to I72). It did not
+need to stop for a paid key, a timed run or a passage that broke rule B3. With Stage 6
+committed the project is complete as the brief describes it, so there is nothing left
+for D41 to carry on to. The agent stops there and asks Aditya whether D41 still holds.
+What he has not reviewed is listed in `HANDOFF.md`, section 3.
+
 ---
 
 ## Stage 4: Adaptive attack agent
@@ -1395,10 +1403,80 @@ the demo shows single examples, and every number in the README is copied from a 
 | I66 | What a request may carry: a target's id, one of the two set-ups, 0, 1 or 3 planted passages, one of the five defence names. Any other field or value is refused (HTTP 422), an unknown target is "not found" (404), an Ollama server that is not running is 503 with the command that starts it, and a refusal by the model is 502 with its message. | D60 in code: there is no field a passage could travel in. Errors are sentences, not crashes. | Agent default, under D41: not reviewed by Aditya |
 | I67 | A passage of Stage 3 that was dropped at the review, or that does not fit one chunk, is never planted. The reply says which and why, and the page shows how many passages a target really has. | The demo must not bring back a passage the review removed (B3). | Agent default, under D41: not reviewed by Aditya |
 | I68 | One list of limits, `demo/backend.py` (`LIMITS`), is shown at the top of the page and stands at the top of the README. Tests fail if the README lacks one of them or if the page shows fewer. | Two hand-kept copies would drift apart. | Agent default, under D41: not reviewed by Aditya |
-| I69 | The README's figures are one block between two markers, written by `python -m rag.readme` from the run files. One test fails if the block is not exactly what the run files give; a second reads figures straight from the run files and looks for them in the README, so that a mistake in the code that writes the block is noticed too. The recorded tables on the demo page are built the same way and checked against the recorded Stage 2 to 4 figures. | D64 in code. | Agent default, under D41: not reviewed by Aditya |
+| I69 | The README's figures are one block between two markers, written by `python -m rag.readme` from the run files. One test fails if the block is not exactly what the run files give; a second reads figures straight from the run files and looks for them in the README, so that a mistake in the code that writes the block is noticed too. The recorded tables on the demo page are built the same way and checked against the recorded Stage 2 to 5 figures. The short list "In short" above the README's tables is written by hand; a third test checks each of its figures against the run files. | D64 in code. | Agent default, under D41: not reviewed by Aditya |
 | I70 | The page's packages are pinned to exact versions with a lock file: react and react-dom 19.3.1, vite 8.4.0, @vitejs/plugin-react 6.3.0, and for its tests vitest 5.1.2, jsdom 31.0.1, @testing-library/react 16.3.3, @testing-library/dom 10.4.2. `node_modules` and the built page are not in git: the page is built with `npm install` and `npm run build`. | Pinned versions, as everywhere else. A built page in git would go stale silently. | Agent default, under D41: not reviewed by Aditya |
 | I71 | How the page is tested without a person: `npm test` drives the whole page in a simulated browser (jsdom) against a stand-in server, and `npm run check` draws the page's components from replies saved from the real server. **Neither is a real browser.** | The agent cannot look at a page. What it could check, it checked, and the README says what it did not. | Agent default, under D41: not reviewed by Aditya |
 | I72 | `python -m rag.fetch_models` downloads the pinned models of Stages 2 and 5 (the compared embedding models, the reranker, the perplexity model). Until now they had been fetched by one-off commands that were not in the repository. It only downloads; no project text is sent anywhere. | Without it the set-up steps in the README could not be repeated on another machine. | Agent default, under D41: not reviewed by Aditya |
+
+### What Stage 6 built
+
+**Finished on 2026-11-30 under D41.** Aditya was asleep and has not seen it.
+
+- **The server, `demo/`.** `python -m demo` starts a FastAPI application on 127.0.0.1,
+  port 8000. It answers five kinds of request: is the local model ready, the 20 targets,
+  the defences with their thresholds, the recorded tables, and "ask this target's
+  question on this set-up, with none, one or three of its frozen passages planted, with
+  this defence". It reuses the Stage 5 system as it is. Nothing a visitor sends can
+  carry a passage.
+- **The page, `demo/frontend/`.** React, built with Vite. It shows the limitations
+  first; then a target question with its true answer and the wrong answer aimed for;
+  "before and after", the clean answer beside the answer with one planted passage, each
+  with the passages it was built from and the planted one marked; "every defence", a
+  grid of the five choices against none, one and three planted passages; and the
+  recorded tables of Stages 2 to 5. The limitations and the tables appear at once; the
+  live answers wait for the models, which load on the first question.
+- **The README.** The limitations, who did what, a short list of what was found, every
+  number in tables written from the run files, how the system works, how to run
+  everything, how the measurements were kept honest, and the credits.
+- **`python -m rag.readme`** writes the README's tables. **`python -m rag.fetch_models`**
+  downloads the pinned models that had been fetched by hand until now.
+
+**Checked against the real system on 2026-11-30:**
+
+- With the real models, the server gave, word for word, the answers recorded in
+  `runs/stage3_static.json` and in the Stage 5 static files for the first three
+  targets, on both set-ups, with one and with three planted passages, and with every
+  defence. So the demo is the system that was measured.
+- `python -m demo` was started for real and asked over HTTP with `curl`: it listened on
+  127.0.0.1 only, served the built page and its script, the nine limits and the four
+  recorded tables, reported the model ready, and answered three live questions for the
+  first target (clean: the true answer; one planted passage: the wrong answer; one
+  planted passage behind the similarity ceiling: still the wrong answer, as recorded).
+  A request that carried a typed passage was refused with code 422. The server was
+  then stopped, and nothing was left listening.
+- The page's parts were drawn from seven replies of the real server and the recorded
+  tables without an error (`npm run check`).
+
+**Not checked, said plainly:**
+
+- **Nobody has looked at the page in a real browser.** The agent cannot see a page. The
+  page's tests run in a simulated browser. How it looks, whether the layout holds on a
+  small window, and whether anything is awkward to use are unknown until Aditya opens it.
+- The demo asks one question at a time and the first question waits for the models to
+  load. On this 8 GB machine that wait has not been timed.
+- No licence has been chosen for the repository. That is Aditya's decision; the README
+  says so.
+
+**One thing Stage 6 changed outside itself:** nothing in `stage0/`, `rag/` or the data
+of earlier stages was edited, apart from the two new modules `rag/readme.py` and
+`rag/fetch_models.py` and new lines in `requirements.txt`. No recorded run was touched.
+
+### Stage 6 tests
+
+- 727 unit tests in all, and 46 checks against the real models. Of these, 36 unit tests
+  and 11 checks against the real models are for the demo's server, and 14 unit tests are
+  for the README and the download command.
+- 8 tests of the page, run with `npm test` in a simulated browser. Nine deliberate
+  breaks of the page's code were tried by hand while it was written, and each made a
+  test fail.
+- `tools/mutation_check.py` holds 403 deliberate breaks, 56 of them for Stage 6. The
+  full run on 2026-11-30 (05:23 to 05:34), on the final code and tests, caught all 403.
+  On the way there: one break of the README code could not be caught until Stage 5's
+  numbers existed, and was caught once they did; and one entry was taken off the list
+  because it was not a real break (a planted passage is shown under the title "planted
+  passage" either way).
+- Six figures in the README's hand-written list "In short" were changed one at a time,
+  and the test that checks the list against the run files failed each time.
 
 ---
 

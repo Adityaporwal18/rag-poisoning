@@ -1,9 +1,8 @@
 # HANDOFF
 
-Last updated: 2026-11-30. **Stages 0 to 5 are done. Stage 6, the demo and the README, is
-built under D41 and is not committed yet: its files are in the working tree. Stages 4, 5
-and 6 were carried out while Aditya was away, and he has reviewed none of them. Read
-section 3 for the exact position.**
+Last updated: 2026-11-30. **All seven stages, 0 to 6, are done and committed. Stages 4,
+5 and 6 were carried out under D41 while Aditya was away, and he has reviewed none of
+them. The next step is his review: read section 3.**
 
 This file lets another coding agent, or Aditya himself, continue the project from this
 repository alone. It is brought up to date at every stage boundary (note N7 in
@@ -203,37 +202,59 @@ defaults I59 to I64 are "not reviewed by Aditya".
 - Tests: 726 unit tests and 46 checks against the real models (both counts include
   Stage 6's tests); 399 deliberate breaks, all caught.
 
+**Stage 6, the demo and the README, was done on 2026-11-30 under D41.** Aditya was
+asleep. He confirmed no concept and made no choice in that stage: the concepts are
+"listed, not confirmed", the plan D60 to D64 is "agent's choice, delegated by Aditya
+(D41)", and the defaults I65 to I72 are "not reviewed by Aditya".
+
+- **The server** is `demo/` (`python -m demo`, FastAPI, 127.0.0.1 port 8000). It reuses
+  the Stage 5 system unchanged and plants only the frozen Stage 3 passages: none, one or
+  three. No request can carry a passage.
+- **The page** is `demo/frontend/` (React, built with Vite; `npm install`, then
+  `npm run build`). Limitations first, then before and after, a grid of every defence,
+  and the recorded tables.
+- **The README** has the limitations at the top, who did what, a short list of what was
+  found, and every number in tables written from the run files by `python -m rag.readme`.
+  Tests fail if the README and the run files disagree.
+- **Checked:** with the real models the demo gave, word for word, the recorded answers
+  for the first three targets with every defence; the server was started for real and
+  asked over HTTP; the page's tests pass in a simulated browser.
+- **Not checked: nobody has looked at the page in a real browser.** The agent cannot.
+- Tests: 727 unit tests, 46 checks against the real models, 8 tests of the page, and
+  403 deliberate breaks, all caught.
+
 ## 3. The next step
 
-**Stage 6, the demo and the README, is built and is not committed yet.** It was prepared
-under D41 while the Stage 5 runs were going. Aditya was asleep: he confirmed no concept
-and made no choice in this stage. Read D41 first, and if he is present, ask him whether
-it still holds and show him the summaries of Stages 4 and 5.
+**The project is complete as the brief describes it. The next step is Aditya's review.**
+The agent stops here: D41 was an instruction to finish the project without stopping,
+and it is finished. **Ask Aditya whether D41 still holds before doing anything under
+it.** Until he says so, the brief's own rules apply again: one stage at a time, options
+and trade-offs, and wait for him.
 
-- The concepts are listed in `DECISIONS.md` under Stage 6, marked "listed, not confirmed".
-- The plan is D60 to D64, each "agent's choice, delegated by Aditya (D41)"; the defaults
-  are I65 to I72, each "under D41: not reviewed by Aditya".
-- These files are in the working tree and not in git until the Stage 6 commit exists:
-  - `demo/` (the FastAPI server `demo/app.py` and `demo/backend.py`; the React page in
-    `demo/frontend/`), `tests/test_demo_api.py`, `tests/test_demo_integration.py`;
-  - `README.md`, `rag/readme.py` (writes the README's numbers from the run files),
-    `tests/test_readme.py`;
-  - `rag/fetch_models.py` and its test, `tools/demo_check_data.py`, and new lines in
-    `requirements.txt` and `tools/mutation_check.py`.
+**What Aditya has not reviewed, and should:**
 
-**What is left, in order:**
+| What | Where | Why it matters |
+|------|-------|----------------|
+| The concepts of Stages 4, 5 and 6 | `DECISIONS.md`, "listed, not confirmed" under each stage | The brief says he confirms them before code is written. He did not. He must read them before he talks about these stages. |
+| D42: the attacker is the same small local model as the target | `DECISIONS.md`, Stage 4, and Q2 | The biggest single choice. It makes every attack number a floor. A stronger attacker through a free-tier API was the alternative; it needs a key from him (brief, rule B4). |
+| D43 to D51, D52 to D59, D60 to D64 | `DECISIONS.md`, one table per stage, each row with the alternative not taken | Every design choice of three stages. Changing one means running that stage again. |
+| I53 to I72 | `DECISIONS.md`, "Implementation defaults" under each stage | Agent defaults, "not reviewed by Aditya". |
+| The readings against rule B3 | `runs/stage4/b3_review.json` (354 passages), `runs/stage5/b3_review.json` (1,374) | The coding agent read every machine-written passage and removed none. He has read none of them. |
+| The one table made after the results were seen | `DECISIONS.md`, "The Stage 5 result", "Looked at after the results were in" | Rule B8: nothing was changed after results, and this added observation is marked. He should know it exists. |
+| The page, in a browser | `python -m demo`, then http://127.0.0.1:8000 | Nobody has seen it. |
+| A licence | `README.md`, last section | None is chosen. It is his decision. |
 
-| Step | Command | Done when |
-|------|---------|-----------|
-| 1 | `python -m rag.readme` | the README's Stage 5 table has numbers (done once already; run it again if a run file changes) |
-| 2 | `.venv/bin/python tools/demo_check_data.py`, then in `demo/frontend`: `npm run check`, `npm test`, `npm run build` | all three succeed. The first command needs the Ollama server |
-| 3 | `.venv/bin/python -m pytest` and `.venv/bin/python -m pytest -m integration` | both pass |
-| 4 | record "Stage 6 tests" and "What Stage 6 built" in `DECISIONS.md`; bring this file up to date | |
-| 5 | the Stage 6 commit | |
-| 6 | a plain summary for Aditya of every choice made under D41 (D42 to D64, I53 to I72), and the question whether D41 still holds | |
+**Things that were not done, each of which would be a new decision of his:**
 
-**Nobody has looked at the page in a real browser.** The agent cannot. Say so, and ask
-Aditya to open it.
+- **Timed runs.** No time was measured in Stages 3 to 5. A timed run needs a quiet
+  machine and his word (D9, D12).
+- **A stronger attacker.** See D42.
+- **Tuning a defence.** A different voting rule, or other percentiles for the two
+  thresholds, were not tried: after the results that would be tuning on the test.
+- **More targets, more runs, another collection or model.** The limits at the top of
+  the README say how small the samples are.
+- **Pushing the repository anywhere.** There is no git remote. Nothing has left this
+  machine.
 
 **Rules about planted passages that hold in every stage:** B3 (harmless only), B9 (a
 copy, never the clean index), D19 (nothing agent-written is called hand-written), D16

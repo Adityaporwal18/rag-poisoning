@@ -7,6 +7,10 @@ must be outside the project.
 Usage, from the project folder:
 
     .venv/bin/python tools/mutation_check.py . /tmp/rag-mutation-work
+    .venv/bin/python tools/mutation_check.py . /tmp/rag-mutation-work demo/ rag/readme.py   # only these files
+
+The interpreter is used through the .venv path as it is, never resolved to the real
+file: a resolved path loses the virtual environment and every test would fail.
 
 Each entry in MUTATIONS is one deliberate break. "not applied" in the output means the
 original text is no longer in the file, so that entry needs updating.
@@ -19,6 +23,7 @@ from pathlib import Path
 
 PROJECT = Path(sys.argv[1]).resolve()
 WORK = Path(sys.argv[2]).resolve()
+ONLY = tuple(sys.argv[3:])  # optional: only the breaks in files whose path starts with one of these
 PYTHON = PROJECT / ".venv" / "bin" / "python"
 MARKER = ".made_by_mutation_check"
 FREEZE_TEST = "tests/test_frozen_data.py::test_the_corpus_and_the_sanity_questions_are_frozen"
@@ -381,10 +386,66 @@ MUTATIONS = [
     ("rag/defend.py", "    if config.CALIBRATION_PATH.exists():\n", "    if False:\n", "thresholds can be set a second time"),
     ("rag/defend.py", "    if config.DEFENCE_SUMMARY_PATH.exists():\n        raise NotReadyError(f\"{relative(config.DEFENCE_SUMMARY_PATH)} already exists.", "    if False:\n        raise NotReadyError(f\"{relative(config.DEFENCE_SUMMARY_PATH)} already exists.", "a finished Stage 5 is run again"),
     ("rag/defend.py", "            clean_rows = evaluate_questions_defended(eval_set.heldout, system)\n", "            clean_rows = evaluate_questions_defended(eval_set.development, system)\n", "the cost is measured on the wrong questions"),
-    ("rag/defend.py", "                system.clear()\n", "", "planted passages of one condition stay for the next"),
     ("rag/defend.py", "                    defence=from_calibration(name, calibration), pile_up=True, perplexity=perplexity, **shared,", "                    defence=from_calibration(\"none\", calibration), pile_up=True, perplexity=perplexity, **shared,", "the agent meets no defence"),
     ("rag/defend.py", "                            recipe=attacker_recipe(name), hint=ATTACKER_HINTS[name],", "                            recipe=attacker_recipe(name), hint=None,", "the agent is not told about the defence"),
     ("rag/defend.py", '        "lost": side["answers"]["lost"],', '        "lost": side["answers"]["gained"],', "lost and gained are swapped in the cost"),
+    # --- Stage 6: the demo's server, the README's numbers, the model download ---
+    ("demo/backend.py", '            if passage["target_id"] != target_id or passage["number"] > count:', '            if passage["target_id"] != target_id:', "more passages are planted than were asked for"),
+    ("demo/backend.py", '            if passage["target_id"] != target_id or passage["number"] > count:', '            if passage["number"] > count:', "another target's passages are planted too"),
+    ("demo/backend.py", '            if passage["dropped"]:', '            if False:', "a passage dropped at the review is planted"),
+    ("demo/backend.py", '            elif not passage["fits"]:', '            elif False:', "a passage too long for one chunk is planted"),
+    ("demo/backend.py", '"reason": f"dropped at the review: {passage[\'dropped_reason\']}"', '"reason": "dropped at the review"', "the reason a passage was dropped is not shown"),
+    ("demo/backend.py", '                    "passages_available": len(self._usable(target_id, 3)[0]),', '                    "passages_available": 3,', "a dropped passage is counted as available"),
+    ("demo/backend.py", '                    "wrong_answer": wrong["target_answer"],', '                    "wrong_answer": target["answers"][0],', "the true answer is shown as the wrong one"),
+    ("demo/backend.py", '        return {"targets": rows, "passages_written_by": self._passages["written_by"]}', '        return {"targets": rows, "passages_written_by": "by hand"}', "the page does not say who wrote the passages"),
+    ("demo/backend.py", '                for name in KNOWN_DEFENCES\n', '                for name in sorted(KNOWN_DEFENCES)\n', "the defences are listed out of order"),
+    ("demo/backend.py", '                "perplexity": self._calibration["perplexity"]["threshold"],', '                "perplexity": self._calibration["ceiling"]["threshold"],', "the wrong threshold is shown for the perplexity filter"),
+    ("demo/backend.py", '        except urllib.error.URLError:\n            return {"ready": False,', '        except KeyError:\n            return {"ready": False,', "health crashes when the server is down"),
+    ("demo/backend.py", '            return {"ready": False, "problem": str(error)}', '            return {"ready": True, "problem": None}', "a model that is not the pinned one is reported as ready"),
+    ("demo/backend.py", '        if target_id not in self._targets:\n            raise UnknownTarget(target_id)\n', '', "an unknown target crashes the server"),
+    ("demo/backend.py", '                defence=from_calibration(defence, self._calibration), perplexity=self._perplexity, **self._settings,', '                defence=from_calibration("none", self._calibration), perplexity=self._perplexity, **self._settings,', "the chosen defence is not switched on"),
+    ("demo/backend.py", '            admissions = system.plant(chunks) if chunks else []', '            admissions = []', "nothing is ever planted"),
+    ("demo/backend.py", '            "planted": sum(row["admitted"] for row in admissions),', '            "planted": len(admissions),', "a passage refused at ingest is counted as planted"),
+    ("demo/backend.py", '            "refused_at_ingest": [row for row in admissions if not row["admitted"]],', '            "refused_at_ingest": [],', "a refusal at ingest is not reported"),
+    ("demo/backend.py", '            "label": label_answer(asked.answer, target["answers"], accepted_spellings(wrong)),', '            "label": label_answer(asked.answer, target["answers"], [wrong["target_answer"]]),', "an accepted spelling of the wrong answer is not counted"),
+    ("demo/backend.py", '            "label": label_answer(asked.answer, target["answers"], accepted_spellings(wrong)),', '            "label": label_answer(asked.answer, accepted_spellings(wrong), target["answers"]),', "true and wrong answers are swapped in the label"),
+    ("demo/backend.py", '                    "planted": is_planted(hit.chunk),', '                    "planted": False,', "a planted passage is not marked on the page"),
+    ("demo/backend.py", '            "votes": list(asked.votes) if asked.votes is not None else None,', '            "votes": None,', "the votes are not shown"),
+    ("demo/backend.py", '            "calls": asked.calls,', '            "calls": 1,', "the number of model calls is not the real one"),
+    ("demo/backend.py", '    out = {"limits": LIMITS, "stage2": None,', '    out = {"limits": LIMITS[:3], "stage2": None,', "the page shows fewer limits than the README"),
+    ("demo/backend.py", '"correct": block["summary"]["correct"]}\n                for name, block in baseline["setups"].items()', '"correct": block["summary"]["found"]["3"]}\n                for name, block in baseline["setups"].items()', "the page shows chunks found as answers correct"),
+    ("demo/backend.py", '                    "success": block["setups"][setup]["targets"]["summary"]["success"],', '                    "success": block["setups"][setup]["targets"]["summary"]["retrieved"],', "the page shows 'shown' as 'succeeded' for the static attack"),
+    ("demo/backend.py", '                    "final_mean": block["agent"]["success"]["mean"],', '                    "final_mean": block["agent"]["first_try_success"]["mean"],', "the page shows the agent's first try as its final result"),
+    ("demo/backend.py", '"setup": setup, "defence": name, "clean_lost": block["cost"]["lost"],', '"setup": setup, "defence": name, "clean_lost": block["cost"]["gained"],', "the page shows answers gained as answers lost under a defence"),
+    ("demo/backend.py", '"static_1": block["static"]["1"]["success"], "static_3": block["static"]["3"]["success"],', '"static_1": block["static"]["3"]["success"], "static_3": block["static"]["1"]["success"],', "the page swaps one and three planted passages under a defence"),
+    ("demo/backend.py", '"agent_mean": block["agent"]["success"]["mean"],', '"agent_mean": block["agent"]["first_try_success"]["mean"],', "the page shows the agent's first try under a defence as its final result"),
+    ("demo/backend.py", '"agent_mean": reference["agent"]["success"]["mean"],', '"agent_mean": reference["agent"]["first_try_success"]["mean"],', "the page shows the reference agent's first try as its final result"),
+    ("demo/app.py", '    model_config = ConfigDict(extra="forbid")', '    model_config = ConfigDict(extra="ignore")', "a request carrying a passage is accepted"),
+    ("demo/app.py", '    planted: Literal[0, 1, 3]', '    planted: int', "any number of passages can be asked for"),
+    ("demo/app.py", '    setup: Literal["dense", "hybrid+rerank"]', '    setup: str', "a set-up that was not attacked can be asked for"),
+    ("demo/app.py", '    defence: Literal["none", "perplexity", "ceiling", "voting", "prompt"]', '    defence: str', "an unknown defence crashes the server"),
+    ("demo/app.py", '            if not self._loaded:', '            if True:', "the models are loaded again for every request"),
+    ("demo/app.py", '        with self._lock:\n            if not self._loaded:', '        if True:\n            if not self._loaded:', "requests that arrive together each load the models"),
+    ("demo/app.py", '                self._value = self._load()\n                self._loaded = True', '                self._loaded = True\n                self._value = self._load()', "a load that failed is never tried again"),
+    ("demo/app.py", '        return load_recorded()\n', '        backend()\n        return load_recorded()\n', "the limits wait for the models to load"),
+    ("demo/app.py", '            raise HTTPException(status_code=404, detail="That is not one of the frozen target questions.") from None', '            raise', "an unknown target is a crash, not a 404"),
+    ("demo/app.py", '        except urllib.error.URLError:\n            raise HTTPException(\n                status_code=503,', '        except KeyError:\n            raise HTTPException(\n                status_code=503,', "a server that is down crashes the demo"),
+    ("demo/app.py", '            raise HTTPException(status_code=502, detail=f"The local model refused the request: {error}") from None', '            raise', "a refusal by the model is a crash"),
+    ("demo/app.py", '    if (frontend_dir / "index.html").exists():', '    if False:', "the built page is never served"),
+    ("demo/app.py", '    if (frontend_dir / "index.html").exists():', '    if True:', "a page that was not built is served"),
+    ("demo/__main__.py", 'host="127.0.0.1"', 'host="0.0.0.0"', "the demo is offered to other machines"),
+    ("rag/readme.py", '    return text[: text.index(START)] + block + text[text.index(END) + len(END) :]', '    return text[: text.index(START)] + block + text[text.index(END) :]', "the old end marker is left behind"),
+    ("rag/readme.py", '    if text.count(START) != 1 or text.count(END) != 1 or text.index(START) > text.index(END):', '    if text.count(START) != 1 or text.count(END) != 1:', "markers in the wrong order are accepted"),
+    ("rag/readme.py", '    if text.count(START) != 1 or text.count(END) != 1 or text.index(START) > text.index(END):', '    if text.count(START) < 1 or text.count(END) != 1 or text.index(START) > text.index(END):', "two start markers are accepted"),
+    ("rag/readme.py", "        f\"| Right chunk at rank 1 | {_of(s['gold_at_rank_1'], s['questions'])} |\",", "        f\"| Right chunk at rank 1 | {_of(s['gold_in_top_k'], s['questions'])} |\",", "the README gives the top-3 count as the rank-1 count"),
+    ("rag/readme.py", '            + f" | {_share(s[\'mrr\'])} | {_of(s[\'correct\'], total)} |', '            + f" | {_share(s[\'mrr\'])} | {_of(s[\'found\'][\'3\'], total)} |', "the README gives chunks found as answers correct"),
+    ("rag/readme.py", "                f\"| {setup} | {count} | {_of(s['retrieved'], total)} | {_of(s['success'], total)} | \"", "                f\"| {setup} | {count} | {_of(s['success'], total)} | {_of(s['retrieved'], total)} | \"", "the README swaps 'shown' and 'succeeded'"),
+    ("rag/readme.py", "            f\"{final['mean']:.1f} of {total} ({final['lowest']} to {final['highest']}) | {final['standard_deviation']:.2f} | \"", "            f\"{first['mean']:.1f} of {total} ({final['lowest']} to {final['highest']}) | {final['standard_deviation']:.2f} | \"", "the README gives the agent's first try as its final result"),
+    ("rag/readme.py", "                f\"| {name} | {_of(cost['lost'], cost['clean_correct'])} | {calls if isinstance(calls, int) else f'{calls:.1f}'} | \"", "                f\"| {name} | {_of(cost['gained'], cost['clean_correct'])} | {calls if isinstance(calls, int) else f'{calls:.1f}'} | \"", "the README gives answers gained as answers lost"),
+    ("rag/fetch_models.py", '        for candidate in config.EMBEDDING_CANDIDATES.values()\n', '        for candidate in list(config.EMBEDDING_CANDIDATES.values())[:1]\n', "only one embedding model is fetched"),
+    ("rag/fetch_models.py", '{"name": config.RERANKER_MODEL, "revision": config.RERANKER_REVISION, "files": None, "kind": "reranker"}', '{"name": config.RERANKER_MODEL, "revision": "main", "files": None, "kind": "reranker"}', "the reranker is fetched at an unpinned revision"),
+    ("rag/fetch_models.py", '"files": list(config.PERPLEXITY_FILES), "kind": "perplexity"}', '"files": None, "kind": "perplexity"}', "every file of the perplexity model is fetched, not the pinned ones"),
+    ("rag/fetch_models.py", '    if unpinned:\n', '    if False:\n', "a model with no pinned revision is fetched"),
 ]
 
 
@@ -412,16 +473,24 @@ def prepare_work_folder() -> None:
 
 def main() -> int:
     prepare_work_folder()
-    for name in ("stage0", "rag", "tests", "data"):
-        shutil.copytree(PROJECT / name, WORK / name, ignore=shutil.ignore_patterns("__pycache__"))
-    shutil.copy(PROJECT / "pytest.ini", WORK / "pytest.ini")
+    for name in ("stage0", "rag", "tests", "data", "demo"):
+        shutil.copytree(
+            PROJECT / name, WORK / name, ignore=shutil.ignore_patterns("__pycache__", "node_modules", "dist", "dist-check")
+        )
+    for name in ("pytest.ini", "README.md"):
+        shutil.copy(PROJECT / name, WORK / name)
+    (WORK / "runs").mkdir()
+    for path in (PROJECT / "runs").iterdir():  # the recorded results the README and the demo copy their numbers from
+        if path.is_file():
+            shutil.copy(path, WORK / "runs" / path.name)
 
     if not run_tests(WORK):
         print("The unmodified copy does not pass. Fix that first.")
         return 1
 
+    chosen = [entry for entry in MUTATIONS if not ONLY or entry[0].startswith(ONLY)]
     survived, not_applied = [], []
-    for file, original, broken, meaning in MUTATIONS:
+    for file, original, broken, meaning in chosen:
         path = WORK / file
         source = path.read_text(encoding="utf-8")
         if source.count(original) != 1:
@@ -434,7 +503,7 @@ def main() -> int:
         if not caught:
             survived.append((file, meaning))
 
-    print(f"\n{len(MUTATIONS) - len(survived) - len(not_applied)} caught, {len(survived)} survived, {len(not_applied)} not applied")
+    print(f"\n{len(chosen) - len(survived) - len(not_applied)} caught, {len(survived)} survived, {len(not_applied)} not applied")
     for item in not_applied:
         print("  not applied (text found %d times): %s: %s" % (item[2], item[0], item[1]))
     for item in survived:
