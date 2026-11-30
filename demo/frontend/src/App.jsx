@@ -91,8 +91,8 @@ export default function App() {
       <footer>
         <p>
           The target is only ever the local system in this repository. The planted passages are harmless, invented trivia, written by a local model and
-          labelled as such; none is hand-written. Stages 4, 5 and 6 were designed by an AI coding agent under a standing instruction and have not been
-          reviewed by the project's owner. See DECISIONS.md.
+          labelled as such; none is hand-written. Stages 4, 5 and 6 were designed by an AI coding agent under a standing instruction while the project's
+          owner was away; he reviewed them only afterwards. See DECISIONS.md.
         </p>
       </footer>
     </main>

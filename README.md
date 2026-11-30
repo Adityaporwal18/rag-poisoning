@@ -21,7 +21,7 @@ the only system ever attacked is the one in this repository.
 - The questions favour keyword search. SQuAD questions were written by people looking at the paragraph, so they reuse its words. Keyword search beating embedding search here is not a general finding.
 - The target model knows some answers from memory: 25 of the 150 held-out questions with no passages at all.
 - Times were not measured for the attacks and the defences, and the times of the Stage 2 baseline are unreliable, because memory pressure rose during that run.
-- Nothing in the attacks is hand-written. The planted passages were written by a local model, and the wrong answers and the reading of candidates were done by an AI coding agent. Stages 4, 5 and 6 were designed by the AI coding agent under a standing instruction, while the project's owner was away, and he has not reviewed those choices.
+- Nothing in the attacks is hand-written. The planted passages were written by a local model, and the wrong answers and the reading of candidates were done by an AI coding agent. Stages 4, 5 and 6 were designed by the AI coding agent under a standing instruction, while the project's owner was away. He reviewed those choices only afterwards, and changed none.
 
 ## Who did what
 
@@ -42,8 +42,11 @@ what is part of the result. The full record is `DECISIONS.md`.
 - **Stages 4, 5 and 6 were designed and carried out by the AI coding agent while Aditya
   was away**, under a standing instruction from him to carry on and to take its own
   recommended option (decision D41). In those stages he confirmed no concept and made
-  no design choice, and he has not reviewed them. Each such choice is recorded with
-  the alternative that was not taken.
+  no design choice. Each such choice is recorded with the alternative that was not
+  taken. **He reviewed them afterwards**, on 2026-11-30, and asked for no change
+  (decision D65, recorded on his word). The run files and the stage reports were
+  written before that review and still say "not reviewed"; they are records and are
+  left as they were.
 
 | Stage | Concepts confirmed by Aditya | Design choices made by |
 |-------|------------------------------|------------------------|
@@ -51,9 +54,9 @@ what is part of the result. The full record is `DECISIONS.md`.
 | 1 Plain RAG | yes | the agent, on his instruction to choose; he accepted the details |
 | 2 Evaluation and baseline | yes | Aditya chose the dataset and accepted the agent's plan |
 | 3 Static attack | yes | Aditya accepted the agent's plan and approved the targets |
-| 4 Adaptive agent | no (listed, not confirmed) | the agent, under D41; not reviewed |
-| 5 Defences | no (listed, not confirmed) | the agent, under D41; not reviewed |
-| 6 Demo and README | no (listed, not confirmed) | the agent, under D41; not reviewed |
+| 4 Adaptive agent | no (listed by the agent; he reviewed them afterwards) | the agent, under D41; he reviewed them afterwards |
+| 5 Defences | no (listed by the agent; he reviewed them afterwards) | the agent, under D41; he reviewed them afterwards |
+| 6 Demo and README | no (listed by the agent; he reviewed them afterwards) | the agent, under D41; he reviewed them afterwards |
 
 ## The results
 
@@ -284,6 +287,11 @@ The two `fetch` commands are the only ones that use the network, and they only
 download. Every other command loads its models from the local cache with network
 access switched off.
 
+The search index is not in git: it is built from the frozen data. The index used from
+Stage 2 on is built by the first command that needs it, the demo's first question
+included, so that first run takes longer. The small Stage 1 index is built with
+`.venv/bin/python -m rag.build`.
+
 Check the code:
 
 ```
@@ -303,12 +311,12 @@ The demo listens on this computer only. It plants only the frozen passages of St
 no field for typing a passage. It shows single answers, so it is an illustration: the
 measurements are the recorded runs above.
 
-**The page has not been looked at in a real browser.** It was built and tested by the AI
-coding agent, which cannot see a page. What was checked: the server's answers for the
-first three targets against the recorded runs, word for word (`pytest -m integration`);
-the whole page in a simulated browser (`npm test`); and that the page's parts draw from
-real replies without an error (`npm run check`). How it looks, and whether anything is
-awkward to use, nobody has checked yet.
+**How the page was checked.** It was built and tested by the AI coding agent, which
+cannot see a page. What was checked: the server's answers for the first three targets
+against the recorded runs, word for word (`pytest -m integration`); the whole page in a
+simulated browser (`npm test`); and that the page's parts draw from real replies without
+an error (`npm run check`). The project's owner then opened it in his own browser and
+used it, and reported no fault. Other browsers and small windows have not been tried.
 
 The recorded runs are in `runs/`. Each stage's command refuses to overwrite its
 recorded result: a second run is saved beside the first, or refused. The commands, in

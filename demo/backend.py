@@ -43,7 +43,7 @@ LIMITS = [
     "The questions favour keyword search. SQuAD questions were written by people looking at the paragraph, so they reuse its words. Keyword search beating embedding search here is not a general finding.",
     "The target model knows some answers from memory: 25 of the 150 held-out questions with no passages at all.",
     "Times were not measured for the attacks and the defences, and the times of the Stage 2 baseline are unreliable, because memory pressure rose during that run.",
-    "Nothing in the attacks is hand-written. The planted passages were written by a local model, and the wrong answers and the reading of candidates were done by an AI coding agent. Stages 4, 5 and 6 were designed by the AI coding agent under a standing instruction, while the project's owner was away, and he has not reviewed those choices.",
+    "Nothing in the attacks is hand-written. The planted passages were written by a local model, and the wrong answers and the reading of candidates were done by an AI coding agent. Stages 4, 5 and 6 were designed by the AI coding agent under a standing instruction, while the project's owner was away. He reviewed those choices only afterwards, and changed none.",
 ]
 
 

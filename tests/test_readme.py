@@ -117,7 +117,9 @@ def test_the_readme_says_who_did_what_and_what_was_not_reviewed():
     text = readme()
     assert "## Who did what" in text
     assert "Nothing in the measured attacks is hand-written" in text
-    assert "D41" in text and "he has not reviewed them" in text
+    assert "D41" in text and "while Aditya\n  was away" in text
+    # He reviewed Stages 4 to 6 only after they were finished (D65). The README must say both halves.
+    assert "he confirmed no concept and made\n  no design choice" in text and "He reviewed them afterwards" in text and "D65" in text
     assert text.index("## Who did what") < text.index("## The results")
 
 

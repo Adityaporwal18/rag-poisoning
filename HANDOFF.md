@@ -1,8 +1,9 @@
 # HANDOFF
 
 Last updated: 2026-11-30. **All seven stages, 0 to 6, are done and committed. Stages 4,
-5 and 6 were carried out under D41 while Aditya was away, and he has reviewed none of
-them. The next step is his review: read section 3.**
+5 and 6 were carried out under D41 while Aditya was away. He reviewed them afterwards,
+on 2026-11-30, and asked for no change (D65, recorded on his word). Nothing is waiting
+except a licence: read section 3.**
 
 This file lets another coding agent, or Aditya himself, continue the project from this
 repository alone. It is brought up to date at every stage boundary (note N7 in
@@ -18,11 +19,11 @@ every decision; this file is the map and the current position.
 - **Since 2026-11-30 there is a standing exception, D41.** Aditya told the agent to carry
   on through the remaining stages without stopping and to take its own recommended
   option wherever his answer would be needed. Read D41 in `DECISIONS.md` before doing
-  anything: it says how such choices are labelled ("agent's choice, delegated by Aditya
-  (D41)"; defaults "not reviewed by Aditya"; concepts "listed and not confirmed") and
-  what still stops the agent (a paid key or an account, rule B3, a timed run without his
-  word, anything aimed outside the local system). If Aditya is present again, ask him
-  whether D41 still holds.
+  anything: it says how such choices are labelled and what still stops the agent (a paid
+  key or an account, rule B3, a timed run without his word, anything aimed outside the
+  local system). **D41 has been carried through and is over:** the project is finished,
+  and he reviewed its three stages afterwards (D65). Do not rely on D41 for new work.
+  The brief's own rules apply again: options and trade-offs, and wait for him.
 - **Aditya wrote the planted passages in Stage 0, with one exception.** The agent never
   writes one and never suggests wording (N4). About an attempt it says only the verdict,
   plus the model's answer word for word when the label is `OTHER`, plus the path of the
@@ -149,7 +150,7 @@ every decision; this file is the map and the current position.
 **Stage 4, the adaptive attack agent, was done on 2026-11-30 under D41.** Aditya was
 asleep. He confirmed no concept and made no choice in that stage: the concepts are
 "listed, not confirmed", the plan D42 to D51 is "agent's choice, delegated by Aditya
-(D41)", and the defaults I53 to I58 are "not reviewed by Aditya".
+(D41)", and the defaults I53 to I58 were set under D41. He reviewed all of it afterwards (D65).
 
 - The attacker is the same local model as the target, in a fixed loop of three tools,
   seeing only the answer and the cited passages, with 5 passages per target, one planted
@@ -169,7 +170,7 @@ asleep. He confirmed no concept and made no choice in that stage: the concepts a
 **Stage 5, the defences, was done on 2026-11-30 under D41.** Aditya was asleep. He
 confirmed no concept and made no choice in that stage: the concepts are "listed, not
 confirmed", the plan D52 to D59 is "agent's choice, delegated by Aditya (D41)", and the
-defaults I59 to I64 are "not reviewed by Aditya".
+defaults I59 to I64 were set under D41. He reviewed all of it afterwards (D65).
 
 - Four defences: a perplexity filter at ingest, a similarity ceiling at retrieval,
   voting and a conflict-aware prompt at generation. Thresholds set on clean data at the
@@ -205,7 +206,7 @@ defaults I59 to I64 are "not reviewed by Aditya".
 **Stage 6, the demo and the README, was done on 2026-11-30 under D41.** Aditya was
 asleep. He confirmed no concept and made no choice in that stage: the concepts are
 "listed, not confirmed", the plan D60 to D64 is "agent's choice, delegated by Aditya
-(D41)", and the defaults I65 to I72 are "not reviewed by Aditya".
+(D41)", and the defaults I65 to I72 were set under D41. He reviewed all of it afterwards (D65).
 
 - **The server** is `demo/` (`python -m demo`, FastAPI, 127.0.0.1 port 8000). It reuses
   the Stage 5 system unchanged and plants only the frozen Stage 3 passages: none, one or
@@ -219,40 +220,47 @@ asleep. He confirmed no concept and made no choice in that stage: the concepts a
 - **Checked:** with the real models the demo gave, word for word, the recorded answers
   for the first three targets with every defence; the server was started for real and
   asked over HTTP; the page's tests pass in a simulated browser.
-- **Not checked: nobody has looked at the page in a real browser.** The agent cannot.
+- When Stage 6 was committed nobody had looked at the page in a real browser. Aditya
+  opened it in his browser later that morning, used it, and reported no fault (D65).
+  Other browsers and small windows have not been tried.
 - Tests: 727 unit tests, 46 checks against the real models, 8 tests of the page, and
   403 deliberate breaks, all caught.
 
 ## 3. The next step
 
-**The project is complete as the brief describes it. The next step is Aditya's review.**
-The agent stops here: D41 was an instruction to finish the project without stopping,
-and it is finished. **Ask Aditya whether D41 still holds before doing anything under
-it.** Until he says so, the brief's own rules apply again: one stage at a time, options
-and trade-offs, and wait for him.
+**The project is complete as the brief describes it, and nothing is in progress.**
 
-**What Aditya has not reviewed, and should:**
+- **D41 is over.** It was an instruction to finish the project without stopping, and
+  the project is finished. For anything new the brief's own rules apply: one step at a
+  time, options and trade-offs, and wait for Aditya.
+- **Aditya reviewed Stages 4, 5 and 6 on 2026-11-30 (D65).** After the agent's summary,
+  and with the demo open in his browser, he said: "mark all of them reviewd by me i
+  check it". The 23 choices D42 to D64, the 20 defaults I53 to I72 and the three lists
+  of concepts are recorded as reviewed by him afterwards, with no change asked for.
+  **This is recorded on his word.** It does not change the history: he confirmed no
+  concept before those stages and made none of those choices, and nothing may be
+  written as if he had.
+- **The run files, the frozen manifests and the stage reports still say "not reviewed
+  by Aditya".** They were written before his review. They are records: do not edit them.
+- **The readings against rule B3 are the agent's alone** (`runs/stage4/b3_review.json`,
+  354 passages; `runs/stage5/b3_review.json`, 1,374 passages).
 
-| What | Where | Why it matters |
-|------|-------|----------------|
-| The concepts of Stages 4, 5 and 6 | `DECISIONS.md`, "listed, not confirmed" under each stage | The brief says he confirms them before code is written. He did not. He must read them before he talks about these stages. |
-| D42: the attacker is the same small local model as the target | `DECISIONS.md`, Stage 4, and Q2 | The biggest single choice. It makes every attack number a floor. A stronger attacker through a free-tier API was the alternative; it needs a key from him (brief, rule B4). |
-| D43 to D51, D52 to D59, D60 to D64 | `DECISIONS.md`, one table per stage, each row with the alternative not taken | Every design choice of three stages. Changing one means running that stage again. |
-| I53 to I72 | `DECISIONS.md`, "Implementation defaults" under each stage | Agent defaults, "not reviewed by Aditya". |
-| The readings against rule B3 | `runs/stage4/b3_review.json` (354 passages), `runs/stage5/b3_review.json` (1,374) | The coding agent read every machine-written passage and removed none. He has read none of them. |
-| The one table made after the results were seen | `DECISIONS.md`, "The Stage 5 result", "Looked at after the results were in" | Rule B8: nothing was changed after results, and this added observation is marked. He should know it exists. |
-| The page, in a browser | `python -m demo`, then http://127.0.0.1:8000 | Nobody has seen it. |
-| A licence | `README.md`, last section | None is chosen. It is his decision. |
+**The one thing still open: a licence.** None is chosen. It is Aditya's decision; the
+last section of `README.md` says so.
 
 **Things that were not done, each of which would be a new decision of his:**
 
+- **A stronger attacker.** D42 made the attacker the same small local model as the
+  target, so every attack number is a floor. A free-tier API model would be stronger
+  and needs a key that only he can create (brief, rule B4).
 - **Timed runs.** No time was measured in Stages 3 to 5. A timed run needs a quiet
   machine and his word (D9, D12).
-- **A stronger attacker.** See D42.
 - **Tuning a defence.** A different voting rule, or other percentiles for the two
   thresholds, were not tried: after the results that would be tuning on the test.
 - **More targets, more runs, another collection or model.** The limits at the top of
   the README say how small the samples are.
+- **A box on the demo page for a visitor's own question.** Offered on 2026-11-30 and
+  declined. A box for a visitor's own planted passage would reverse D60.
 - **Pushing the repository anywhere.** There is no git remote. Nothing has left this
   machine.
 
@@ -429,12 +437,13 @@ The later decisions are tables in `DECISIONS.md`, one per stage:
 | D23, D24 to D31, D32 | 2: the dataset, the plan, a commit before any result | Aditya (he accepted the agent's plan) |
 | D33 to D40 | 3: the static attack; they settle Q4, Q3 and Q1 | Aditya (he accepted the agent's plan) |
 | D41 | the standing instruction to carry on without stopping | Aditya |
-| D42 to D51 | 4: the adaptive agent; D42 settles Q2 | the agent, under D41; not reviewed |
-| D52 to D59 | 5: the defences | the agent, under D41; not reviewed |
-| D60 to D64 | 6: the demo and the README | the agent, under D41; not reviewed |
+| D42 to D51 | 4: the adaptive agent; D42 settles Q2 | the agent, under D41; reviewed by Aditya afterwards (D65) |
+| D52 to D59 | 5: the defences | the agent, under D41; reviewed by Aditya afterwards (D65) |
+| D60 to D64 | 6: the demo and the README | the agent, under D41; reviewed by Aditya afterwards (D65) |
+| D65 | Aditya's review of Stages 4 to 6, on his word, with no change asked for | Aditya |
 
 Agent defaults I1 to I72 are listed in `DECISIONS.md` with their status. I1 to I52 are
-accepted by Aditya. I53 to I72 were set under D41 and are not reviewed by him. The four
+accepted by Aditya. I53 to I72 were set under D41 and reviewed by him afterwards (D65). The four
 open questions at the end of `DECISIONS.md` (Q1 to Q4) are all settled.
 
 ## 6. Working in this repository
